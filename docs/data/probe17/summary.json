@@ -1,9 +1,157 @@
 {
- "n_chunks": 17,
- "first_chunk_head": "noSelect relative h-full flex flex-col hover:cursor-pointer border border-solid border-gray-200\" show-scheme data-v-07d80779 data-v-d83cc39a><a href=\"/smartfony/xiaomi-18-pro-max-point-galaxy-blue-point-12512-gb\" rel=\"link\" class=\"absolute inset-0 z-0\" data-v-d83cc39a></a><div class=\"product-card__favorite-mobile\" data-v-d83cc39a><span class=\"product-card__favorite-btn\" data-v-d83cc39a></span></div><div class=\"product-card__image-wrapper\" data-v-d83cc39a><img data-nuxt-img sizes=\"(max-width: 639px) 200px, 300px\" srcset=\"https://minapi.beemarket.uz/prod-media/productImages/1796023971T79WZxoFJ16F.webp 200w, https://minapi.beemarket.uz/prod-media/productImages/1796023971T79WZxoFJ16F.webp 300w, https://minapi.beemarket.uz/prod-media/productImages/1796023971T79WZxoFJ16F.webp 400w, https://minapi.beemarket.uz/prod-media/productImages/1796023971T79WZxoFJ16F.webp 600w\" onerror=\"this.setAttribute(&#39;data-error&#39;, 1)\" class=\"product-card__image\" alt=\"Xiaomi 18 Pro Max, Galaxy Blue, 12/512 GB\" loading=\"eager\" src=\"https://minapi.beemarket.uz/prod-media/productImages/1796023971T79WZxoFJ16F.webp\" data-v-d83cc39a><div class=\"absolute left-2 md:left-3 xl:left-4 top-2 md:top-3 z-[3] flex h-auto flex-col items-start gap-y-1.5 overflow-visible lg:gap-y-2 pointer-events-none\" data-v-d83cc39a><!----><!--[--><!----><div class=\"relative w-fit pointer-events-auto\" data-v-d83cc39a><div><!--[--><b",
- "anchors_in_chunk": [
-  "<a href=\"/smartfony/xiaomi-18-pro-max-point-galaxy-blue-point-12512-gb\" rel=\"link\" class=\"absolute inset-0 z-0\" data-v-d83cc39a>"
- ],
- "price_context": "-green-500 font-medium text-sm\" style=\"display:none;\" data-v-d83cc39a>Уже в корзине</span></div><div class=\"mt-auto\" data-v-d83cc39a><!----><p class=\"text-base lg:text-lg xl:text-xl font-bold\" data-v-d83cc39a>18 699 000 сум</p><di",
- "name_m": true
+ "rep": {
+  "pages": 41,
+  "items": 399,
+  "errors": [],
+  "per_cat": {
+   "phones": 279,
+   "tablets": 10,
+   "watches": 38,
+   "laptops": 9,
+   "audio": 57,
+   "climate": 3,
+   "kitchen": 3
+  },
+  "inst_rates": {
+   "3": 15.0,
+   "6": 25.0,
+   "9": 32.0,
+   "12": 38.0,
+   "15": 50.0,
+   "18": 56.0,
+   "24": 74.0
+  }
+ },
+ "n_items": 399,
+ "sample": [
+  {
+   "store": "beeline",
+   "title": "Xiaomi 18 Pro Max, 12/512 GB",
+   "price": 18699000,
+   "old": null,
+   "url": "https://market.beeline.uz/smartfony/xiaomi-18-pro-max-point-galaxy-blue-point-12512-gb",
+   "stock": "ok",
+   "img": "https://minapi.beemarket.uz/prod-media/productImages/1796023971T79WZxoFJ16F.webp",
+   "cat": "phones",
+   "plans": [
+    [
+     3,
+     7167950
+    ],
+    [
+     6,
+     3895625
+    ],
+    [
+     9,
+     2742520
+    ],
+    [
+     12,
+     2150385
+    ],
+    [
+     15,
+     1869900
+    ],
+    [
+     18,
+     1620580
+    ],
+    [
+     24,
+     1355678
+    ]
+   ],
+   "instm": 24,
+   "inst": 1355678,
+   "inst_est": true
+  },
+  {
+   "store": "beeline",
+   "title": "Xiaomi 18 Pro Max, 12/512 GB",
+   "price": 18699000,
+   "old": null,
+   "url": "https://market.beeline.uz/smartfony/xiaomi-18-pro-max-point-velvet-red-point-12512-gb",
+   "stock": "ok",
+   "img": "https://minapi.beemarket.uz/prod-media/productImages/1796024034onBPTMB8d9EZ.webp",
+   "cat": "phones",
+   "plans": [
+    [
+     3,
+     7167950
+    ],
+    [
+     6,
+     3895625
+    ],
+    [
+     9,
+     2742520
+    ],
+    [
+     12,
+     2150385
+    ],
+    [
+     15,
+     1869900
+    ],
+    [
+     18,
+     1620580
+    ],
+    [
+     24,
+     1355678
+    ]
+   ],
+   "instm": 24,
+   "inst": 1355678,
+   "inst_est": true
+  },
+  {
+   "store": "beeline",
+   "title": "Xiaomi 18 Pro Max, 12/512 GB",
+   "price": 18699000,
+   "old": null,
+   "url": "https://market.beeline.uz/smartfony/xiaomi-18-pro-max-point-white-point-12512-gb",
+   "stock": "ok",
+   "img": "https://minapi.beemarket.uz/prod-media/productImages/1796024062hzKBnxG5O6TG.webp",
+   "cat": "phones",
+   "plans": [
+    [
+     3,
+     7167950
+    ],
+    [
+     6,
+     3895625
+    ],
+    [
+     9,
+     2742520
+    ],
+    [
+     12,
+     2150385
+    ],
+    [
+     15,
+     1869900
+    ],
+    [
+     18,
+     1620580
+    ],
+    [
+     24,
+     1355678
+    ]
+   ],
+   "instm": 24,
+   "inst": 1355678,
+   "inst_est": true
+  }
+ ]
 }
