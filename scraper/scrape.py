@@ -430,14 +430,14 @@ def beeline():
                 rep['errors'].append(f'{url}: {e!r}'[:160]); break
             new = 0
             for card in r.text.split('class="product-card ')[1:]:
-                m_url = re.search(r'<a href="(/[^"]+)" class="absolute inset-0', card)
+                m_url = re.search(r'<a href="(/[^"]+)"[^>]*class="absolute inset-0', card)
                 if not m_url: continue
                 u = 'https://market.beeline.uz' + m_url.group(1)
                 if u in seen: continue
                 # a new card counts for paging even without a price: a page full of pre-orders ("Предзаказ") is not the end
                 seen.add(u); new += 1
-                m_nm = re.search(r'product-card__name[^>]*>([^<]+)</h3>', card)
-                m_pr = re.search(r'font-bold[^>]*>([\d\s  ]+)\s*сум', card)
+                m_nm = re.search(r'product-card__name[^>]*>\s*([^<]+?)\s*<', card)
+                m_pr = re.search(r'font-bold[^>]*>\s*([\d\s ]+?)\s*сум', card)
                 if not (m_nm and m_pr): continue
                 m_img = re.search(r'src="(https://[^"]+)"', card)
                 import html as _h
