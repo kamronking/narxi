@@ -1,55 +1,9 @@
 {
- "https://market.beeline.uz/robots.txt": {
-  "st": 200,
-  "final": "https://market.beeline.uz/robots.txt",
-  "ct": "text/plain; charset=utf-8",
-  "allowed": true,
-  "len": 2968,
-  "challenge": false
- },
- "https://market.beeline.uz/smartfony": {
-  "st": 200,
-  "final": "https://market.beeline.uz/smartfony",
-  "ct": "text/html;charset=utf-8",
-  "allowed": true,
-  "len": 319712,
-  "challenge": false,
-  "has_product-card": 112,
-  "has_absolute_inset": 16,
-  "has_NUXT_DATA": true,
-  "has_product_card__name": 16,
-  "has_sum": 17,
-  "sample_anchors": [
-   "/elektronika",
-   "/mobilnie-ustroystva",
-   "/smartfony/apple",
-   "/smartfony/honor",
-   "/smartfony/huawei",
-   "/smartfony/motorola",
-   "/smartfony/novey",
-   "/smartfony/poco",
-   "/smartfony/redmi",
-   "/smartfony/samsung",
-   "/smartfony/tecno",
-   "/smartfony/vivo"
-  ],
-  "class_card_hits": [
-   "app-expander products__expander mt-2",
-   "invisible product-card__installment",
-   "product-card noSelect relative h-full flex flex-col hover:cursor-pointer border border-solid border-gray-200",
-   "product-card__favorite-btn",
-   "product-card__favorite-mobile",
-   "product-card__image",
-   "product-card__image-wrapper",
-   "product-card__name",
-   "products__grid",
-   "products__main",
-   "products__sidebar",
-   "products__sidebar__close",
-   "search-product-block header__search",
-   "search-product-block__search-result"
-  ],
-  "around_first_product": "=\"description\" content=\"▶️Поиск самой низкой цены на вашем регионе! Смартфоны: ✔️ Характеристики ✔️ Фото ✔️ Ассортимент ✔️ Отзывы ✔️ Гарантия ✔️ Рассрочка! Доставка 🚚 по всему Узбекистану!\"><meta name=\"google-site-verification\" content=\"nY3V9edDvoQIyVcfc31qSXNafdY3RW6SghNNfVw3-9c\"><meta name=\"yandex-verification\" content=\"ffa18e7282943187\"><meta property=\"og:url\" content=\"https://market.beeline.uz/smartfony\"><meta property=\"og:type\" content=\"website\"><meta property=\"og:title\" content=\"Смартфоны - купить телефон по доступным ценам в каталоге интернет-магазина BeeMarket\"><meta property=\"og:description\" content=\"▶️Поиск самой низкой цены на вашем регионе! Смартфоны: ✔️ Характеристики ✔️ Фото ✔️ Ассортимент ✔️ Отзывы ✔️ Гарантия ✔️ Рассрочка! Доставка 🚚 по всему Узбекистану!\"><link rel=\"alternate\" hreflang=\"ru\" href=\"https://market.beeline.uz/smartfony\"><link rel=\"alternate\" hreflang=\"uz\" href=\"https://market.beeline.uz/uz/smartfony\"><script type=\"application/ld+json\">{\"@context\":\"https://",
-  "head": "<!DOCTYPE html><html  lang=\"ru\" data-theme=\"light\" prefix=\"og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# website: http://ogp.me/ns/website#\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Смартфоны - купить телефон по доступным ценам в каталоге интернет-магазина BeeMarket</title><script type=\"importmap\">{\"imports\":{\"#entry\":\"/_nuxt/BQe7T6c1.js\"}}</script><link rel=\"stylesheet\" href=\"/_nuxt/entry.CzdPTsSt.css\" crossorigin><link rel=\"stylesheet\" href=\"/_nuxt/AppHeader.By7066PW.css\" crossorigin><link rel=\"stylesheet\" href=\"/_nuxt/AppHeaderUserBody.CoNxqMjA.css\" crossorigin><link rel=\"stylesheet\" href=\"/_nuxt/AuthForm.Ccjbx3jt.css\" crossorigin><link rel=\"stylesheet\" href=\"/_nuxt/AppModalDialog.DacjyyTa.css\" crossorigin><link rel=\"stylesheet\" href=\"/_nuxt/AppCircleTimer.Dy_dm5rD.css\" crossorigin><link rel=\"stylesheet\" href=\"/_nuxt/AppButton.DTBC-36v.css\" crossorigin><link rel=\"stylesheet\" href=\"/_nuxt/AppToast.DqpeY2WM.css\" crossorigin><link rel=\"stylesheet\" href=\"/_nuxt/_...D_z3y2R-.css\" crossorigin><link rel=\"stylesheet\" href=\"/_nuxt/PageLoadingIndicator.CFrUFVJl.css\" crossorigin><link rel=\"stylesheet\" href=\"/_nuxt/AppBreadcrumb"
- }
+ "n_chunks": 17,
+ "first_chunk_head": "noSelect relative h-full flex flex-col hover:cursor-pointer border border-solid border-gray-200\" show-scheme data-v-07d80779 data-v-d83cc39a><a href=\"/smartfony/xiaomi-18-pro-max-point-galaxy-blue-point-12512-gb\" rel=\"link\" class=\"absolute inset-0 z-0\" data-v-d83cc39a></a><div class=\"product-card__favorite-mobile\" data-v-d83cc39a><span class=\"product-card__favorite-btn\" data-v-d83cc39a></span></div><div class=\"product-card__image-wrapper\" data-v-d83cc39a><img data-nuxt-img sizes=\"(max-width: 639px) 200px, 300px\" srcset=\"https://minapi.beemarket.uz/prod-media/productImages/1796023971T79WZxoFJ16F.webp 200w, https://minapi.beemarket.uz/prod-media/productImages/1796023971T79WZxoFJ16F.webp 300w, https://minapi.beemarket.uz/prod-media/productImages/1796023971T79WZxoFJ16F.webp 400w, https://minapi.beemarket.uz/prod-media/productImages/1796023971T79WZxoFJ16F.webp 600w\" onerror=\"this.setAttribute(&#39;data-error&#39;, 1)\" class=\"product-card__image\" alt=\"Xiaomi 18 Pro Max, Galaxy Blue, 12/512 GB\" loading=\"eager\" src=\"https://minapi.beemarket.uz/prod-media/productImages/1796023971T79WZxoFJ16F.webp\" data-v-d83cc39a><div class=\"absolute left-2 md:left-3 xl:left-4 top-2 md:top-3 z-[3] flex h-auto flex-col items-start gap-y-1.5 overflow-visible lg:gap-y-2 pointer-events-none\" data-v-d83cc39a><!----><!--[--><!----><div class=\"relative w-fit pointer-events-auto\" data-v-d83cc39a><div><!--[--><b",
+ "anchors_in_chunk": [
+  "<a href=\"/smartfony/xiaomi-18-pro-max-point-galaxy-blue-point-12512-gb\" rel=\"link\" class=\"absolute inset-0 z-0\" data-v-d83cc39a>"
+ ],
+ "price_context": "-green-500 font-medium text-sm\" style=\"display:none;\" data-v-d83cc39a>Уже в корзине</span></div><div class=\"mt-auto\" data-v-d83cc39a><!----><p class=\"text-base lg:text-lg xl:text-xl font-bold\" data-v-d83cc39a>18 699 000 сум</p><di",
+ "name_m": true
 }
