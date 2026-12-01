@@ -1,0 +1,55 @@
+{
+ "https://market.beeline.uz/robots.txt": {
+  "st": 200,
+  "final": "https://market.beeline.uz/robots.txt",
+  "ct": "text/plain; charset=utf-8",
+  "allowed": true,
+  "len": 2968,
+  "challenge": false
+ },
+ "https://market.beeline.uz/smartfony": {
+  "st": 200,
+  "final": "https://market.beeline.uz/smartfony",
+  "ct": "text/html;charset=utf-8",
+  "allowed": true,
+  "len": 319712,
+  "challenge": false,
+  "has_product-card": 112,
+  "has_absolute_inset": 16,
+  "has_NUXT_DATA": true,
+  "has_product_card__name": 16,
+  "has_sum": 17,
+  "sample_anchors": [
+   "/elektronika",
+   "/mobilnie-ustroystva",
+   "/smartfony/apple",
+   "/smartfony/honor",
+   "/smartfony/huawei",
+   "/smartfony/motorola",
+   "/smartfony/novey",
+   "/smartfony/poco",
+   "/smartfony/redmi",
+   "/smartfony/samsung",
+   "/smartfony/tecno",
+   "/smartfony/vivo"
+  ],
+  "class_card_hits": [
+   "app-expander products__expander mt-2",
+   "invisible product-card__installment",
+   "product-card noSelect relative h-full flex flex-col hover:cursor-pointer border border-solid border-gray-200",
+   "product-card__favorite-btn",
+   "product-card__favorite-mobile",
+   "product-card__image",
+   "product-card__image-wrapper",
+   "product-card__name",
+   "products__grid",
+   "products__main",
+   "products__sidebar",
+   "products__sidebar__close",
+   "search-product-block header__search",
+   "search-product-block__search-result"
+  ],
+  "around_first_product": "=\"description\" content=\"▶️Поиск самой низкой цены на вашем регионе! Смартфоны: ✔️ Характеристики ✔️ Фото ✔️ Ассортимент ✔️ Отзывы ✔️ Гарантия ✔️ Рассрочка! Доставка 🚚 по всему Узбекистану!\"><meta name=\"google-site-verification\" content=\"nY3V9edDvoQIyVcfc31qSXNafdY3RW6SghNNfVw3-9c\"><meta name=\"yandex-verification\" content=\"ffa18e7282943187\"><meta property=\"og:url\" content=\"https://market.beeline.uz/smartfony\"><meta property=\"og:type\" content=\"website\"><meta property=\"og:title\" content=\"Смартфоны - купить телефон по доступным ценам в каталоге интернет-магазина BeeMarket\"><meta property=\"og:description\" content=\"▶️Поиск самой низкой цены на вашем регионе! Смартфоны: ✔️ Характеристики ✔️ Фото ✔️ Ассортимент ✔️ Отзывы ✔️ Гарантия ✔️ Рассрочка! Доставка 🚚 по всему Узбекистану!\"><link rel=\"alternate\" hreflang=\"ru\" href=\"https://market.beeline.uz/smartfony\"><link rel=\"alternate\" hreflang=\"uz\" href=\"https://market.beeline.uz/uz/smartfony\"><script type=\"application/ld+json\">{\"@context\":\"https://",
+  "head": "<!DOCTYPE html><html  lang=\"ru\" data-theme=\"light\" prefix=\"og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# website: http://ogp.me/ns/website#\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Смартфоны - купить телефон по доступным ценам в каталоге интернет-магазина BeeMarket</title><script type=\"importmap\">{\"imports\":{\"#entry\":\"/_nuxt/BQe7T6c1.js\"}}</script><link rel=\"stylesheet\" href=\"/_nuxt/entry.CzdPTsSt.css\" crossorigin><link rel=\"stylesheet\" href=\"/_nuxt/AppHeader.By7066PW.css\" crossorigin><link rel=\"stylesheet\" href=\"/_nuxt/AppHeaderUserBody.CoNxqMjA.css\" crossorigin><link rel=\"stylesheet\" href=\"/_nuxt/AuthForm.Ccjbx3jt.css\" crossorigin><link rel=\"stylesheet\" href=\"/_nuxt/AppModalDialog.DacjyyTa.css\" crossorigin><link rel=\"stylesheet\" href=\"/_nuxt/AppCircleTimer.Dy_dm5rD.css\" crossorigin><link rel=\"stylesheet\" href=\"/_nuxt/AppButton.DTBC-36v.css\" crossorigin><link rel=\"stylesheet\" href=\"/_nuxt/AppToast.DqpeY2WM.css\" crossorigin><link rel=\"stylesheet\" href=\"/_nuxt/_...D_z3y2R-.css\" crossorigin><link rel=\"stylesheet\" href=\"/_nuxt/PageLoadingIndicator.CFrUFVJl.css\" crossorigin><link rel=\"stylesheet\" href=\"/_nuxt/AppBreadcrumb"
+ }
+}
