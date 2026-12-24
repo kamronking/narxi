@@ -10,7 +10,7 @@ For the full architecture read `README.md` first.
 |---|---|
 | `docs/index.html` | The whole site in ONE file (HTML+CSS+JS, ~1000 lines). Texts in a `uz:{…}` / `ru:{…}` dictionary, `t('key')`. |
 | `docs/data/v2/` | Data the scraper writes: `meta.json`, `c/<category>.json` (products + offers), `h/<category>.json` (price history). Never edit by hand. |
-| `scraper/scrape.py` | Scraper for 16 stores (texnomart, olcha, alif, beeline, macbro, idea, maxcom, woot, avtech, tezz, karcher, openshop, castore, diskont, ispace, radius). Matches the same model across stores. |
+| `scraper/scrape.py` | Scraper for 18 stores (texnomart, olcha, alif, beeline, macbro, idea, maxcom, woot, avtech, tezz, karcher, openshop, castore, diskont, ispace, radius, pcmarket, brandstore). Matches the same model across stores. |
 | `scraper/laptopkey.py` | Matching key for laptops: `brand:series:cpu[+gpu]:ram-ssd`. |
 | `scraper/seo.py` | Static model pages `docs/narx/…` + `sitemap.xml`. |
 | `scraper/bot.py` | "Price dropped" Telegram notifications. |
