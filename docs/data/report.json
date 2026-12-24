@@ -1,15 +1,15 @@
 {
- "started": "2026-12-25T01:37:18.280776+05:00",
+ "started": "2026-12-25T03:00:06.152523+05:00",
  "stores": {
   "texnomart": {
    "pages": 1272,
    "items": 1746,
    "errors": [],
    "per_cat": {
-    "phones": 245,
+    "phones": 244,
     "laptops": 35,
     "tablets": 40,
-    "tv": 183,
+    "tv": 184,
     "monitors": 4,
     "audio": 132,
     "watches": 84,
@@ -48,7 +48,7 @@
     "months": null,
     "known": 0
    },
-   "last_ok": "2026-12-25T01:37+05:00"
+   "last_ok": "2026-12-25T03:00+05:00"
   },
   "olcha": {
    "pages": 599,
@@ -73,7 +73,7 @@
     "ac": 117
    },
    "in_stock": 11980,
-   "last_ok": "2026-12-25T01:37+05:00"
+   "last_ok": "2026-12-25T03:00+05:00"
   },
   "alif": {
    "pages": 120,
@@ -88,18 +88,18 @@
    },
    "cats": 6,
    "budget_left": 380,
-   "last_ok": "2026-12-25T01:37+05:00"
+   "last_ok": "2026-12-25T03:00+05:00"
   },
   "beeline": {
-   "pages": 36,
-   "items": 333,
+   "pages": 35,
+   "items": 331,
    "errors": [],
    "per_cat": {
-    "phones": 238,
+    "phones": 237,
     "tablets": 5,
     "watches": 31,
     "laptops": 12,
-    "audio": 44,
+    "audio": 43,
     "climate": 2,
     "kitchen": 1
    },
@@ -112,7 +112,7 @@
     "18": 56.0,
     "24": 75.0
    },
-   "last_ok": "2026-12-25T01:37+05:00"
+   "last_ok": "2026-12-25T03:00+05:00"
   },
   "macbro": {
    "pages": 4,
@@ -130,7 +130,7 @@
     "care": 21,
     "monitors": 3
    },
-   "last_ok": "2026-12-25T01:37+05:00"
+   "last_ok": "2026-12-25T03:00+05:00"
   },
   "idea": {
    "pages": 53,
@@ -155,7 +155,7 @@
     "fridges": 66,
     "ac": 42
    },
-   "last_ok": "2026-12-25T01:37+05:00"
+   "last_ok": "2026-12-25T03:00+05:00"
   },
   "maxcom": {
    "pages": 170,
@@ -174,13 +174,13 @@
    },
    "cats": 50,
    "budget_left": 0,
-   "last_ok": "2026-12-25T01:37+05:00"
+   "last_ok": "2026-12-25T03:00+05:00"
   },
   "woot": {
    "pages": 0,
    "items": 0,
    "errors": [
-    "home: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.woot.uz', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.woot.uz', port=443) at 0x7f50d01f5640>, 'Connection to www.woot.uz timed out. (connect timeout=30)'))\"))"
+    "home: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.woot.uz', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.woot.uz', port=443) at 0x7fd9484bdd30>, 'Connection to www.woot.uz timed out. (connect timeout=30)'))\"))"
    ],
    "per_cat": {}
   },
@@ -197,7 +197,7 @@
    },
    "cats": 121,
    "budget_left": 94,
-   "last_ok": "2026-12-25T01:37+05:00"
+   "last_ok": "2026-12-25T03:00+05:00"
   },
   "tezz": {
    "pages": 90,
@@ -214,38 +214,35 @@
    },
    "cats": 12,
    "budget_left": 110,
-   "last_ok": "2026-12-25T01:37+05:00"
+   "last_ok": "2026-12-25T03:00+05:00"
   },
   "karcher": {
-   "pages": 4,
-   "items": 686,
-   "errors": [],
-   "per_cat": {
-    "home": 109,
-    "other": 552,
-    "climate": 22,
-    "tablets": 1,
-    "care": 2
-   },
-   "last_ok": "2026-12-25T01:37+05:00"
+   "pages": 1,
+   "items": 0,
+   "errors": [
+    "https://karcher.uz/products.json?limit=250&page=1: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')"
+   ],
+   "per_cat": {},
+   "last_ok": "2026-12-25T00:22+05:00",
+   "stale_items": 445
   },
   "openshop": {
    "pages": 161,
-   "items": 3784,
+   "items": 3786,
    "errors": [],
    "per_cat": {
     "11-telefonlar-va-planshetlar": 811,
-    "8-video-va-kompyuter-texnikalari": 1190,
+    "8-video-va-kompyuter-texnikalari": 1191,
     "4-maishiy-texnika": 719,
-    "3-aksessuarlar-va-gadjetlar": 947,
+    "3-aksessuarlar-va-gadjetlar": 948,
     "56-go-zallik-va-sog-lik": 117,
     "phones": 506,
     "other": 1747,
     "tablets": 143,
-    "laptops": 163,
-    "monitors": 88,
+    "laptops": 165,
+    "monitors": 87,
     "climate": 54,
-    "audio": 296,
+    "audio": 297,
     "printers": 7,
     "tv": 44,
     "washers": 62,
@@ -258,7 +255,7 @@
     "care": 76
    },
    "budget_left": 539,
-   "last_ok": "2026-12-25T01:37+05:00"
+   "last_ok": "2026-12-25T03:00+05:00"
   },
   "castore": {
    "pages": 87,
@@ -280,7 +277,7 @@
     "stoves": 40,
     "printers": 17
    },
-   "last_ok": "2026-12-25T01:37+05:00"
+   "last_ok": "2026-12-25T03:00+05:00"
   },
   "diskont": {
    "pages": 60,
@@ -297,7 +294,7 @@
     "kitchen": 21,
     "printers": 8
    },
-   "last_ok": "2026-12-25T01:37+05:00"
+   "last_ok": "2026-12-25T03:00+05:00"
   },
   "ispace": {
    "pages": 20,
@@ -332,14 +329,14 @@
     "no_price": 0,
     "not_tech": 29
    },
-   "last_ok": "2026-12-25T01:37+05:00"
+   "last_ok": "2026-12-25T03:00+05:00"
   },
   "pcmarket": {
    "pages": 21,
-   "items": 2060,
+   "items": 2062,
    "errors": [],
    "per_cat": {
-    "monitors": 177,
+    "monitors": 179,
     "other": 1334,
     "audio": 217,
     "laptops": 109,
@@ -347,18 +344,18 @@
     "tv": 54,
     "ac": 25
    },
-   "last_ok": "2026-12-25T01:37+05:00"
+   "last_ok": "2026-12-25T03:00+05:00"
   },
   "brandstore": {
    "pages": 1184,
-   "items": 1115,
+   "items": 1113,
    "errors": [],
    "per_cat": {
     "printers": 209,
     "monitors": 104,
     "phones": 250,
     "laptops": 418,
-    "tablets": 53,
+    "tablets": 51,
     "watches": 44,
     "tv": 37
    },
@@ -367,15 +364,17 @@
     "no_block": 0,
     "no_price": 0
    },
-   "last_ok": "2026-12-25T01:37+05:00"
+   "last_ok": "2026-12-25T03:00+05:00"
   }
  },
- "stale": {},
+ "stale": {
+  "karcher": 445
+ },
  "ram_split": 43,
  "merged": 115,
  "brand_split": 17,
- "products": 22469,
- "matched_2plus": 1724,
+ "products": 22472,
+ "matched_2plus": 1725,
  "cats": {
   "phones": [
    504,
@@ -386,15 +385,15 @@
    49
   ],
   "tablets": [
-   299,
+   298,
    43
   ],
   "tv": [
-   853,
+   854,
    111
   ],
   "monitors": [
-   496,
+   497,
    19
   ],
   "audio": [
@@ -423,7 +422,7 @@
   ],
   "kitchen": [
    1127,
-   276
+   277
   ],
   "stoves": [
    670,
@@ -442,40 +441,40 @@
    82
   ],
   "other": [
-   12110,
+   12112,
    280
   ]
  },
  "unkeyed_sample": [
   "Vivo Y32 6/128GB Black",
   "Vivo Y32 6/256GB Black",
-  "Умная колонка Яндекс Станция Мини с часами с Алисой, Черный, 10Вт",
-  "Умная портативная колонка Яндекс Станция Стрит с Алисой, 30 Вт Green",
   "Умная портативная колонка Яндекс Станция Стрит с Алисой, 30 Вт Grey",
+  "Умная колонка Яндекс Станция Мини с часами с Алисой, Черный, 10Вт",
   "Умная колонка Яндекс Станция Лайт с Алисой, Лимон, 5Вт",
   "Яндекс колонка Яндекс Станция Лайт 2 Фиолетовый без часов",
   "Умная колонка Яндекс Станция Лайт 2 Графитовый",
+  "Умная портативная колонка Яндекс Станция Стрит с Алисой, 30 Вт Green",
   "Умная портативная колонка Яндекс Станция Стрит с Алисой, 30 Вт Black",
   "Наушники вставные беспроводные Green Earbuds",
   "Смарт часы Green Ultra Black",
-  "Мясорубка Аксион М321.01",
-  "Мясорубка Аксион М41.01",
   "Мясорубка Аксион М12.11",
-  "Мясорубка Аксион М21.01"
+  "Мясорубка Аксион М21.01",
+  "Мясорубка Аксион М41.00",
+  "Мясорубка Аксион М41.01"
  ],
  "keys_sample": {
   "phones": [
-   "phones:iphone 18 pro max 256gb :: openshop 20129000 Смартфон Apple iPhone 18 Pro Max 256GB Silver (eSI | alif 20475506 Смартфон Apple iPhone 18 Pro Max 256 ГБ (nanoSim+e | macbro 20990000 iPhone 18 Pro Max Burgundy 256GB Single SIM | beeline 21359000 Apple IPhone 18 Pro Max, 256 GB SIM+eSIM | idea 21999000 Смартфон iPhone 18 Pro Max 256GB Glacier | olcha 22022000 Смартфон Apple iPhone 18 Pro Max 256 GB Burgundy | texnomart 22499000 Apple iPhone 18 Pro Max 12/256GB Голубой | radius 22799000 Смартфон iPhone 18 Pro Max 256GB Burgundy (Бордовы | castore 22949000 Смартфон Apple iPhone 18 Pro Max 256GB Burgundy | diskont 23999000 Смартфон iPhone 18 Pro max burgundy 256gb",
+   "phones:iphone 18 pro max 256gb :: openshop 20129000 Смартфон Apple iPhone 18 Pro Max 256GB Silver (eSI | alif 20475506 Смартфон Apple iPhone 18 Pro Max 256 ГБ (nanoSim+e | macbro 20990000 iPhone 18 Pro Max Burgundy 256GB Single SIM | beeline 21359000 Apple IPhone 18 Pro Max, 256 GB SIM+eSIM | idea 21999000 Смартфон iPhone 18 Pro Max 256GB Glacier | olcha 22022000 Смартфон Apple iPhone 18 Pro Max 256 GB Burgundy | texnomart 22499000 Apple iPhone 18 Pro Max 12/256GB Бордовый | radius 22799000 Смартфон iPhone 18 Pro Max 256GB Burgundy (Бордовы | castore 22949000 Смартфон Apple iPhone 18 Pro Max 256GB Burgundy | diskont 23999000 Смартфон iPhone 18 Pro max burgundy 256gb",
    "phones:iphone 17 pro max 256gb :: openshop 16829000 Смартфон Apple iPhone 17 Pro Max 256GB Cosmic Oran | macbro 17276000 iPhone 17 Pro Max Deep Blue 256GB eSIM | texnomart 18199000 Apple iPhone 17 Pro Max 12/256GB Оранжевый | idea 18199000 Смартфон iPhone 17 Pro Max 256GB Deep Blue | radius 18199000 Смартфон iPhone 17 Pro Max 256GB Silver (Серый) | olcha 18200000 iPhone 17 Pro Max Cosmic Orange 256 GB | beeline 18389000 Apple iPhone 17 Pro Max, 256GB, SIM+eSIM | alif 18399000 Смартфон Apple iPhone 17 Pro Max 256 ГБ (nanoSim+e | castore 18656100 Смартфон Apple iPhone 17 Pro Max 256GB Silver (MFY | diskont 19200000 Apple iPhone 17 Pro Max 256GB Silver",
-   "phones:samsung galaxy a57 128gb :: alif 4989000 Смартфон  Samsung Galaxy A57 5G 8/128 ГБ, Navy | beeline 5099000 Samsung Galaxy A57 5G, 8/128 GB | openshop 5222000 Смартфон Samsung Galaxy A57 5G 8/128GB Серый | olcha 5299000 Samsung Galaxy A57 8/128 Гб Navy | macbro 5850000 Смартфон Samsung Galaxy A57 Awesome Lilac 128 GB D | idea 5999000 Смартфон SAMSUNG Galaxy A57 8/128 Violet (SM-A576B | radius 5999000 Смартфон Samsung Galaxy A57 5G 8/128GB Navy (Синий | castore 6089000 Смартфон SAMSUNG Galaxy A57 5G (128GB) Awesome Gra | texnomart 6199000 Samsung Galaxy A57 8/128GB Темно-синий | diskont 6588000 Смартфон Samsung Galaxy A57 5G 8/128GB Gray",
-   "phones:samsung galaxy s26 ultra 256gb :: openshop 13345000 Смартфон Samsung Galaxy S26 Ultra 5G 12/256GB Coba | olcha 13599000 Смартфон Samsung Galaxy S26 Ultra 5G Violet 256 ГБ | alif 13599000 Смартфон Samsung Galaxy S26 Ultra 5G 12/256 ГБ, фи | texnomart 13999000 Samsung Galaxy S26 Ultra 12/256GB Черный | beeline 14049000 Samsung Galaxy S26 Ultra, 12/256 GB | macbro 14225000 Смартфон Samsung Galaxy S26 Ultra Black 256GB 12GB | radius 14666000 Смартфон Samsung Galaxy S26 Ultra 5G 12/256GB Blac | diskont 14999000 Samsung Galaxy S26 Ultra 12/256GB White | idea 15999000 Смартфон Samsung Galaxy S26 Ultra 12/256 Black | castore 17819000 Смартфон SAMSUNG Galaxy S26 Ultra 5G (256GB) Black",
+   "phones:samsung galaxy a57 128gb :: alif 4989000 Смартфон  Samsung Galaxy A57 5G 8/128 ГБ, Navy | beeline 5099000 Samsung Galaxy A57 5G, 8/128 GB | openshop 5222000 Смартфон Samsung Galaxy A57 5G 8/128GB Серый | olcha 5299000 Samsung Galaxy A57 8/128 Гб Navy | macbro 5850000 Смартфон Samsung Galaxy A57 Awesome Lilac 128 GB D | idea 5999000 Смартфон SAMSUNG Galaxy A57 8/128 Violet (SM-A576B | radius 5999000 Смартфон Samsung Galaxy A57 5G 8/128GB Navy (Синий | castore 6089000 Смартфон SAMSUNG Galaxy A57 5G (128GB) Awesome Gra | texnomart 6199000 Samsung Galaxy A57 8/128GB Серый | diskont 6588000 Смартфон Samsung Galaxy A57 5G 8/128GB Gray",
+   "phones:samsung galaxy s26 ultra 256gb :: openshop 13345000 Смартфон Samsung Galaxy S26 Ultra 5G 12/256GB Черн | olcha 13599000 Смартфон Samsung Galaxy S26 Ultra 5G Violet 256 ГБ | alif 13599000 Смартфон Samsung Galaxy S26 Ultra 5G 12/256 ГБ, фи | texnomart 13999000 Samsung Galaxy S26 Ultra 12/256GB Черный | beeline 14049000 Samsung Galaxy S26 Ultra, 12/256 GB | macbro 14225000 Смартфон Samsung Galaxy S26 Ultra Black 256GB 12GB | radius 14666000 Смартфон Samsung Galaxy S26 Ultra 5G 12/256GB Blac | diskont 14999000 Samsung Galaxy S26 Ultra 12/256GB White | idea 15999000 Смартфон Samsung Galaxy S26 Ultra 12/256 Black | castore 17819000 Смартфон SAMSUNG Galaxy S26 Ultra 5G (256GB) Black",
    "phones:samsung galaxy s26 ultra 512gb :: alif 15650000 Смартфон  Samsung Galaxy S26 Ultra 5G 12/512 ГБ, ф | olcha 15749000 Смартфон Samsung Galaxy S26 Ultra 5G Violet 512 ГБ | beeline 15999000 Samsung Galaxy S26 Ultra, 12/512 GB | openshop 16148000 Смартфон Samsung Galaxy S26 Ultra 5G 12/512GB Черн | macbro 16565000 Смартфон Samsung Galaxy S26 Ultra Black 512GB 12GB | texnomart 16599000 Samsung Galaxy S26 Ultra 12/512GB Фиолетовый кобал | radius 16836000 Смартфон Samsung Galaxy S26 Ultra 5G 12/512GB Blac | idea 17999000 Смартфон Samsung Galaxy S26 Ultra 12/512 Black | castore 19939000 Смартфон SAMSUNG Galaxy S26 Ultra 5G (512GB) Cobal | diskont 19999000 Samsung Galaxy S26 Ultra 12/512GB Violet",
-   "phones:iphone 18 pro 256gb :: idea 18599000 Смартфон iPhone 18 Pro 256GB Glacier | beeline 18600000 Apple IPhone 18 Pro, 256 GB SIM+eSIM | openshop 18899000 Смартфон Apple iPhone 18 Pro 256GB Silver (eSIM +  | alif 19380000 Смартфон Apple iPhone 18 Pro 256 ГБ (nanoSim+eSim) | texnomart 19579000 Apple iPhone 18 Pro 12/256GB Голубой | macbro 19979000 iPhone 18 Pro Burgundy 256GB Single SIM | radius 19990000 Смартфон iPhone 18 Pro 256GB Burgundy (Бордовый) | castore 19999900 Смартфон Apple iPhone 18 Pro 256GB Burgundy | olcha 20631000 Смартфон Apple iPhone 18 Pro 256 GB Burgundy",
-   "phones:iphone 18 pro 512gb :: openshop 21979000 Смартфон Apple iPhone 18 Pro 512GB Glacier (eSIM + | beeline 22899000 Apple IPhone 18 Pro, 512 GB SIM+eSIM | macbro 23480000 iPhone 18 Pro Burgundy 512GB Single SIM | alif 23600000 Смартфон Apple iPhone 18 Pro 512 ГБ (nanoSim+eSim) | radius 24399000 Смартфон iPhone 18 Pro 512GB Black (Черный) | texnomart 24736000 Apple iPhone 18 Pro 12/512GB Черный | idea 24799000 Смартфон iPhone 18 Pro 512GB Black | olcha 24999000 Смартфон Apple iPhone 18 Pro 512 GB Glacier | castore 25099000 Смартфон Apple iPhone 18 Pro 512GB Glacier",
-   "phones:iphone 17 256gb :: openshop 11974000 Смартфон Apple iPhone 17 256GB White (eSIM + eSIM) | macbro 12830000 iPhone 17 Lavender 256GB Single SIM | alif 12994000 Смартфон Apple iPhone 17 256 ГБ  (nanoSim+eSim), P | beeline 12999000 Apple iPhone 17, 256 GB, SIM+eSIM | radius 12999000 Смартфон iPhone 17 256GB Sage (Зеленый) | idea 14299000 Смартфон iPhone 17 256GB Black | castore 14519000 Смартфон Apple iPhone 17 256GB Black | texnomart 14599000 Apple iPhone 17 8/256GB Белый | diskont 15000000 Apple iPhone 17 256ГБ Чёрный",
+   "phones:iphone 18 pro 256gb :: idea 18599000 Смартфон iPhone 18 Pro 256GB Glacier | beeline 18600000 Apple IPhone 18 Pro, 256 GB SIM+eSIM | openshop 18899000 Смартфон Apple iPhone 18 Pro 256GB Silver (eSIM +  | alif 19380000 Смартфон Apple iPhone 18 Pro 256 ГБ (nanoSim+eSim) | texnomart 19579000 Apple iPhone 18 Pro 12/256GB Burgundy | macbro 19979000 iPhone 18 Pro Burgundy 256GB Single SIM | radius 19990000 Смартфон iPhone 18 Pro 256GB Burgundy (Бордовый) | castore 19999900 Смартфон Apple iPhone 18 Pro 256GB Burgundy | olcha 20631000 Смартфон Apple iPhone 18 Pro 256 GB Burgundy",
+   "phones:iphone 18 pro 512gb :: openshop 21979000 Смартфон Apple iPhone 18 Pro 512GB Glacier (eSIM + | beeline 22899000 Apple IPhone 18 Pro, 512 GB SIM+eSIM | macbro 23480000 iPhone 18 Pro Burgundy 512GB Single SIM | alif 23600000 Смартфон Apple iPhone 18 Pro 512 ГБ (nanoSim+eSim) | radius 24399000 Смартфон iPhone 18 Pro 512GB Black (Черный) | texnomart 24736000 Apple iPhone 18 Pro 12/512GB Бордовый | idea 24799000 Смартфон iPhone 18 Pro 512GB Black | olcha 24999000 Смартфон Apple iPhone 18 Pro 512 GB Glacier | castore 25099000 Смартфон Apple iPhone 18 Pro 512GB Glacier",
+   "phones:iphone 17 256gb :: openshop 11974000 Смартфон Apple iPhone 17 256GB White (eSIM + eSIM) | macbro 12830000 iPhone 17 Lavender 256GB Single SIM | alif 12994000 Смартфон Apple iPhone 17 256 ГБ  (nanoSim+eSim), P | beeline 12999000 Apple iPhone 17, 256 GB, SIM+eSIM | radius 12999000 Смартфон iPhone 17 256GB Sage (Зеленый) | idea 14299000 Смартфон iPhone 17 256GB Black | castore 14519000 Смартфон Apple iPhone 17 256GB Black | texnomart 14599000 Apple iPhone 17 8/256GB Черный | diskont 15000000 Apple iPhone 17 256ГБ Чёрный",
    "phones:honor x8d 128gb :: alif 3314000 Смартфон  Honor X8d 8/128 ГБ, Черный | texnomart 3334000 Honor X8D 8/128GB Бархатный серый | olcha 3371428 Смартфон HONOR X8d Silver 8/128GB | idea 3399000 Смартфон Honor X8d 8/128 Velvet Black | beeline 3719000 Honor X8d, 8/128 GB | radius 3999000 Смартфон Honor X8d 8/128GB Black (Черный) | openshop 4048000 Смартфон Honor X8d 8/128GB Черный | diskont 4200000 Смартфон Honor x8d 8/128gb Light Blue | castore 4499000 Смартфон HONOR X8d 8/128GB Вельветовый черный",
    "phones:iphone air 256gb :: openshop 12099000 Смартфон Apple iPhone Air 256GB Light Gold | macbro 12990000 iPhone Air Space Black 256GB eSIM | alif 12999000 Смартфон Apple iPhone Air 256 ГБ, белый | olcha 13199000 Iphone Air 12/256 GB Light Gold | beeline 13359000 Apple iPhone Air, 256 GB, eSIM | diskont 13999000 Apple iPhone Air 256GB Space Black | texnomart 14999000 Apple iPhone Air 12/256GB Небесно-голубой | idea 14999000 Смартфон iPhone Air 256GB Space Black | castore 16739000 Смартфон Apple iPhone Air 256GB Cloud White (MG2M4",
-   "phones:samsung galaxy a27 128gb :: alif 3515000 Смартфон Samsung Galaxy A27 5G 6/128 ГБ, Titanium  | texnomart 3699000 Samsung Galaxy A27 5G 6/128GB Черный | olcha 3699000 Смартфон Samsung Galaxy A27 5G 6/128GB Pink | openshop 3748000 Смартфон Samsung Galaxy A27 5G 6/128GB Синий | beeline 3799000 Samsung Galaxy A27 5G, 6/128 GB | macbro 3996000 Смартфон Samsung Galaxy A27 Black 128GB | radius 3999000 Смартфон Samsung Galaxy A27 5G 6/128GB Blue (Синий | castore 4079000 Смартфон SAMSUNG Galaxy A27 5G (128GB) Blue | idea 4199000 Смартфон Samsung Galaxy A27 5G 6/128 Light Pink",
+   "phones:samsung galaxy a27 128gb :: alif 3515000 Смартфон Samsung Galaxy A27 5G 6/128 ГБ, Titanium  | texnomart 3699000 Samsung Galaxy A27 5G 6/128GB Светло-розовый | olcha 3699000 Смартфон Samsung Galaxy A27 5G 6/128GB Pink | openshop 3748000 Смартфон Samsung Galaxy A27 5G 6/128GB Синий | beeline 3799000 Samsung Galaxy A27 5G, 6/128 GB | macbro 3996000 Смартфон Samsung Galaxy A27 Black 128GB | radius 3999000 Смартфон Samsung Galaxy A27 5G 6/128GB Blue (Синий | castore 4079000 Смартфон SAMSUNG Galaxy A27 5G (128GB) Blue | idea 4199000 Смартфон Samsung Galaxy A27 5G 6/128 Light Pink",
    "phones:samsung galaxy a37 256gb :: alif 4999000 Смартфон  Samsung Galaxy A37 5G 8/256 ГБ, Awesome  | beeline 5029000 Samsung Galaxy A37 5G, 8/256 GB | olcha 5130000 Samsung Galaxy A37 Pink 8/256 ГБ | openshop 5222000 Смартфон Samsung Galaxy A37 5G 8/256GB Lavender | texnomart 5299000 Samsung Galaxy A37 8/256GB Серый | idea 5299000 Смартфон SAMSUNG Galaxy A37 8/256 Gray (SM-A376EZA | macbro 5336000 Смартфон Samsung Galaxy A37 Awesome Lavender 256GB | castore 5409000 Смартфон SAMSUNG Galaxy A37 5G (256GB) Awesome Cha | radius 5799000 Смартфон Samsung Galaxy A37 5G 8/256GB Graygreen ("
   ],
   "washers": [
@@ -521,16 +520,16 @@
    "audio:logitech:h390 :: olcha 390000 Проводная USB-гарнитура Logitech H390, полноразмер | maxcom 417000 Компьютерная гарнитура Logitech Stereo Headset H39 | pcmarket 525000 LOGITECH H390 Corded Headset — BLACK — USB"
   ],
   "laptops": [
-   "laptops:apple:macbookneo:a18pro:8-512 :: openshop 10299000 Ноутбук Apple MacBook Neo 13\" A18 Pro 8/512GB Indi | beeline 10320000 Ноутбук Apple MacBook Neo 13 Ru/Eng / A18 Pro / 8G | texnomart 10499000 Ноутбук Apple MacBook Neo 13 Z1TT0001Y A18 Pro 6-c | pcmarket 10800000 Apple Macbook Neo 13 · A18 Pro · 6 CPU · 5 GPU · L | radius 10939000 Ноутбук Apple MacBook Neo Touch ID 8GB 512GB SSD S | macbro 11450000 Ноутбук Apple MacBook Neo Blush 512 GB 8 GB",
+   "laptops:apple:macbookneo:a18pro:8-512 :: openshop 10299000 Ноутбук Apple MacBook Neo 13\" A18 Pro 8/512GB Silv | beeline 10320000 Ноутбук Apple MacBook Neo 13 Ru/Eng / A18 Pro / 8G | texnomart 10499000 Ноутбук Apple MacBook Neo 13 MHFG4RU/A A18 Pro 6-c | pcmarket 10800000 Apple Macbook Neo 13 · A18 Pro · 6 CPU · 5 GPU · L | radius 10939000 Ноутбук Apple MacBook Neo Touch ID 8GB 512GB SSD S | macbro 11450000 Ноутбук Apple MacBook Neo Blush 512 GB 8 GB",
    "laptops:apple:macbookair13:m5:16-512 :: macbro 15855000 Ноутбук Apple MacBook Air 13-inch M5 Starlight 512 | pcmarket 16200000 Apple MacBook Air 13 · M5 · 10CPU · 8GPU · LPDDR 1 | openshop 16999000 Ноутбук Apple MacBook Air 13.6\" M5 16/512GB Starli | olcha 19190600 Ноутбук Apple MacBook Air 13\" M5 Blue 16/512GB | idea 19899000 Ноутбук Apple MacBook Air 13-inch M5 16/512GB Silv",
-   "laptops:apple:macbookneo:a18pro:8-256 :: texnomart 8999000 Ноутбук Apple MacBook Neo 13 Z1TU00020 A18 Pro 6-c | openshop 8999000 Ноутбук Apple MacBook Neo 13\" A18 Pro 8/256GB Silv | beeline 9000000 Ноутбук Apple MacBook Neo 13 Ru/Eng / A18 Pro / 8G | macbro 9960000 Ноутбук Apple MacBook Neo Blush 256 GB 8 GB | pcmarket 10950000 Apple Macbook Neo 13 · A18 Pro · 6 CPU · 5 GPU · L",
+   "laptops:apple:macbookneo:a18pro:8-256 :: texnomart 8999000 Ноутбук Apple MacBook Neo 13 Z1TQ00020 A18 Pro 6-c | openshop 8999000 Ноутбук Apple MacBook Neo 13\" A18 Pro 8/256GB Silv | beeline 9000000 Ноутбук Apple MacBook Neo 13 Ru/Eng / A18 Pro / 8G | macbro 9960000 Ноутбук Apple MacBook Neo Blush 256 GB 8 GB | pcmarket 10950000 Apple Macbook Neo 13 · A18 Pro · 6 CPU · 5 GPU · L",
    "laptops:acer:aspirelite:i31305u:8-512 :: brandstore 5490000 Ноутбук Acer Aspire Lite AL16-52P / i3-1305U / 8GB | pcmarket 5990000 Acer Aspire Lite AL16-54P · Intel Core i3-1305U ·  | openshop 6389000 Ноутбук Acer Aspire Lite AL15-53 i3-1305U 8GB DD4  | olcha 7681666 Ноутбук Acer Aspire Lite AL16-52P i3-1305U DDR5 8G",
    "laptops:apple:macbookair13:m5:16-1024 :: openshop 19855000 Ноутбук Apple MacBook Air 13.6\" M5 16/1TB Midnight | pcmarket 20500000 Apple MacBook Air 13 · M5 · 10CPU · 10GPU · LPDDR  | macbro 22960000 Ноутбук Apple MacBook Air 13-inch M5 Starlight 1TB | olcha 23485000 Ноутбук Apple MacBook Air 13\" M5 Blue 16/1TB",
    "laptops:apple:macbookpro16:m5max:36-2048 :: openshop 48199000 Ноутбук Apple MacBook Pro 16\" M5 Max 36/2TB Silver | pcmarket 48900000 Apple MacBook Pro 16 · M5 Max · 18CPU · 32GPU · LP | macbro 56560000 Ноутбук Apple Macbook Pro 16 M5 Max Space Black 2T | olcha 64245500 Ноутбук Apple MacBook Pro 16 M5 Max 36/2TB",
    "laptops:hp:15:i3n305:8-256 :: brandstore 5449000 Ноутбук HP 15-fd0021ci / i3-N305 / 8GB / SSD 256GB | radius 5949000 Ноутбук HP Core i3-N305 8GB 256GB SSD 15.6 Touch F | openshop 6299000 Ноутбук HP Laptop 15-FD0133WM I3-N305 8ГБ 256ГБ 15 | olcha 7095000 Ноутбук HP Laptop 15-fd0131wm i3-N305 8GB/256GB SS",
    "laptops:acer:swift:i31315u:8-512 :: maxcom 9966300 Ноутбук Acer Swift / Intel Core i3-1315U / 8GB / 5 | diskont 10126000 Acer Swift i3-1315U 8/512GB SSD NX.KMZER.006 | brandstore 11699000 Ноутбук Acer Swift Go / i3-1315U / 8GB / SSD 512GB",
    "laptops:apple:macbookpro14:m5:16-1024 :: macbro 23595000 Ноутбук Apple Macbook Pro 14 M5 Space Black 1TB 16 | openshop 24099000 Ноутбук Apple MacBook Pro 14.2\" M5 16/1ТБ Space Bl | olcha 24382000 Apple MacBook Pro 14\" (M5) 16/1TB",
-   "laptops:apple:macbookair15:m5:16-512 :: openshop 18199000 Ноутбук Apple MacBook Air 15.3\" M5 16/512GB Sky Bl | macbro 19600000 Ноутбук Apple MacBook Air 15-inch M5 Midnight 512G | pcmarket 22670000 Apple MacBook Air 15 · M5 · 10CPU · 10GPU · LPDDR ",
+   "laptops:apple:macbookair15:m5:16-512 :: openshop 18199000 Ноутбук Apple MacBook Air 15.3\" M5 16/512GB Midnig | macbro 19600000 Ноутбук Apple MacBook Air 15-inch M5 Midnight 512G | pcmarket 22670000 Apple MacBook Air 15 · M5 · 10CPU · 10GPU · LPDDR ",
    "laptops:apple:macbookpro14:m5pro:24-1024 :: pcmarket 30900000 Apple MacBook Pro 14 · M5 Pro · 15CPU · 16GPU · LP | openshop 31099000 Ноутбук Apple MacBook Pro 14.2\" M5 Pro 24GB/1TB Si | macbro 33550000 Ноутбук Apple Macbook Pro 14 M5 Pro Space Black 24",
    "laptops:apple:macbookpro16:m5max:48-2048 :: openshop 57730000 Ноутбук Apple MacBook Pro 16\" M5 Max 48/2TB Silver | macbro 64760000 Ноутбук Apple Macbook Pro 16 M5 Max Space Black 2T | olcha 73700000 Ноутбук Apple MacBook Pro 16 M5 Max 48/2TB"
   ],
