@@ -1,13 +1,14 @@
-"""Diagnostic: CA Store old-price markup and the empty categories (robots.txt respected via scrape.get)."""
+"""Diagnostic: structure of CA Store audio, watch and fridge pages (robots.txt respected via scrape.get)."""
 import os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from scrape import get
 os.makedirs('docs/data/probe17', exist_ok=True)
-t = get('https://castore.uz/vse-noutbuki/').text
-i = t.find('class="ca_price_tag_old')
-print('=== OLD'); print(t[max(0, i - 500):i + 900] if i >= 0 else 'none')
-for slug in ['kholodilniki', 'naushniki-i-garnitury', 'smart-chasy']:
-    r = get(f'https://castore.uz/{slug}/'); x = r.text
-    print('SLUG', slug, r.status_code, r.url, len(x), 'cards', x.count('class="product_slider-card'), re.findall(r'<title>(.*?)</title>', x, re.S)[:1])
-h = get('https://castore.uz/').text
-print('LINKS', sorted(set(l for l in re.findall(r'href="(/[a-z0-9\-/]+/)"', h) if re.search(r'holod|kholod|naush|chas|watch|audio', l)))[:40])
+for slug in ['kholodilniki', 'naushniki', 'smart-chasy', 'umnye-chasy', 'audiotekhnika']:
+    t = get(f'https://castore.uz/{slug}/').text
+    body = t[t.find('<body'):]
+    cards = body.split('class="product_slider-card')[1:]
+    print('SLUG', slug, 'cards', len(cards), 'withprice', sum('itemprop="price"' in c for c in cards), 'pagen', sorted(set(re.findall(r'href="(/[^"?]+/\?PAGEN_\d+=\d+)"', t)))[-2:])
+    i = t.find('id="catalog_main_section_list"')
+    print(' main_list', i >= 0)
+    print(' subs', sorted(set(re.findall(rf'href="(/(?:{slug})/[a-z0-9\-_]+/)"', t)))[:30])
+    print(' catlinks', sorted(set(re.findall(r'href="(/[a-z0-9\-_]*(?:holodil|kholod|morozil|naushnik|chasy|braslet)[a-z0-9\-_]*/)"', t)))[:30])
