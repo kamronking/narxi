@@ -1029,6 +1029,9 @@ def radius(limit=None):
 ACCESSORY = re.compile(r'^(кабель|переходник|адаптер|кронштейн|крепление|держатель|подставка|чехол|сумка|рюкзак|коврик|пленка|плёнка|стекло|защитн|салфет|чистящ|фильтр|картридж|тонер|блок питания|зарядн)', re.I)
 def _dev_cat(title):
     return 'other' if ACCESSORY.search(title) else cat_of_name(title)
+# PC Market files every product under its own categories: those are more reliable than the title ("27″ Gaming Monitor")
+PCMARKET_CATS = {'Ноутбуки': 'laptops', 'Мониторы': 'monitors', 'Телевизоры': 'tv', 'Принтеры и МФУ': 'printers',
+                 'Наушники': 'audio', 'Колонки': 'audio', 'Кондиционеры': 'ac'}
 def pcmarket():
     # WooCommerce's public Store API: the whole catalogue, 100 products per request
     rep, items = _rep(), []
@@ -1049,8 +1052,10 @@ def pcmarket():
             title = _html.unescape(p.get('name') or '').strip()
             if not price or not title: continue
             img = (p.get('images') or [{}])[0].get('src')
+            names = [_html.unescape(c.get('name') or '') for c in p.get('categories') or []]
+            cid = next((PCMARKET_CATS[n] for n in names if n in PCMARKET_CATS), 'other')
             items.append({'store': 'pcmarket', 'title': title, 'price': price, 'old': reg if reg > price else None,
-                          'url': p.get('permalink'), 'stock': 'ok' if p.get('is_in_stock') else 'out', 'img': img, 'cat': _dev_cat(title)})
+                          'url': p.get('permalink'), 'stock': 'ok' if p.get('is_in_stock') else 'out', 'img': img, 'cat': cid})
         page += 1
     return _fin(items, rep)
 # one request per product, so only the kinds of devices people compare
@@ -1079,7 +1084,7 @@ def brandstore(limit=None):
         if isinstance(o, list): o = o[0] if o else {}
         try: price = int(float(o.get('price') or 0))
         except (TypeError, ValueError): price = 0
-        title = _html.unescape(d.get('name') or '').strip()
+        title = re.sub(r'(?i)(\d\s?[tg]b)(nvme|ssd)', r'\1 \2', _html.unescape(d.get('name') or '').strip())  # "1TbNVME"
         if not price or not title or o.get('priceCurrency') != 'UZS': miss['no_price'] += 1; continue
         img = d.get('image')
         if isinstance(img, list): img = img[0] if img else None
