@@ -1,28 +1,24 @@
-"""Candidate stores: robots.txt first; stop if the site refuses the robot. No protection bypass."""
-import os, re, sys, time, requests, urllib.robotparser as rp
+"""Look at the product data of three candidates (robots.txt respected via scrape.get)."""
+import json, os, re, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from scrape import get
 os.makedirs('docs/data/probe17', exist_ok=True)
-UA='NarxiBot/0.1 (+https://github.com/kamronking/narxi; price comparison)'
-H={'User-Agent':UA,'Accept-Language':'ru-RU,ru;q=0.9'}
-C="""ishonch.uz goodzone.uz sello.uz gammatech.uz maxprofit.uz sitronic.uz dunno.uz ubuy.uz allgood.uz texnoboom.uz macstore.uz ishop.uz istore.uz mi.uz brandstore.uz technomax.uz malika.uz baraka.uz notebook.uz pcmarket.uz compday.uz mobi.uz phonex.uz samsungstore.uz artelshop.uz shop.artelgroup.org premier.uz rulon.uz bozor.com zoodmall.uz""".split()
-def g(u):
-    time.sleep(1)
-    return requests.get(u,headers=H,timeout=20)
-for d in C:
-    try:
-        r=g(f'https://{d}/robots.txt')
-        if r.status_code in (401,403,429) or r.status_code>=500: print('R',d,'refused',r.status_code); continue
-        p=rp.RobotFileParser(); p.parse(r.text.splitlines() if r.status_code==200 else [])
-        if not p.can_fetch(UA,f'https://{d}/'): print('R',d,'robots disallow'); continue
-        h=g(f'https://{d}/'); t=h.text
-        m=re.search(r'<title[^>]*>(.*?)</title>',t,re.S)
-        print('R',d,h.status_code,h.url,len(t),h.headers.get('server'),'sum',len(re.findall(r'сум|so.m',t,re.I)),'ld',t.count('application/ld+json'),
-              'woo',int('woocommerce' in t.lower()),'shopify',int('cdn.shopify' in t),'bitrix',int('/bitrix/' in t),'opencart',int('route=' in t),'next',int('__NEXT_DATA__' in t or '__next_f' in t),'nuxt',int('__NUXT' in t),'|',(m.group(1).strip()[:90] if m else None))
-        if h.status_code!=200: continue
-        for path in ['/products.json?limit=3','/wp-json/wc/store/v1/products?per_page=3','/sitemap.xml']:
-            u=h.url.rstrip('/').split('/')
-            u='/'.join(u[:3])+path
-            if not p.can_fetch(UA,u): continue
-            x=g(u)
-            if x.status_code==200: print('A',d,path.split('?')[0],len(x.text),x.headers.get('content-type'),x.text[:250].replace('\n',' '))
-    except Exception as e:
-        print('R',d,'ERR',type(e).__name__)
+r = get('https://pcmarket.uz/wp-json/wc/store/v1/products?per_page=100')
+d = r.json()
+print('R pc total', r.headers.get('X-WP-Total'), 'pages', r.headers.get('X-WP-TotalPages'))
+x = d[0]; print('R pc', json.dumps({k: x.get(k) for k in ('name','permalink','prices','is_in_stock','categories')}, ensure_ascii=False)[:900])
+print('R pc currencies', sorted({p['prices']['currency_code'] for p in d}), 'instock', sum(p['is_in_stock'] for p in d), 'zero', sum(p['prices']['price'] in ('0','') for p in d))
+for p in d[:8]: print('R pc', p['prices']['price'], p['name'][:80], [c['name'] for c in p['categories']][:3])
+for host in ['samsungstore.uz', 'brandstore.uz']:
+    print('R', host, 'robots', get(f'https://{host}/robots.txt').text[:600].replace('\n', ' ; '))
+    sm = get(f'https://{host}/sitemap.xml').text
+    locs = re.findall(r'<loc>\s*([^<]+?)\s*</loc>', sm)
+    prods = [u for u in locs if re.search(r'/(product|products|shop)/|iphone|galaxy|noutbuk|monitor', u, re.I)]
+    print('R', host, 'locs', len(locs), 'prodlike', len(prods), prods[:6], prods[-4:])
+    for u in ([u for u in prods if re.search(r'/product', u)] or prods)[-3:]:
+        try:
+            t = get(u).text
+            ld = re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', t, re.S)
+            print('R', host, 'PAGE', u, len(t), [b[:700].replace('\n', ' ') for b in ld if 'Product' in b][:1], 'sum', re.findall(r'[\d\s\xa0]{6,}\s*(?:сум|so.m|UZS)', t)[:3])
+        except Exception as e:
+            print('R', host, u, repr(e)[:100])
