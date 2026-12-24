@@ -1,10 +1,13 @@
-"""Validate the fixed castore() against the live site."""
-import json, os, re, sys
+"""Diagnostic: CA Store old-price markup and the empty categories (robots.txt respected via scrape.get)."""
+import os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from scrape import castore, get
+from scrape import get
 os.makedirs('docs/data/probe17', exist_ok=True)
-items, rep = castore()
-print('RESULT', json.dumps({'n': len(items), 'rep': rep, 'plans': sum(1 for i in items if i.get('plans')), 'old': sum(1 for i in items if i.get('old')), 'img': sum(1 for i in items if i.get('img')), 'out': sum(1 for i in items if i['stock']=='out')}, ensure_ascii=False))
-for i in items[:3] + items[-3:]: print('ITEM', json.dumps(i, ensure_ascii=False))
 t = get('https://castore.uz/vse-noutbuki/').text
-print('OLDCLASSES', sorted(set(re.findall(r'class="([^"]*old[^"]*)"', t)))[:20])
+i = t.find('class="ca_price_tag_old')
+print('=== OLD'); print(t[max(0, i - 500):i + 900] if i >= 0 else 'none')
+for slug in ['kholodilniki', 'naushniki-i-garnitury', 'smart-chasy']:
+    r = get(f'https://castore.uz/{slug}/'); x = r.text
+    print('SLUG', slug, r.status_code, r.url, len(x), 'cards', x.count('class="product_slider-card'), re.findall(r'<title>(.*?)</title>', x, re.S)[:1])
+h = get('https://castore.uz/').text
+print('LINKS', sorted(set(l for l in re.findall(r'href="(/[a-z0-9\-/]+/)"', h) if re.search(r'holod|kholod|naush|chas|watch|audio', l)))[:40])
