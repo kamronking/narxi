@@ -1025,8 +1025,75 @@ def radius(limit=None):
                       'url': u, 'stock': 'ok' if 'InStock' in str(o.get('availability')) else 'out', 'img': img, 'cat': c})
     return _fin(items, rep)
 
+# accessories that name the device they are for ("кронштейн для монитора") must not land in that device's category
+ACCESSORY = re.compile(r'^(кабель|переходник|адаптер|кронштейн|крепление|держатель|подставка|чехол|сумка|рюкзак|коврик|пленка|плёнка|стекло|защитн|салфет|чистящ|фильтр|картридж|тонер|блок питания|зарядн)', re.I)
+def _dev_cat(title):
+    return 'other' if ACCESSORY.search(title) else cat_of_name(title)
+# PC Market files every product under its own categories: those are more reliable than the title ("27″ Gaming Monitor")
+PCMARKET_CATS = {'Ноутбуки': 'laptops', 'Мониторы': 'monitors', 'Телевизоры': 'tv', 'Принтеры и МФУ': 'printers',
+                 'Наушники': 'audio', 'Колонки': 'audio', 'Кондиционеры': 'ac'}
+def pcmarket():
+    # WooCommerce's public Store API: the whole catalogue, 100 products per request
+    rep, items = _rep(), []
+    page, pages = 1, 1
+    while page <= min(pages, 60):
+        url = f'https://pcmarket.uz/wp-json/wc/store/v1/products?per_page=100&page={page}'
+        try:
+            r = get(url); rep['pages'] += 1
+            prods = r.json()
+            pages = int(r.headers.get('X-WP-TotalPages') or 1)
+        except Exception as e:
+            rep['errors'].append(f'{url}: {e!r}'[:160]); break
+        for p in prods:
+            pr = p.get('prices') or {}
+            if pr.get('currency_code') != 'UZS': continue
+            unit = 10 ** int(pr.get('currency_minor_unit') or 0)
+            price, reg = num(pr.get('price')) // unit, num(pr.get('regular_price')) // unit
+            title = _html.unescape(p.get('name') or '').strip()
+            if not price or not title: continue
+            img = (p.get('images') or [{}])[0].get('src')
+            names = [_html.unescape(c.get('name') or '') for c in p.get('categories') or []]
+            cid = next((PCMARKET_CATS[n] for n in names if n in PCMARKET_CATS), 'other')
+            items.append({'store': 'pcmarket', 'title': title, 'price': price, 'old': reg if reg > price else None,
+                          'url': p.get('permalink'), 'stock': 'ok' if p.get('is_in_stock') else 'out', 'img': img, 'cat': cid})
+        page += 1
+    return _fin(items, rep)
+# one request per product, so only the kinds of devices people compare
+BRANDSTORE_SLUGS = r'/productPage/(smartfon|planshet|noutbuk|monitor|televizor|smart-chasy|umnye-chasy|printer|mfu)-'
+def brandstore(limit=None):
+    # product pages from the sitemap (robots.txt allows /productPage/), each with a schema.org Product block
+    rep, items = _rep(), []
+    try:
+        sm = get('https://brandstore.uz/sitemap.xml').text
+    except Exception as e:
+        rep['errors'].append(f'sitemap: {e!r}'[:160]); return _fin(items, rep)
+    urls = [u for u in re.findall(r'<loc>\s*(https://brandstore\.uz/productPage/[^<\s]+)\s*</loc>', sm)
+            if re.search(BRANDSTORE_SLUGS, u)]
+    rep['listed'] = len(urls)
+    if limit: urls = urls[::max(1, len(urls) // limit)][:limit]
+    miss = rep['skipped'] = {'no_block': 0, 'no_price': 0}
+    for u in urls:
+        try:
+            r = get(u); rep['pages'] += 1
+            if r.status_code != 200: continue
+        except Exception as e:
+            rep['errors'].append(f'{u}: {e!r}'[:160]); continue
+        d = _radius_ld(r.content.decode('utf-8', 'replace'))
+        if not d: miss['no_block'] += 1; continue
+        o = d.get('offers') or {}
+        if isinstance(o, list): o = o[0] if o else {}
+        try: price = int(float(o.get('price') or 0))
+        except (TypeError, ValueError): price = 0
+        title = re.sub(r'(?i)(\d\s?[tg]b)(nvme|ssd)', r'\1 \2', _html.unescape(d.get('name') or '').strip())  # "1TbNVME"
+        if not price or not title or o.get('priceCurrency') != 'UZS': miss['no_price'] += 1; continue
+        img = d.get('image')
+        if isinstance(img, list): img = img[0] if img else None
+        items.append({'store': 'brandstore', 'title': title, 'price': price, 'old': None, 'url': u,
+                      'stock': 'ok' if 'InStock' in str(o.get('availability')) else 'out', 'img': img, 'cat': _dev_cat(title)})
+    return _fin(items, rep)
+
 STORES = {'texnomart': texnomart, 'olcha': olcha, 'alif': alif, 'beeline': beeline, 'macbro': macbro,
-          'idea': idea, 'maxcom': maxcom, 'woot': woot, 'avtech': avtech, 'tezz': tezz, 'karcher': karcher, 'openshop': openshop, 'castore': castore, 'diskont': diskont, 'ispace': ispace, 'radius': radius}
+          'idea': idea, 'maxcom': maxcom, 'woot': woot, 'avtech': avtech, 'tezz': tezz, 'karcher': karcher, 'openshop': openshop, 'castore': castore, 'diskont': diskont, 'ispace': ispace, 'radius': radius, 'pcmarket': pcmarket, 'brandstore': brandstore}
 
 OTHER_CHUNKS = 8
 def khash(k):
