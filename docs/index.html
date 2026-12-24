@@ -600,7 +600,7 @@ function renderHome(){const D=deals();
   LIST=()=>IDX.filter(r=>r[4]>1).sort((a,b)=>b[4]-a[4]||b[5]-a[5]).map(r=>r[0]);
   view.innerHTML=`<div class="greet in-up">${t('hi')}, <b>${esc(USER?USER.name.split(' ')[0]:t('guest'))}</b> 👋</div>
    <section class="hero in-up" style="--i:1"><div class="hl"><h1>${t('h1a')} <em>${t('h1b')}</em></h1>
-    <div class="facts"><button class="live rf" id="rf">${t('upd')} ${updTxt()} ${rfIcon}</button><span>${fmt(nModels())} ${tn('models',nModels())}</span><span>${Object.keys(DATA.stores).length} ${tn('storesN',Object.keys(DATA.stores).length)}</span></div>${igBtn('sm')}</div>${heroCard(D)}</section>
+    <div class="facts"><button class="live rf" id="rf">${t('upd')} ${updTxt()} ${rfIcon}</button><span>${fmt(nModels())} ${tn('models',nModels())}</span><span>${Object.values(DATA.stores).filter(v=>v.ok!==false).length} ${tn('storesN',Object.values(DATA.stores).filter(v=>v.ok!==false).length)}</span></div>${igBtn('sm')}</div>${heroCard(D)}</section>
    ${storeMarquee()}
    ${brandRibbon()}
    <div class="chips" role="group" id="hcats">${META.cats.map(c=>`<button data-hc="${c.id}">${esc(LANG==='ru'?c.ru:c.uz)}<span class="n">${fmt(c.n)}</span></button>`).join('')}</div>

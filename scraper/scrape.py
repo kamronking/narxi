@@ -812,10 +812,11 @@ def openshop():
 
 # mionline: since Nov 2026 the whole site sits behind a Cloudflare bot challenge (403 "Just a moment..."),
 # so it is switched off; mionline() stays here to re-enable if they open access or give us a feed.
-# CA Store (castore.uz, Bitrix): category listings carry schema.org Product microdata per card
-# (name, price in UZS, link). robots.txt allows the catalog; paging is ?PAGEN_<n>=<page>.
+# CA Store (castore.uz, Bitrix): each "product_slider-card" block carries microdata
+# (name, price in UZS) and a link. robots.txt allows the catalog; paging is ?PAGEN_<n>=<page>.
 CASTORE_CATS = {'phones': ['vse-smartfony'], 'laptops': ['vse-noutbuki'], 'tablets': ['planshety'], 'tv': ['vse-televizory'],
-                'monitors': ['monitory'], 'audio': ['naushniki-i-garnitury'], 'watches': ['smart-chasy'], 'fridges': ['kholodilniki'],
+                'monitors': ['monitory'], 'audio': ['besprovodnye-tws-', 'nakladnye-i-polnorazmernye'], 'watches': ['umnye-chasy'],
+                'fridges': ['kholodilniki_1', 'morozilniki'],
                 'washers': ['stiralnye-mashiny'], 'ac': ['konditsionery'], 'home': ['pylesosy'], 'kitchen': ['mikrovolnovye-pechi'],
                 'stoves': ['plity-elektricheskie', 'plity-gazovye', 'plity-kombinirovannye'], 'printers': ['printery-mfu']}
 def castore():
@@ -836,7 +837,7 @@ def castore():
                         param = pg[0][0]; last = max(int(n) for k, n in pg if k == param)
                 body = t[t.find('<body'):]
                 new = 0
-                for card in body.split('itemtype="http://schema.org/Product"')[1:]:
+                for card in body.split('class="product_slider-card')[1:]:
                     m_u = re.search(r'href="(/product/[^"]+)"', card)
                     m_n = re.search(r'itemprop="name" content="([^"]+)"', card)
                     m_p = re.search(r'itemprop="price" content="(\d+)"', card)
@@ -854,14 +855,14 @@ def castore():
                     if c == 'phones':
                         title = re.sub(r'\s*\bSM-[A-Z0-9]+(?:/[A-Z]+)?', '', title, flags=re.I)
                     m_i = re.search(r'<img[^>]+(?:data-src|src)="([^"]+\.(?:jpe?g|png|webp)[^"]*)"', card)
-                    m_o = re.search(r'ca_price_old[^>]*>\s*([\d\s&nbsp;]+)', card)
+                    m_o = re.search(r'ca_price_tag_old_value">\s*<b>([\d\s&nbsp;]+)</b>', card)
                     old = int(re.sub(r'\D', '', m_o.group(1))) if m_o and re.sub(r'\D', '', m_o.group(1)) else None
                     it = {'store': 'castore', 'title': title, 'price': price, 'old': old if old and old > price else None, 'url': u,
-                          'stock': 'out' if 'Нет в наличии' in card[:3000] else 'ok',
+                          'stock': 'out' if 'Нет в наличии' in card else 'ok',
                           'img': (base + m_i.group(1)) if m_i and m_i.group(1).startswith('/') else (m_i.group(1) if m_i else None), 'cat': c}
                     # the card shows the store's own instalment: "Рассрочка 12 мес … 199 333 сум/мес"
-                    m_m = re.search(r'ca_credit_period">\s*(\d{1,2})', card)
-                    m_v = re.search(r'ca_credit_final">\s*<span>([\d\s&nbsp;]+)</span>', card)
+                    m_m = re.search(r'ca_price_tag_term_value">\s*(\d{1,2})', card)
+                    m_v = re.search(r'ca_price_tag_monthly">\s*<b>([\d\s&nbsp;]+)</b>', card)
                     if m_m and m_v:
                         v = int(re.sub(r'\D', '', m_v.group(1)) or 0)
                         if v and price * 0.9 <= v * int(m_m.group(1)) <= price * 2.5:
