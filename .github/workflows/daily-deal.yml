@@ -1,0 +1,42 @@
+name: daily deal post
+run-name: daily deal ${{ inputs.dry == 'true' && '(dry)' || 'post' }}
+# Every morning posts "Bugungi topilma" (picture + caption) to the Telegram channel.
+# Started by the Cloudflare worker at ~08:17 Tashkent (GitHub skips its own schedules often); the schedule below is a fallback.
+on:
+  schedule:
+    - cron: '35 3 * * *'   # 08:35 Tashkent fallback
+  workflow_dispatch:
+    inputs:
+      dry: {description: 'only make the picture, do not post (true/false)', required: false, default: 'false'}
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: daily-deal
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: skip if already posted today
+        id: once
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          today=$(TZ=Asia/Tashkent date +%F)
+          n=$(gh run list -R "$GITHUB_REPOSITORY" -w daily-deal.yml -s success -L 20 --json createdAt,displayTitle \
+              -q "[.[] | select(.displayTitle | test(\"dry\") | not) | .createdAt] | map(select((. | fromdate + 18000 | strftime(\"%Y-%m-%d\")) == \"$today\")) | length")
+          echo "posted_today=$n"; if [ "$n" != "0" ] && [ "${{ inputs.dry }}" != "true" ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v4
+        if: steps.once.outputs.skip != '1'
+        with: {node-version: '20'}
+      - run: cd scraper/daily_deal && npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+        if: steps.once.outputs.skip != '1'
+      - run: node scraper/daily_deal/post.mjs ${{ inputs.dry == 'true' && '--dry' || '' }}
+        if: steps.once.outputs.skip != '1'
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.once.outputs.skip != '1'
+        with: {name: daily-deal, path: out/, retention-days: 7}
