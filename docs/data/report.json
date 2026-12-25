@@ -1,21 +1,19 @@
 {
- "started": "2026-12-25T20:18:07.964393+05:00",
+ "started": "2026-12-25T23:18:05.434019+05:00",
  "stores": {
   "texnomart": {
-   "pages": 1270,
-   "items": 1753,
-   "errors": [
-    "https://texnomart.uz/ru/katalog/naushniki-apple/: HTTP 404"
-   ],
+   "pages": 1272,
+   "items": 1750,
+   "errors": [],
    "per_cat": {
-    "phones": 256,
+    "phones": 255,
     "laptops": 34,
     "tablets": 39,
-    "tv": 184,
+    "tv": 185,
     "monitors": 4,
     "audio": 131,
-    "watches": 85,
-    "fridges": 98,
+    "watches": 83,
+    "fridges": 97,
     "washers": 95,
     "ac": 22,
     "home": 163,
@@ -50,7 +48,7 @@
     "months": null,
     "known": 0
    },
-   "last_ok": "2026-12-25T20:18+05:00"
+   "last_ok": "2026-12-25T23:18+05:00"
   },
   "olcha": {
    "pages": 599,
@@ -75,7 +73,7 @@
     "ac": 117
    },
    "in_stock": 11980,
-   "last_ok": "2026-12-25T20:18+05:00"
+   "last_ok": "2026-12-25T23:18+05:00"
   },
   "alif": {
    "pages": 120,
@@ -90,7 +88,7 @@
    },
    "cats": 6,
    "budget_left": 380,
-   "last_ok": "2026-12-25T20:18+05:00"
+   "last_ok": "2026-12-25T23:18+05:00"
   },
   "beeline": {
    "pages": 36,
@@ -114,7 +112,7 @@
     "18": 56.0,
     "24": 75.0
    },
-   "last_ok": "2026-12-25T20:18+05:00"
+   "last_ok": "2026-12-25T23:18+05:00"
   },
   "macbro": {
    "pages": 4,
@@ -132,11 +130,11 @@
     "care": 21,
     "monitors": 3
    },
-   "last_ok": "2026-12-25T20:18+05:00"
+   "last_ok": "2026-12-25T23:18+05:00"
   },
   "idea": {
    "pages": 53,
-   "items": 1878,
+   "items": 1877,
    "errors": [],
    "per_cat": {
     "other": 416,
@@ -145,7 +143,7 @@
     "kitchen": 278,
     "audio": 155,
     "care": 93,
-    "phones": 231,
+    "phones": 230,
     "home": 147,
     "watches": 47,
     "tablets": 26,
@@ -157,7 +155,7 @@
     "fridges": 66,
     "ac": 42
    },
-   "last_ok": "2026-12-25T20:18+05:00"
+   "last_ok": "2026-12-25T23:18+05:00"
   },
   "maxcom": {
    "pages": 170,
@@ -176,13 +174,13 @@
    },
    "cats": 50,
    "budget_left": 0,
-   "last_ok": "2026-12-25T20:18+05:00"
+   "last_ok": "2026-12-25T23:18+05:00"
   },
   "woot": {
    "pages": 0,
    "items": 0,
    "errors": [
-    "home: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.woot.uz', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.woot.uz', port=443) at 0x7fbbb47ece90>, 'Connection to www.woot.uz timed out. (connect timeout=30)'))\"))"
+    "home: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.woot.uz', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.woot.uz', port=443) at 0x7f74baa73320>, 'Connection to www.woot.uz timed out. (connect timeout=30)'))\"))"
    ],
    "per_cat": {}
   },
@@ -199,7 +197,7 @@
    },
    "cats": 121,
    "budget_left": 94,
-   "last_ok": "2026-12-25T20:18+05:00"
+   "last_ok": "2026-12-25T23:18+05:00"
   },
   "tezz": {
    "pages": 90,
@@ -216,7 +214,7 @@
    },
    "cats": 12,
    "budget_left": 110,
-   "last_ok": "2026-12-25T20:18+05:00"
+   "last_ok": "2026-12-25T23:18+05:00"
   },
   "karcher": {
    "pages": 4,
@@ -229,23 +227,23 @@
     "tablets": 1,
     "care": 2
    },
-   "last_ok": "2026-12-25T20:18+05:00"
+   "last_ok": "2026-12-25T23:18+05:00"
   },
   "openshop": {
    "pages": 161,
-   "items": 3778,
+   "items": 3775,
    "errors": [],
    "per_cat": {
-    "11-telefonlar-va-planshetlar": 798,
-    "8-video-va-kompyuter-texnikalari": 1194,
+    "11-telefonlar-va-planshetlar": 801,
+    "8-video-va-kompyuter-texnikalari": 1190,
     "4-maishiy-texnika": 726,
-    "3-aksessuarlar-va-gadjetlar": 941,
+    "3-aksessuarlar-va-gadjetlar": 939,
     "56-go-zallik-va-sog-lik": 119,
-    "phones": 497,
-    "other": 1739,
-    "tablets": 140,
-    "monitors": 88,
+    "phones": 498,
+    "tablets": 141,
+    "other": 1737,
     "laptops": 166,
+    "monitors": 88,
     "climate": 52,
     "audio": 298,
     "printers": 7,
@@ -256,18 +254,18 @@
     "washers": 62,
     "ac": 41,
     "fridges": 48,
-    "watches": 140,
+    "watches": 137,
     "care": 78
    },
    "budget_left": 539,
-   "last_ok": "2026-12-25T20:18+05:00"
+   "last_ok": "2026-12-25T23:18+05:00"
   },
   "castore": {
    "pages": 88,
-   "items": 1151,
+   "items": 1150,
    "errors": [],
    "per_cat": {
-    "phones": 347,
+    "phones": 346,
     "laptops": 119,
     "tablets": 23,
     "tv": 97,
@@ -282,21 +280,24 @@
     "stoves": 40,
     "printers": 17
    },
-   "last_ok": "2026-12-25T20:18+05:00"
+   "last_ok": "2026-12-25T23:18+05:00"
   },
   "diskont": {
-   "pages": 34,
-   "items": 172,
+   "pages": 17,
+   "items": 239,
    "errors": [],
    "per_cat": {
-    "phones": 96,
-    "washers": 1,
-    "tv": 50,
+    "phones": 42,
+    "washers": 23,
+    "tv": 24,
     "laptops": 10,
-    "kitchen": 7,
+    "home": 48,
+    "ac": 24,
+    "fridges": 39,
+    "kitchen": 21,
     "printers": 8
    },
-   "last_ok": "2026-12-25T20:18+05:00"
+   "last_ok": "2026-12-25T23:18+05:00"
   },
   "ispace": {
    "pages": 20,
@@ -306,12 +307,12 @@
   },
   "radius": {
    "pages": 730,
-   "items": 701,
+   "items": 700,
    "errors": [],
    "per_cat": {
     "kitchen": 102,
     "fridges": 22,
-    "phones": 253,
+    "phones": 252,
     "stoves": 14,
     "other": 17,
     "watches": 55,
@@ -331,7 +332,7 @@
     "no_price": 0,
     "not_tech": 29
    },
-   "last_ok": "2026-12-25T20:18+05:00"
+   "last_ok": "2026-12-25T23:18+05:00"
   },
   "pcmarket": {
    "pages": 21,
@@ -346,18 +347,18 @@
     "tv": 54,
     "ac": 25
    },
-   "last_ok": "2026-12-25T20:18+05:00"
+   "last_ok": "2026-12-25T23:18+05:00"
   },
   "brandstore": {
    "pages": 1184,
-   "items": 1115,
+   "items": 1114,
    "errors": [],
    "per_cat": {
     "printers": 209,
     "monitors": 104,
     "phones": 250,
     "laptops": 418,
-    "tablets": 53,
+    "tablets": 52,
     "watches": 44,
     "tv": 37
    },
@@ -366,63 +367,63 @@
     "no_block": 0,
     "no_price": 0
    },
-   "last_ok": "2026-12-25T20:18+05:00"
+   "last_ok": "2026-12-25T23:18+05:00"
   }
  },
  "stale": {},
  "ram_split": 43,
- "merged": 105,
- "brand_split": 15,
- "products": 22373,
- "matched_2plus": 1695,
+ "merged": 112,
+ "brand_split": 14,
+ "products": 22402,
+ "matched_2plus": 1720,
  "cats": {
   "phones": [
-   512,
-   191
+   500,
+   187
   ],
   "laptops": [
    1111,
    50
   ],
   "tablets": [
-   296,
+   297,
    43
   ],
   "tv": [
-   855,
-   111
+   850,
+   105
   ],
   "monitors": [
    498,
    19
   ],
   "audio": [
-   1378,
+   1379,
    134
   ],
   "watches": [
-   436,
+   433,
    33
   ],
   "fridges": [
-   662,
-   76
+   679,
+   80
   ],
   "washers": [
-   618,
-   132
+   619,
+   134
   ],
   "ac": [
-   517,
-   21
+   526,
+   32
   ],
   "home": [
-   759,
-   138
+   782,
+   152
   ],
   "kitchen": [
-   1129,
-   278
+   1130,
+   281
   ],
   "stoves": [
    671,
@@ -441,41 +442,69 @@
    82
   ],
   "other": [
-   12050,
-   281
+   12046,
+   282
   ]
  },
  "unkeyed_sample": [
-  "Vivo Y32 6/256GB Black",
   "Vivo Y32 6/128GB Black",
-  "Умная портативная колонка Яндекс Станция Стрит с Алисой, 30 Вт Black",
-  "Умная колонка Яндекс Станция Лайт с Алисой, Лимон, 5Вт",
-  "Умная колонка Яндекс Станция Мини с часами с Алисой, Черный, 10Вт",
-  "Умная портативная колонка Яндекс Станция Стрит с Алисой, 30 Вт Green",
-  "Умная портативная колонка Яндекс Станция Стрит с Алисой, 30 Вт Grey",
-  "Яндекс колонка Яндекс Станция Лайт 2 Фиолетовый без часов",
+  "Vivo Y32 6/256GB Black",
   "Умная колонка Яндекс Станция Лайт 2 Графитовый",
+  "Умная портативная колонка Яндекс Станция Стрит с Алисой, 30 Вт Green",
+  "Умная портативная колонка Яндекс Станция Стрит с Алисой, 30 Вт Black",
+  "Умная портативная колонка Яндекс Станция Стрит с Алисой, 30 Вт Grey",
+  "Умная колонка Яндекс Станция Мини с часами с Алисой, Черный, 10Вт",
+  "Умная колонка Яндекс Станция Лайт с Алисой, Лимон, 5Вт",
+  "Яндекс колонка Яндекс Станция Лайт 2 Фиолетовый без часов",
   "Наушники вставные беспроводные Green Earbuds",
   "Смарт часы Green Ultra Black",
+  "Мясорубка Аксион М41.00",
   "Мясорубка Аксион М61.02",
-  "Мясорубка Аксион М321.01",
   "Мясорубка Аксион М12.11",
   "Мясорубка Аксион М21.01"
  ],
  "keys_sample": {
   "phones": [
-   "phones:iphone 18 pro max 256gb :: openshop 20129000 Смартфон Apple iPhone 18 Pro Max 256GB Silver (eSI | beeline 21359000 Apple IPhone 18 Pro Max, 256 GB SIM+eSIM | macbro 21480000 iPhone 18 Pro Max Burgundy 256GB Single SIM | alif 21699000 Смартфон Apple iPhone 18 Pro Max 256 ГБ (eSIM), Gl | idea 21999000 Смартфон iPhone 18 Pro Max 256GB Glacier | olcha 22022000 Смартфон Apple iPhone 18 Pro Max 256 GB Burgundy | texnomart 22499000 Apple iPhone 18 Pro Max 12/256GB Черный | radius 22799000 Смартфон iPhone 18 Pro Max 256GB Burgundy (Бордовы | castore 22949000 Смартфон Apple iPhone 18 Pro Max 256GB Burgundy | diskont 23999000 Смартфон iPhone 18 Pro max burgundy 256gb",
+   "phones:iphone 18 pro max 256gb :: openshop 20129000 Смартфон Apple iPhone 18 Pro Max 256GB Silver (eSI | beeline 21359000 Apple IPhone 18 Pro Max, 256 GB SIM+eSIM | macbro 21480000 iPhone 18 Pro Max Burgundy 256GB Single SIM | alif 21699000 Смартфон Apple iPhone 18 Pro Max 256 ГБ (eSIM), Gl | idea 21999000 Смартфон iPhone 18 Pro Max 256GB Glacier | olcha 22022000 Смартфон Apple iPhone 18 Pro Max 256 GB Burgundy | texnomart 22499000 Apple iPhone 18 Pro Max 12/256GB Голубой | radius 22799000 Смартфон iPhone 18 Pro Max 256GB Burgundy (Бордовы | castore 22949000 Смартфон Apple iPhone 18 Pro Max 256GB Burgundy | diskont 23999000 Смартфон iPhone 18 Pro max burgundy 256gb",
    "phones:iphone 17 pro max 256gb :: macbro 17276000 iPhone 17 Pro Max Deep Blue 256GB eSIM | openshop 17434000 Смартфон Apple iPhone 17 Pro Max 256GB Cosmic Oran | texnomart 18199000 Apple iPhone 17 Pro Max 12/256GB Оранжевый | idea 18199000 Смартфон iPhone 17 Pro Max 256GB Deep Blue | radius 18199000 Смартфон iPhone 17 Pro Max 256GB Silver (Серый) | olcha 18200000 iPhone 17 Pro Max Cosmic Orange 256 GB | beeline 18389000 Apple iPhone 17 Pro Max, 256GB, SIM+eSIM | alif 18399000 Смартфон Apple iPhone 17 Pro Max 256 ГБ (nanoSim+e | castore 18656100 Смартфон Apple iPhone 17 Pro Max 256GB Silver (MFY | diskont 19200000 Apple iPhone 17 Pro Max 256GB Silver",
-   "phones:samsung galaxy a57 128gb :: alif 4989000 Смартфон  Samsung Galaxy A57 5G 8/128 ГБ, Navy | beeline 5099000 Samsung Galaxy A57 5G, 8/128 GB | openshop 5222000 Смартфон  Samsung Galaxy A57 5G 8/128GB Navy | olcha 5299000 Samsung Galaxy A57 8/128 Гб Navy | macbro 5850000 Смартфон Samsung Galaxy A57 Awesome Lilac 128 GB D | idea 5999000 Смартфон SAMSUNG Galaxy A57 8/128 Violet (SM-A576B | radius 5999000 Смартфон Samsung Galaxy A57 5G 8/128GB Navy (Синий | castore 6089000 Смартфон SAMSUNG Galaxy A57 5G (128GB) Awesome Gra | texnomart 6199000 Samsung Galaxy A57 8/128GB Темно-синий | diskont 6588000 Смартфон Samsung Galaxy A57 5G 8/128GB Gray",
-   "phones:samsung galaxy s26 ultra 256gb :: openshop 13345000 Смартфон Samsung Galaxy S26 Ultra 5G 12/256GB Coba | olcha 13599000 Смартфон Samsung Galaxy S26 Ultra 5G Violet 256 ГБ | alif 13599000 Смартфон Samsung Galaxy S26 Ultra 5G 12/256 ГБ, фи | texnomart 13999000 Samsung Galaxy S26 Ultra 12/256GB Черный | beeline 14049000 Samsung Galaxy S26 Ultra, 12/256 GB | macbro 14225000 Смартфон Samsung Galaxy S26 Ultra Black 256GB 12GB | radius 14666000 Смартфон Samsung Galaxy S26 Ultra 5G 12/256GB Blac | diskont 14999000 Samsung Galaxy S26 Ultra 12/256GB White | idea 15999000 Смартфон Samsung Galaxy S26 Ultra 12/256 Black | castore 17819000 Смартфон SAMSUNG Galaxy S26 Ultra 5G (256GB) Black",
+   "phones:samsung galaxy a57 128gb :: alif 4989000 Смартфон  Samsung Galaxy A57 5G 8/128 ГБ, Navy | beeline 5099000 Samsung Galaxy A57 5G, 8/128 GB | openshop 5222000 Смартфон Samsung Galaxy A57 5G 8/128GB Фиолетовый | olcha 5299000 Samsung Galaxy A57 8/128 Гб Navy | macbro 5850000 Смартфон Samsung Galaxy A57 Awesome Lilac 128 GB D | idea 5999000 Смартфон SAMSUNG Galaxy A57 8/128 Violet (SM-A576B | radius 5999000 Смартфон Samsung Galaxy A57 5G 8/128GB Navy (Синий | castore 6089000 Смартфон SAMSUNG Galaxy A57 5G (128GB) Awesome Gra | texnomart 6199000 Samsung Galaxy A57 8/128GB Серый | diskont 6588000 Смартфон Samsung Galaxy A57 5G 8/128GB Gray",
+   "phones:samsung galaxy s26 ultra 256gb :: openshop 13345000 Смартфон Samsung Galaxy S26 Ultra 5G 12/256GB Черн | olcha 13599000 Смартфон Samsung Galaxy S26 Ultra 5G Violet 256 ГБ | alif 13599000 Смартфон Samsung Galaxy S26 Ultra 5G 12/256 ГБ, фи | texnomart 13999000 Samsung Galaxy S26 Ultra 12/256GB Белый | beeline 14049000 Samsung Galaxy S26 Ultra, 12/256 GB | macbro 14225000 Смартфон Samsung Galaxy S26 Ultra Black 256GB 12GB | radius 14666000 Смартфон Samsung Galaxy S26 Ultra 5G 12/256GB Blac | diskont 14999000 Samsung Galaxy S26 Ultra 12/256GB White | idea 15999000 Смартфон Samsung Galaxy S26 Ultra 12/256 Black | castore 17819000 Смартфон SAMSUNG Galaxy S26 Ultra 5G (256GB) Black",
    "phones:samsung galaxy s26 ultra 512gb :: alif 15650000 Смартфон  Samsung Galaxy S26 Ultra 5G 12/512 ГБ, ф | olcha 15749000 Смартфон Samsung Galaxy S26 Ultra 5G Violet 512 ГБ | beeline 15999000 Samsung Galaxy S26 Ultra, 12/512 GB | openshop 16148000 Смартфон Samsung Galaxy S26 Ultra 5G 12/512GB Coba | macbro 16565000 Смартфон Samsung Galaxy S26 Ultra Black 512GB 12GB | texnomart 16599000 Samsung Galaxy S26 Ultra 12/512GB Фиолетовый кобал | radius 16836000 Смартфон Samsung Galaxy S26 Ultra 5G 12/512GB Blac | idea 17999000 Смартфон Samsung Galaxy S26 Ultra 12/512 Black | castore 19939000 Смартфон SAMSUNG Galaxy S26 Ultra 5G (512GB) Cobal | diskont 19999000 Samsung Galaxy S26 Ultra 12/512GB Violet",
    "phones:iphone 18 pro 256gb :: idea 18599000 Смартфон iPhone 18 Pro 256GB Glacier | castore 18599907 Смартфон Apple iPhone 18 Pro 256GB Burgundy | beeline 18600000 Apple IPhone 18 Pro, 256 GB SIM+eSIM | openshop 18899000 Смартфон Apple iPhone 18 Pro 256GB Silver (eSIM +  | alif 19380000 Смартфон Apple iPhone 18 Pro 256 ГБ (nanoSim+eSim) | texnomart 19579000 Apple iPhone 18 Pro 12/256GB Голубой | macbro 19979000 iPhone 18 Pro Burgundy 256GB Single SIM | radius 19990000 Смартфон iPhone 18 Pro 256GB Burgundy (Бордовый) | olcha 20631000 Смартфон Apple iPhone 18 Pro 256 GB Burgundy",
-   "phones:iphone 18 pro 512gb :: openshop 21979000 Смартфон Apple iPhone 18 Pro 512GB Glacier (eSIM + | beeline 22899000 Apple IPhone 18 Pro, 512 GB SIM+eSIM | macbro 23480000 iPhone 18 Pro Burgundy 512GB Single SIM | alif 23600000 Смартфон Apple iPhone 18 Pro 512 ГБ (nanoSim+eSim) | radius 24399000 Смартфон iPhone 18 Pro 512GB Black (Черный) | texnomart 24736000 Apple iPhone 18 Pro 12/512GB Бордовый | idea 24799000 Смартфон iPhone 18 Pro 512GB Black | castore 25099000 Смартфон Apple iPhone 18 Pro 512GB Glacier | olcha 31218000 Смартфон Apple iPhone 18 Pro 512 GB Burgundy",
-   "phones:iphone 17 256gb :: openshop 11974000 Смартфон Apple iPhone 17 256GB White (eSIM + eSIM) | macbro 12830000 iPhone 17 Lavender 256GB Single SIM | alif 12994000 Смартфон Apple iPhone 17 256 ГБ  (nanoSim+eSim), P | beeline 12999000 Apple iPhone 17, 256 GB, SIM+eSIM | radius 12999000 Смартфон iPhone 17 256GB Sage (Зеленый) | idea 14299000 Смартфон iPhone 17 256GB Black | castore 14519000 Смартфон Apple iPhone 17 256GB Black | texnomart 14599000 Apple iPhone 17 8/256GB Голубой | diskont 15000000 Apple iPhone 17 256ГБ Чёрный",
-   "phones:honor 600 lite 256gb :: beeline 4299000 Honor 600 Lite, 8/256 GB | olcha 4890000 Смартфон Honor 600 Lite 8/256GB Desert Gold | openshop 4948000 Смартфон Honor 600 Lite 8/256GB Золотой | idea 4999000 Смартфон Honor 600 Lite 8/256 Desert Gold | radius 5199000 Смартфон Honor 600 Lite 8/256GB Black (Черный) | texnomart 5248000 Honor 600 Lite 8/256GB Черный Бархат | alif 5359000 Смартфон Honor 600 Lite 8/256 ГБ, Velvet Grey | castore 5559000 Смартфон HONOR 600 Lite 8/256GB Вельветовый серый | diskont 5820000 Смартфон Honor 600 Lite 8/256gb Velvet black",
-   "phones:honor x8d 128gb :: alif 3314000 Смартфон  Honor X8d 8/128 ГБ, Черный | olcha 3324717 Смартфон HONOR X8d Silver 8/128GB | texnomart 3334000 Honor X8D 8/128GB Бархатный серый | idea 3399000 Смартфон Honor X8d 8/128 Velvet Black | beeline 3719000 Honor X8d, 8/128 GB | radius 3999000 Смартфон Honor X8d 8/128GB Black (Черный) | openshop 4048000 Смартфон Honor X8d 8/128GB Черный | diskont 4200000 Смартфон Honor x8d 8/128gb Light Blue | castore 4499000 Смартфон HONOR X8d 8/128GB Вельветовый черный",
-   "phones:iphone air 256gb :: openshop 12099000 Смартфон Apple iPhone Air 256GB Light Gold | macbro 12990000 iPhone Air Space Black 256GB eSIM | alif 12999000 Смартфон Apple iPhone Air 256 ГБ, белый | olcha 13199000 Iphone Air 12/256 GB Light Gold | beeline 13359000 Apple iPhone Air, 256 GB, eSIM | diskont 13999000 Apple iPhone Air 256GB Space Black | texnomart 14999000 Apple iPhone Air 12/256GB Небесно-голубой | idea 14999000 Смартфон iPhone Air 256GB Space Black | castore 16739000 Смартфон Apple iPhone Air 256GB Cloud White (MG2M4",
-   "phones:samsung galaxy a27 128gb :: alif 3515000 Смартфон Samsung Galaxy A27 5G 6/128 ГБ, Titanium  | texnomart 3699000 Samsung Galaxy A27 5G 6/128GB Черный | olcha 3699000 Смартфон Samsung Galaxy A27 5G 6/128GB Pink | openshop 3748000 Смартфон Samsung Galaxy A27 5G 6/128GB Черный | beeline 3799000 Samsung Galaxy A27 5G, 6/128 GB | macbro 3996000 Смартфон Samsung Galaxy A27 Black 128GB | radius 3999000 Смартфон Samsung Galaxy A27 5G 6/128GB Blue (Синий | castore 4079000 Смартфон SAMSUNG Galaxy A27 5G (128GB) Blue | idea 4199000 Смартфон Samsung Galaxy A27 5G 6/128 Light Pink"
+   "phones:iphone 17 256gb :: openshop 11974000 Смартфон Apple iPhone 17 256GB White (eSIM + eSIM) | macbro 12830000 iPhone 17 Lavender 256GB Single SIM | alif 12994000 Смартфон Apple iPhone 17 256 ГБ  (nanoSim+eSim), P | beeline 12999000 Apple iPhone 17, 256 GB, SIM+eSIM | radius 12999000 Смартфон iPhone 17 256GB Sage (Зеленый) | idea 14299000 Смартфон iPhone 17 256GB Black | castore 14519000 Смартфон Apple iPhone 17 256GB Black | texnomart 14599000 Apple iPhone 17 8/256GB Белый | diskont 15000000 Apple iPhone 17 256ГБ Чёрный",
+   "phones:iphone air 256gb :: openshop 12099000 Смартфон Apple iPhone Air 256GB Light Gold | macbro 12990000 iPhone Air Space Black 256GB eSIM | alif 12999000 Смартфон Apple iPhone Air 256 ГБ, белый | olcha 13199000 Iphone Air 12/256 GB Light Gold | beeline 13359000 Apple iPhone Air, 256 GB, eSIM | diskont 13999000 Apple iPhone Air 256GB Space Black | texnomart 14999000 Apple iPhone Air 12/256GB Космический черный | idea 14999000 Смартфон iPhone Air 256GB Space Black | castore 16739000 Смартфон Apple iPhone Air 256GB Cloud White (MG2M4",
+   "phones:samsung galaxy a27 128gb :: alif 3515000 Смартфон Samsung Galaxy A27 5G 6/128 ГБ, Titanium  | texnomart 3699000 Samsung Galaxy A27 5G 6/128GB Черный | olcha 3699000 Смартфон Samsung Galaxy A27 5G 6/128GB Pink | openshop 3748000 Смартфон Samsung Galaxy A27 5G 6/128GB Синий | beeline 3799000 Samsung Galaxy A27 5G, 6/128 GB | macbro 3996000 Смартфон Samsung Galaxy A27 Black 128GB | radius 3999000 Смартфон Samsung Galaxy A27 5G 6/128GB Blue (Синий | castore 4079000 Смартфон SAMSUNG Galaxy A27 5G (128GB) Blue | idea 4199000 Смартфон Samsung Galaxy A27 5G 6/128 Light Pink",
+   "phones:samsung galaxy a37 256gb :: alif 4999000 Смартфон  Samsung Galaxy A37 5G 8/256 ГБ, Awesome  | beeline 5029000 Samsung Galaxy A37 5G, 8/256 GB | olcha 5130000 Samsung Galaxy A37 Pink 8/256 ГБ | openshop 5222000 Смартфон Samsung Galaxy A37 5G 8/256GB Lavender | texnomart 5299000 Samsung Galaxy A37 8/256GB Серый | idea 5299000 Смартфон SAMSUNG Galaxy A37 8/256 Gray (SM-A376EZA | macbro 5336000 Смартфон Samsung Galaxy A37 Awesome Lavender 256GB | castore 5409000 Смартфон SAMSUNG Galaxy A37 5G (256GB) Awesome Cha | radius 5799000 Смартфон Samsung Galaxy A37 5G 8/256GB Graygreen (",
+   "phones:samsung galaxy a57 256gb :: alif 6069000 Смартфон  Samsung Galaxy A57 5G  8/256 ГБ, Awesome | beeline 6099000 Samsung Galaxy A57 5G, 8/256 GB | openshop 6127000 Смартфон Samsung Galaxy A57 5G 8/256GB Navy | olcha 6262839 Samsung Galaxy A57 8/256 ГБ Navy | macbro 6440000 Смартфон Samsung Galaxy A57 Awesome Lilac 256 GB D | texnomart 6499000 Samsung Galaxy A57 8/256GB Серый | idea 6499000 Смартфон SAMSUNG Galaxy A57 8/256 Violet (SM-A576B | radius 6549000 Смартфон Samsung Galaxy A57 5G 8/256GB Navy (Синий | castore 6839000 Смартфон SAMSUNG Galaxy A57 5G (256GB) Awesome Gra",
+   "phones:samsung galaxy s26 256gb :: openshop 10580000 Смартфон Samsung Galaxy S26 5G 12/256GB Cobalt Vio | alif 11299000 Смартфон  Samsung Galaxy S26 5G 12/256 ГБ, белый  | beeline 11299000 Samsung Galaxy S26, 12/256 GB | idea 11699000 Смартфон Samsung Galaxy S26 12/256 Black | olcha 11899000 Смартфон Samsung Galaxy S26 5G Violet 256 ГБ | macbro 12141000 Смартфон Samsung Galaxy S26 Black 256GB | castore 12149000 Смартфон SAMSUNG Galaxy S26 5G (256GB) White | texnomart 12299000 Samsung Galaxy S26 12/256GB Черный | diskont 15348000 Samsung Galaxy S26 12/256GB White"
+  ],
+  "washers": [
+   "washers:samsung:ww70agas22aeld :: alif 5099000 Стиральная машина Samsung WW70AGAS22AELD, белый | idea 5099000 Стиральная машина Samsung WW70AGAS22AELD | tezz 5280000 Стиральная машина  Samsung WW70AGAS22AELD | openshop 5399000 Стиральная машина Samsung WW70AGAS22AELD, Белый | diskont 5515000 Стиральная машина Samsung WW70AGAS22AELD (7 кг бел | texnomart 5580000 Стиральная машина Samsung WW70AGAS22AELD | castore 5925730 Стиральная машина Samsung WW70AGAS22AELD",
+   "washers:samsung:ww70agas22axld :: alif 5199000 Стиральная машина Samsung WW70AGAS22AXLD, серый | texnomart 5299000 Стиральная машина Samsung WW70AGAS22AXLD | idea 5299000 Стиральная машина Samsung  WW70AGAS22AXLD 7 кг | tezz 5351000 Стиральная машина  Samsung WW70AGAS22AXLD | diskont 5529000 Стиральная машина Samsung WW70AGAS22AXLD (7 кг чер | openshop 5599000 Стиральная машина Samsung WW70AGAS22AXLD | castore 6229000 Стиральная машина Samsung WW70AGAS22AXLD",
+   "washers:lg:f2t9gw9p :: alif 6998000 Стиральная машина LG F2T9GW9P, серый | texnomart 6999000 Стиральная машина LG F2T9GW9P | idea 6999000 Стиральная машина LG F2T9GW9P | tezz 7240000 Стиральная машина  LG F2T9GW9P | castore 7759000 Стиральная машина LG F2T9GW9P | diskont 8388000 Стиральная машина LG F2T9GW9P (8,5 кг черный)",
+   "washers:samsung:ww70ag5s21cxld :: tezz 5140000 Стиральная машина  Samsung WW70AG5S21CXLD | idea 5199000 Стиральная машина SAMSUNG WW70AG5S21CXLD | diskont 5330000 Стиральная машина Samsung WW70AG5S21CXLD (7 кг чер | openshop 5399000 Стиральная машина Samsung WW70AG5S21CXL-D | alif 5499000 Стиральная машина Samsung WW70AG5S21CXLD, серебрис | castore 5969000 Стиральная машина Samsung WW70AG5S21CXLD",
+   "washers:samsung:ww70ag4s21veld :: openshop 4882000 Стиральная машина Samsung WW70AG4S21VELD | tezz 4928000 Стиральная машина  Samsung WW70AG4S21VELD | idea 4999000 Стиральная машина Samsung WW70AG4S21VELD | texnomart 5278000 Стиральная машина Samsung WW70AG4S21VELD | alif 5499000 Стиральная машина Samsung WW70AG4S21VELD,  белый | diskont 5748000 Стиральная машина Samsung WW70AG4S21VELD (7 кг бел",
+   "washers:samsung:ww80ag6l28beld :: alif 6499000 Стиральная машина Samsung WW80AG6L28BELD 8 кг, бел | idea 6899000 Стиральная машина Samsung WW80AG6L28BELD | texnomart 7249000 Стиральная машина Samsung WW80AG6L28BELD | tezz 7463000 Стиральная машина  Samsung WW80AG6L28BELD | diskont 7962000 Стиральная машина Samsung WW80AG6L28BELD (8 кг бел | castore 8309000 Стиральная машина Samsung WW80AG6L28BELD",
+   "washers:samsung:ww80ag6s28aeld :: openshop 6643000 Стиральная машина Samsung WW80AG6S28AELD | castore 6850150 Стиральная машина Samsung WW80AG6S28AELD | tezz 7181000 Стиральная машина  Samsung WW80AG6S28AELD | diskont 7352000 Стиральная машина Samsung WW80AG6S28AELD (8 кг бел | idea 7799000 Стиральная машина Samsung WW80AG6S28AELD | texnomart 7841000 Стиральная машина Samsung WW80AG6S28AELD",
+   "washers:lg:f2v3ps6j :: texnomart 5099000 Стиральная машина LG F2V3PS6J | alif 5389000 Стиральная машина LG F2V3PS6J,  серый | tezz 5878000 Стиральная машина  LG F2V3PS6J | idea 5899000 Стиральная машина LG  F2V3PS6J  8 кг | diskont 6599000 Стиральная машина LG F2V3PS6J (8 кг черный)",
+   "washers:lg:f2v3ps6w :: texnomart 4899000 Стиральная машина LG F2V3PS6W | alif 5199000 Стиральная машина LG F2V3PS6W 8 кг, белый | castore 5749000 Стиральная машина LG F2V3PS6W | tezz 5764000 Стиральная машина  LG F2V3PS6W | idea 5999000 Стиральная машина LG F2V3PS6W 8 кг",
+   "washers:lg:f2v5hs2s :: alif 5489000 Стиральная машина LG F2V5HS2S 7кг, серый | texnomart 5899000 Стиральная машина LG F2V5HS2S | castore 6089000 Стиральная машина LG F2V5HS2S | diskont 6370000 Стиральная машина LG F2V5HS2S (7 кг серый) | idea 6499000 Стиральная машина LG F2V5HS2S 7 кг",
+   "washers:lg:f2v9fw9p :: alif 6999000 Стиральная машина LG F2V9FW9P 9 кг, серый | tezz 7527000 Стиральная машина  LG F2V9FW9P | diskont 8209000 Стиральная машина LG F2V9FW9P (9 кг черный) | texnomart 8299000 Стиральная машина LG F2V9FW9P | idea 8299000 Стиральная машина LG F2V9FW9P 9 кг",
+   "washers:samsung:ww80agas22axld :: alif 6149000 Стиральная машина Samsung WW80AGAS22AXLD 8 кг, Чер | tezz 6196000 Стиральная машина  Samsung WW80AGAS22AX/LD | idea 6199000 Стиральная машина SAMSUNG WW80AGAS22AXLD | openshop 6240000 Стиральная машина Samsung WW80AGAS22AXLD | castore 7029000 Стиральная машина Samsung WW80AGAS22AXLD"
+  ],
+  "kitchen": [
+   "kitchen:premier:la3b+prm20mw :: texnomart 1009000 Микроволновая печь Premier PRM-20MW/LA3-B | castore 1059000 Микроволновая печь PREMIER PRM-20MW/LA4-DG | openshop 1067000 Микроволновая печь Premier PRM-20MW/LA3-B | diskont 1089000 Микроволновая печь Premier PRM-20MW/LA4-DG | radius 1119000 Микроволновка Premier 20л PRM-20MW/KS1-W | olcha 1276042 Микроволновая печь Premier PRM20MW/LA3-B",
+   "kitchen:premier:la5dg+prm23mw :: diskont 1049000 Микроволновая печь Premier PRM-23MW/LA5-W | openshop 1099000 Микроволновая печь Premier PRM-23MW/LA5-DG | castore 1209000 Микроволновая печь PREMIER PRM-23MW/LA5-DG | olcha 1366406 Микроволновая печь Premier PRM-23MW/LA5-DG | radius 1519000 Микроволновая печь Premier 23л PRM-23MW/KS4-W (бел",
+   "kitchen:samsung:me83arw :: texnomart 1641000 Микроволновая печь Samsung ME83ARW/UZ | openshop 1651000 Микроволновая печь Samsung ME83ARW/UZ | idea 1699000 Микроволновая печь Samsung ME83ARW/UZ | diskont 1754000 Микроволновая печь Samsung ME83ARW/UZ | castore 1809000 Микроволновая печь Samsung ME83ARW/UZ",
+   "kitchen:samsung:me83krs1 :: texnomart 1742000 Микроволновая печь Samsung ME83KRS-1/UZ | openshop 1745000 Микроволновая печь Samsung ME83KRS-1/UZ | diskont 1876000 Микроволновая печь Samsung ME83KRS-1/UZ | castore 1919000 Микроволновая печь Samsung ME83KRS-1/UZ | radius 2029000 Микроволновка Samsung ME83KRS-1/UZ",
+   "kitchen:premier:prm20mw+rj4b :: openshop 945000 Микроволновая печь Premier PRM-20MW/RJ4-B чёрный | diskont 948000 Микроволновая печь Premier PRM-20MW/RJ4-B | castore 1009000 Микроволновая печь PREMIER PRM-20MW/RJ4-B | olcha 1171875 Микроволновая печь Premier PRM-20MW/RJ4-B",
+   "kitchen:samsung:me83krw1 :: openshop 1745000 Микроволновая печь Samsung ME83KRW-1/UZ | texnomart 1880000 Микроволновая печь Samsung ME83KRW-1KBW | castore 1919000 Микроволновая печь Samsung ME83KRW-1/UZ | diskont 1935000 Микроволновая печь Samsung ME83KRW-1/UZ",
+   "kitchen:samsung:me88sub :: texnomart 1680000 Микроволновая печь Samsung ME88SUB/BW | idea 1699000 Микроволновая печь Samsung ME88SUB/UZ | openshop 1894000 Микроволновая печь Samsung ME88SUB/UZ | castore 2099000 Микроволновая печь Samsung ME88SUB/UZ",
+   "kitchen:samsung:me88sug :: idea 1799000 Микроволновая печь Samsung ME88SUG/UZ | radius 1799000 Микроволновая печь Samsung ME88SUG/UZ | openshop 1894000 Микроволновая печь Samsung ME88SUG/UZ | castore 2099000 Микроволновая печь Samsung ME88SUG/UZ",
+   "kitchen:samsung:me88sut :: texnomart 1680000 Микроволновая печь Samsung ME88SUT/UZ | radius 1799000 Микроволновая печь Samsung ME88SUT/UZ | idea 1899000 Микроволновая печь Samsung  ME88SUT/UZ | castore 2099000 Микроволновая печь Samsung ME88SUT/UZ",
+   "kitchen:samsung:ms23f301taw :: radius 1699000 Микроволновая печь Samsung MS23F301TAW/UZ | diskont 1814000 Микроволновая печь Samsung MS23F301TAW/UZ | texnomart 1894000 Микроволновая печь Samsung MS23F301TAW/BW | castore 1989000 Микроволновая печь Samsung MS23F301TAW/UZ",
+   "kitchen:samsung:ms23f302tas :: radius 1699000 Микроволновая печь Samsung MS23F302TAS/UZ | texnomart 1894000 Микроволновая печь Samsung MS23F302TAS/UZ | diskont 1899000 Микроволновая печь Samsung MS23F302TAS/UZ | castore 1989000 Микроволновая печь Samsung MS23F302TAS/UZ",
+   "kitchen:bosch:twk1m121 :: alif 571175 Электрочайник Bosch TWK1M121 MyMoment, белый | radius 612000 Электрочайник Bosch TWK1M121 | idea 699000 Электрочайник Bosch TWK1M121 | olcha 787000 Электрочайник Bosch TWK1M121 MyMoment 1.7 л 2400 В"
   ],
   "audio": [
    "audio:t:apple airpods 4 :: openshop 1389000 Беспроводные наушники Apple AirPods 4, Белый | macbro 1785000 Наушники Apple AirPods 4 White | idea 1999000 Беспроводные наушники Apple AirPods 4 | texnomart 2258000 Наушники вставные беспроводные Apple AirPods 4 Whi | olcha 2300000 Беспроводные наушники Apple Airpods 4 | maxcom 2335200 Наушники Apple AirPods 4",
@@ -494,7 +523,7 @@
   "laptops": [
    "laptops:apple:macbookneo:a18pro:8-512 :: openshop 10299000 Ноутбук Apple MacBook Neo 13\" A18 Pro 8/512GB Silv | beeline 10320000 Ноутбук Apple MacBook Neo 13 Ru/Eng / A18 Pro / 8G | texnomart 10499000 Ноутбук Apple MacBook Neo 13 MHFG4RU/A A18 Pro 6-c | pcmarket 10800000 Apple Macbook Neo 13 · A18 Pro · 6 CPU · 5 GPU · L | radius 10939000 Ноутбук Apple MacBook Neo Touch ID 8GB 512GB SSD S | macbro 11450000 Ноутбук Apple MacBook Neo Blush 512 GB 8 GB",
    "laptops:apple:macbookair13:m5:16-512 :: macbro 15855000 Ноутбук Apple MacBook Air 13-inch M5 Starlight 512 | pcmarket 16200000 Apple MacBook Air 13 · M5 · 10CPU · 8GPU · LPDDR 1 | openshop 16999000 Ноутбук Apple MacBook Air 13.6\" M5 16/512GB Silver | olcha 19190600 Ноутбук Apple MacBook Air 13\" M5 Blue 16/512GB | idea 19899000 Ноутбук Apple MacBook Air 13-inch M5 16/512GB Silv",
-   "laptops:apple:macbookneo:a18pro:8-256 :: texnomart 8999000 Ноутбук Apple MacBook Neo 13 Z1TS00022 A18 Pro 6-c | openshop 8999000 Ноутбук Apple MacBook Neo 13\" A18 Pro 8/256GB Silv | beeline 9000000 Ноутбук Apple MacBook Neo 13 Ru/Eng / A18 Pro / 8G | macbro 9960000 Ноутбук Apple MacBook Neo Blush 256 GB 8 GB | pcmarket 10950000 Apple Macbook Neo 13 · A18 Pro · 6 CPU · 5 GPU · L",
+   "laptops:apple:macbookneo:a18pro:8-256 :: texnomart 8999000 Ноутбук Apple MacBook Neo 13 Z1TQ00020 A18 Pro 6-c | openshop 8999000 Ноутбук Apple MacBook Neo 13\" A18 Pro 8/256GB Silv | beeline 9000000 Ноутбук Apple MacBook Neo 13 Ru/Eng / A18 Pro / 8G | macbro 9960000 Ноутбук Apple MacBook Neo Blush 256 GB 8 GB | pcmarket 10950000 Apple Macbook Neo 13 · A18 Pro · 6 CPU · 5 GPU · L",
    "laptops:acer:aspirelite:i31305u:8-512 :: brandstore 5490000 Ноутбук Acer Aspire Lite AL16-52P / i3-1305U / 8GB | pcmarket 5990000 Acer Aspire Lite AL16-54P · Intel Core i3-1305U ·  | openshop 6389000 Ноутбук Acer Aspire Lite AL15-53 i3-1305U 8GB DD4  | olcha 7681666 Ноутбук Acer Aspire Lite AL16-52P i3-1305U DDR5 8G",
    "laptops:apple:macbookair13:m5:16-1024 :: openshop 19855000 Ноутбук Apple MacBook Air 13.6\" M5 16/1TB Midnight | pcmarket 20500000 Apple MacBook Air 13 · M5 · 10CPU · 10GPU · LPDDR  | macbro 22960000 Ноутбук Apple MacBook Air 13-inch M5 Starlight 1TB | olcha 23485000 Ноутбук Apple MacBook Air 13\" M5 Blue 16/1TB",
    "laptops:apple:macbookpro16:m5max:36-2048 :: openshop 48199000 Ноутбук Apple MacBook Pro 16\" M5 Max 36/2TB Silver | pcmarket 48900000 Apple MacBook Pro 16 · M5 Max · 18CPU · 32GPU · LP | macbro 56560000 Ноутбук Apple Macbook Pro 16 M5 Max Space Black 2T | olcha 64245500 Ноутбук Apple MacBook Pro 16 M5 Max 36/2TB",
@@ -505,33 +534,33 @@
    "laptops:apple:macbookpro14:m5pro:24-1024 :: pcmarket 30900000 Apple MacBook Pro 14 · M5 Pro · 15CPU · 16GPU · LP | openshop 31099000 Ноутбук Apple MacBook Pro 14.2\" M5 Pro 24GB/1TB Si | macbro 33550000 Ноутбук Apple Macbook Pro 14 M5 Pro Space Black 24",
    "laptops:apple:macbookpro16:m5max:48-2048 :: openshop 57730000 Ноутбук Apple MacBook Pro 16\" M5 Max 48/2TB Silver | macbro 64760000 Ноутбук Apple Macbook Pro 16 M5 Max Space Black 2T | olcha 73700000 Ноутбук Apple MacBook Pro 16 M5 Max 48/2TB"
   ],
-  "washers": [
-   "washers:lg:f2t9gw9p :: alif 6998000 Стиральная машина LG F2T9GW9P, серый | texnomart 6999000 Стиральная машина LG F2T9GW9P | idea 6999000 Стиральная машина LG F2T9GW9P | tezz 7240000 Стиральная машина  LG F2T9GW9P | castore 7759000 Стиральная машина LG F2T9GW9P | diskont 8388000 Стиральная машина LG F2T9GW9P (8,5 кг черный)",
-   "washers:samsung:ww70agas22aeld :: alif 5099000 Стиральная машина Samsung WW70AGAS22AELD, белый | idea 5099000 Стиральная машина Samsung WW70AGAS22AELD | tezz 5280000 Стиральная машина  Samsung WW70AGAS22AELD | openshop 5399000 Стиральная машина Samsung WW70AGAS22AELD, Белый | texnomart 5580000 Стиральная машина Samsung WW70AGAS22AELD | castore 5925730 Стиральная машина Samsung WW70AGAS22AELD",
-   "washers:samsung:ww70agas22axld :: alif 5199000 Стиральная машина Samsung WW70AGAS22AXLD, серый | texnomart 5299000 Стиральная машина Samsung WW70AGAS22AXLD | idea 5299000 Стиральная машина Samsung  WW70AGAS22AXLD 7 кг | tezz 5351000 Стиральная машина  Samsung WW70AGAS22AXLD | openshop 5599000 Стиральная машина Samsung WW70AGAS22AXLD | castore 6229000 Стиральная машина Samsung WW70AGAS22AXLD",
-   "washers:lg:f2v3ps6w :: texnomart 4899000 Стиральная машина LG F2V3PS6W | alif 5199000 Стиральная машина LG F2V3PS6W 8 кг, белый | castore 5749000 Стиральная машина LG F2V3PS6W | tezz 5764000 Стиральная машина  LG F2V3PS6W | idea 5999000 Стиральная машина LG F2V3PS6W 8 кг",
-   "washers:samsung:ww70ag5s21cxld :: tezz 5140000 Стиральная машина  Samsung WW70AG5S21CXLD | idea 5199000 Стиральная машина SAMSUNG WW70AG5S21CXLD | openshop 5399000 Стиральная машина Samsung WW70AG5S21CXL-D | alif 5499000 Стиральная машина Samsung WW70AG5S21CXLD, серебрис | castore 5969000 Стиральная машина Samsung WW70AG5S21CXLD",
-   "washers:samsung:ww80agas22axld :: alif 6149000 Стиральная машина Samsung WW80AGAS22AXLD 8 кг, Чер | tezz 6196000 Стиральная машина  Samsung WW80AGAS22AX/LD | idea 6199000 Стиральная машина SAMSUNG WW80AGAS22AXLD | openshop 6240000 Стиральная машина Samsung WW80AGAS22AXLD | castore 7029000 Стиральная машина Samsung WW80AGAS22AXLD",
-   "washers:samsung:ww65ag4s21cxld :: texnomart 4899000 Стиральная машина Samsung WW65AG4S21CXLD | idea 4899000 Стиральная машина Samsung  WW65AG4S21CXLD | tezz 4928000 Стиральная машина  Samsung WW65AG4S21CX/LD | alif 4949000 Стиральная машина Samsung WW65AG4S21CXLD 6.5 кг, Ч | castore 5629000 Стиральная машина Samsung WW65AG4S21CXLD",
-   "washers:samsung:ww70ag4s21veld :: openshop 4882000 Стиральная машина Samsung WW70AG4S21VELD | tezz 4928000 Стиральная машина  Samsung WW70AG4S21VELD | idea 4999000 Стиральная машина Samsung WW70AG4S21VELD | texnomart 5278000 Стиральная машина Samsung WW70AG4S21VELD | alif 5499000 Стиральная машина Samsung WW70AG4S21VELD,  белый",
-   "washers:samsung:ww80ag6l28bbld :: alif 6599000 Стиральная машина Samsung WW80AG6L28BBLD 8 кг, сер | idea 6999000 Стиральная машина Samsung WW80AG6L28BBLD | castore 7103200 Стиральная машина Samsung WW80AG6L28BBLD | tezz 7604000 Стиральная машина  Samsung WW80AG6L28BBLD | texnomart 8349000 Стиральная машина Samsung WW80AG6L28BBLD",
-   "washers:samsung:ww80ag6l28beld :: alif 6499000 Стиральная машина Samsung WW80AG6L28BELD 8 кг, бел | idea 6899000 Стиральная машина Samsung WW80AG6L28BELD | texnomart 7249000 Стиральная машина Samsung WW80AG6L28BELD | tezz 7463000 Стиральная машина  Samsung WW80AG6L28BELD | castore 8309000 Стиральная машина Samsung WW80AG6L28BELD",
-   "washers:samsung:ww80ag6s28aeld :: openshop 6643000 Стиральная машина Samsung WW80AG6S28AELD | castore 6850150 Стиральная машина Samsung WW80AG6S28AELD | tezz 7181000 Стиральная машина  Samsung WW80AG6S28AELD | idea 7799000 Стиральная машина Samsung WW80AG6S28AELD | texnomart 7841000 Стиральная машина Samsung WW80AG6S28AELD",
-   "washers:lg:f2v3ps6j :: texnomart 5099000 Стиральная машина LG F2V3PS6J | alif 5389000 Стиральная машина LG F2V3PS6J,  серый | tezz 5878000 Стиральная машина  LG F2V3PS6J | idea 5899000 Стиральная машина LG  F2V3PS6J  8 кг"
-  ],
   "tv": [
-   "tv:lg:43nu900b6la :: texnomart 4990000 Телевизор LG 43NU900B6LA Smart | idea 5499000 Телевизор LG 43NU900B6LA | castore 5829000 Телевизор LG 43NU900B6LA | pcmarket 5850000 Телевизор LG 43NU900B6LA NanoCell · 43″ · 4K Ultra | radius 5949000 Телевизор LG 43NU900B6LA | diskont 5988000 Телевизор LG 43NU900B6LA",
    "tv:samsung:ue43u8001fuxuz :: idea 4299000 Телевизор Samsung UE43U8001FUXUZ | texnomart 4499000 Телевизор Samsung UE43U8001F Smart | castore 4889000 Телевизор Samsung UE43U8001FUXUZ | openshop 5099000 Телевизор Samsung UE43U8001FUXUZ 43\" | diskont 5799000 Телевизор Samsung UE43U8001FUXUZ | brandstore 7297000 Телевизор Samsung UE43U8001FUXUZ",
-   "tv:lg:55nu900b6la :: texnomart 6471000 Телевизор LG 55NU900B6LA Smart | castore 6732270 Телевизор LG 55NU900B6LA | idea 7199000 Телевизор LG 55NU900B6LA | diskont 7908000 Телевизор LG 55NU900B6LA | pcmarket 8400000 Телевизор LG 55NU900B6LA NanoCell · 55″ · 4K Ultra",
-   "tv:premier:43prm3010fsv :: openshop 2876000 Телевизор Premier 43PRM3010FSV | texnomart 2919000 Телевизор Premier 43PRM3010FSV Smart | idea 2999000 Телевизор Premier 43PRM3010FSV | diskont 3108000 Телевизор Premier 43PRM3010FSV | radius 3309000 Телевизор Premier Smart 43PRM3010FSV Smart Tizen F",
+   "tv:lg:43nu900b6la :: texnomart 4990000 Телевизор LG 43NU900B6LA Smart | idea 5499000 Телевизор LG 43NU900B6LA | castore 5829000 Телевизор LG 43NU900B6LA | pcmarket 5850000 Телевизор LG 43NU900B6LA NanoCell · 43″ · 4K Ultra | radius 5949000 Телевизор LG 43NU900B6LA",
    "tv:premier:43prm705sv :: texnomart 2349000 Телевизор Premier 43PRM705SV Smart | diskont 2400000 Телевизор Premier 43PRM705SV | openshop 2499000 Телевизор Premier 43PRM705SV | idea 2899000 Телевизор Premier 43PRM705SV | radius 3099000 Телевизор Premier Smart 43PRM705SV Smart voice",
    "tv:samsung:ue55u8001fuxuz :: idea 5999000 Телевизор Samsung UE55U8001FUXUZ | texnomart 6200000 Телевизор Samsung UE55U8001FUXUZ Smart | diskont 6708000 Телевизор Samsung UE55U8001FUXUZ | openshop 6734000 Телевизор Samsung UE55U8001FUXUZ | castore 7469000 Телевизор Samsung UE55U8001FUXUZ",
-   "tv:artel:a43kf5000 :: tezz 2756000 Телевизор  Artel ART A43KF5000 norm Черный | texnomart 2825000 Телевизор Artel A43KF5000 | maxcom 2974600 Телевизор Artel TV A43KF5000 | diskont 3713000 Телевизор Artel A43KF5000",
+   "tv:lg:55nu900b6la :: texnomart 6471000 Телевизор LG 55NU900B6LA Smart | castore 6732270 Телевизор LG 55NU900B6LA | idea 7199000 Телевизор LG 55NU900B6LA | pcmarket 8400000 Телевизор LG 55NU900B6LA NanoCell · 55″ · 4K Ultra",
    "tv:lg:65nu900b6la :: castore 9549000 Телевизор LG 65NU900B6LA | idea 9999000 Телевизор LG 65NU900B6LA | pcmarket 10690000 Телевизор LG 65NU900B6LA NanoCell · 65″ · 4K Ultra | texnomart 11700000 Телевизор LG 65NU900B6LA Smart",
+   "tv:premier:43prm3010fsv :: openshop 2876000 Телевизор Premier 43PRM3010FSV | texnomart 2919000 Телевизор Premier 43PRM3010FSV Smart | idea 2999000 Телевизор Premier 43PRM3010FSV | radius 3309000 Телевизор Premier Smart 43PRM3010FSV Smart Tizen F",
    "tv:premier:55prm2030qsv :: texnomart 4627000 Телевизор Premier 55PRM2030QSV Smart | olcha 4945000 Телевизор Premier 55PRM2030QSV 55\" QLED | idea 4999000 Телевизор Premier 55PRM2030QSV (WebOS QLED) | diskont 6209000 Телевизор Premier 55PRM2030QSV",
    "tv:premier:65prm2030qsv :: idea 6199000 Телевизор Premier 65PRM2030 QSV | texnomart 6311000 Телевизор Premier 65PRM2030QSV Smart | diskont 6520000 Телевизор Premier 65PRM2030QSV | olcha 6800000 Телевизор Premier 65PRM2030QSV",
    "tv:samsung:qe43q7faauxuz :: texnomart 4839000 Телевизор Samsung QE43Q7FAA Smart | openshop 5563000 Телевизор Samsung 43\" QLED Q7FA 4K Vision AI Smart | diskont 6129000 Телевизор Samsung QE43Q7FAAUXUZ | castore 6809000 Телевизор Samsung QE43Q7FAAUXUZ",
-   "tv:samsung:qe50q7faauxuz :: texnomart 5966000 Телевизор Samsung QE50Q7FAA Smart | openshop 7625000 Телевизор Samsung 50\" QLED Q7FA 4K Samsung Vision  | radius 7909000 Телевизор Samsung QE50Q7FAAUXUZ | castore 8389000 Телевизор Samsung QE50Q7FAAUXUZ"
+   "tv:samsung:qe50q7faauxuz :: texnomart 5966000 Телевизор Samsung QE50Q7FAA Smart | openshop 7625000 Телевизор Samsung 50\" QLED Q7FA 4K Samsung Vision  | radius 7909000 Телевизор Samsung QE50Q7FAAUXUZ | castore 8389000 Телевизор Samsung QE50Q7FAAUXUZ",
+   "tv:samsung:ue50u8001fuxuz :: texnomart 4753000 Телевизор Samsung UE50U8001F Smart | openshop 5822000 Телевизор Samsung UE50U8001FUXUZ | radius 6409000 Телевизор Samsung UE50U8001FUXUZ | castore 6509000 Телевизор Samsung UE50U8001FUXUZ"
+  ],
+  "fridges": [
+   "fridges:premier:prm270bflf :: texnomart 3490000 Холодильник Premier PRM-270BFLF/W | diskont 3588000 Холодильник Premier PRM-270BFLF/W | idea 3599000 Холодильник Premier PRM-270BFLF/DI | openshop 3599000 Холодильник Premier PRM-270BFLF/W | castore 3829000 Холодильник PREMIER PRM-270BFLF/I (Inox) | olcha 3919271 Холодильник Premier PRM-270BFLF/W Белый",
+   "fridges:premier:prm315bfsf :: radius 4799000 Холодильник Premier PRM-315BFSF/SI | openshop 4829000 Холодильник Premier PRM-315BFSF/W | texnomart 4920000 Холодильник Premier PRM-315BFSF/I | diskont 5054000 Холодильник Premier PRM-315BFSF/W | castore 5089000 Холодильник PREMIER: PRM-315BFSF/DI (Black)",
+   "fridges:premier:prm317bfnf :: texnomart 4890000 Холодильник Premier PRM-317BFNF/DI | idea 5299000 Холодильник Premier PRM-317BFNF/W | diskont 5806000 Холодильник Premier PRM-317BFNF/I | olcha 5859375 Холодильник Premier PRM-317BFNF/W | castore 6269000 Холодильник PREMIER PRM-317BFNF/W (White)",
+   "fridges:samsung:rb29ferndsa :: texnomart 7200000 Холодильник Samsung RB29FERNDSA | radius 7999000 Холодильник Samsung RB29FERNDSA (серый) | tezz 8260000 Холодильник  Samsung RB29FERNDSA/WT (display/stain | idea 8499000 Холодильник SAMSUNG RB29FERNDSA 290L  | castore 8649000 Холодильник Samsung RB29FERNDSA/UZ",
+   "fridges:premier:prm400chfr :: openshop 5822000 Морозильная камера Premier PRM-400CHFR | texnomart 7678000 Морозильник Premier PRM-400CHFR White | castore 7719000 Морозильный ларь PREMIER PRM-400CHFR | diskont 8240000 Морозильник PRM-400CHFR",
+   "fridges:artel:hd276 :: idea 2999000 Холодильник Artel  ART HD-276 FND ECO Белый | olcha 3346354 Холодильник Artel ART HD-276 FND ECO White | radius 3499000 Холодильник Artel HD276 V.1 серый металл | tezz 4272000 Холодильник  Artel HD-276 FN Мокрый асфальт",
+   "fridges:lg:gcb459ftpw :: olcha 8750000 Холодильник LG GC-B459FTPW | idea 9699000 Холодильник LG GC-B459FTPW | texnomart 9775000 Холодильник LG GC-B459FTPW | castore 9999000 Холодильник LG GC-B459FTPW",
+   "fridges:lg:gcb459mlwm :: olcha 8591000 Холодильник LG GC-B459MLWM | idea 8999000 Холодильник LG GC-B459MLWM | castore 9149000 Холодильник LG GC-B459MLWM | texnomart 11999000 Холодильник LG GC-B459MLWM",
+   "fridges:lg:gnb392sbbb :: olcha 9257000 Холодильник LG GN-B392SBBB Inverter | texnomart 9644000 Холодильник LG GN-B392SBBB | castore 9779000 Холодильник LG GN-B392SBBB | diskont 11151000 Холодильник LG GN-B392SBBB",
+   "fridges:samsung:rb31ferndsa :: radius 8399000 Холодильник Samsung RB31FERNDSA стальной | tezz 8609000 Холодильник  Samsung RB31FERNDSA/WT (stainless) | castore 9269000 Холодильник Samsung RB31FERNDSA/UZ | texnomart 10490000 Холодильник Samsung RB31FERNDSA",
+   "fridges:samsung:rb37p5491sa :: texnomart 9400000 Холодильник Samsung RB37P5491SA | tezz 9876000 Холодильник  Samsung RB37P5491SA/W3 | idea 10799000 Холодильник Samsung RB37P5491SA/W3 Серый | castore 10819000 Холодильник Samsung RB37P5491SA/UZ",
+   "fridges:artel:hd316fnd :: olcha 3606000 Холодильник Artel -2к HD316FND ECO Светло серый | radius 4169000 Холодильник Artel HD316FND (Белый ECO) | tezz 4721000 Холодильник  Artel HD316FND ECO Белый"
   ],
   "printers": [
    "printers:canon:gm4040 :: pcmarket 2850000 CANON PIXMA GM4040 | castore 3689000 МФУ Canon PIXMA GM4040 | maxcom 3711300 МФУ Canon PIXMA GM4040 | brandstore 4450000 МФУ Canon PIXMA GM4040 | radius 4568000 Принтер Canon PIXMA GM4040",
@@ -563,31 +592,17 @@
   ],
   "ac": [
    "ac:aux:aswh18a4 :: tezz 6083000 Бытовой кондиционер  AUX ASW-H18A4/FADR | idea 6490000 Кондиционер  Sitronic ASW-H18A4/CHDC-LT | openshop 6786000 Кондиционер Sitronic Venturi Inverter 18 (ASW-H18A | castore 7379000 Кондиционер AUX ASW-H18A4/CAR | texnomart 7504000 Кондиционер AUX ASW-H18A4/QDR",
+   "ac:premier:prm12srspainv :: diskont 3820000 Кондиционер Premier PRM-12SRSPA-INV/WS Sereno | openshop 4139000 Кондиционер Premier Sereno PRM-12SRSPA-INV/DS | olcha 4348000 Кондиционер Premier PRM-12SRSPA-INV/DS  Sereno GMC | idea 4499000 Кондиционер Premier PRM-12SRSPA-INV/WS",
    "ac:premier:prm12mgspainv :: idea 3499000 Кондиционер Premier PRM-12MGSPA-INV/W | olcha 3844000 Кондиционер Premier PRM-12MGSPA-INV/W Magnate GMCC | openshop 4560000 Кондиционер Premier Magnate PRM-12MGSPA-INV/B Inve",
-   "ac:premier:prm12srspainv :: openshop 4139000 Кондиционер Premier Sereno PRM-12SRSPA-INV/DS | olcha 4348000 Кондиционер Premier PRM-12SRSPA-INV/DS  Sereno GMC | idea 4499000 Кондиционер Premier PRM-12SRSPA-INV/WS",
    "ac:premier:prmfr12snr1inv :: olcha 5184000 Кондиционер Premier PRMFR-12SNR1-INV/2S Forever In | idea 5490000 Кондиционер  Premier  PRMFR-12SNR1-INV/2G | tezz 6893000 Бытовой кондиционер  Premier FOREVER PRMFR-12SNR1-",
    "ac:premier:prm12shspainv :: openshop 3830000 Кондиционер Premier Sahara PRM-12SHSPA-INV/G R32 | idea 3899000 Кондиционер Premier PRM-12SHSPA-INV (W) | texnomart 4499000 Кондиционер Premier SAHARA PRM-12SHSPA-INV",
    "ac:premier:prmfr18snr1inv :: olcha 7981771 Кондиционер Premier PRMFR-18SNR1-INV/2S Forever In | tezz 8991000 Бытовой кондиционер  Premier FOREVER PRMFR-18SNR1-",
    "ac:rulls:acm12gold :: pcmarket 6480000 Кондиционер Rulls Golden Gate ACM12GOLD | tezz 6840000 Бытовой кондиционер  Rulls ACM12GOLD",
-   "ac:t:artel marvarid 12 :: olcha 3654000 Кондиционер Artel Marvarid 12 Inverter | tezz 4474000 Бытовой кондиционер  Artel Marvarid 12",
-   "ac:lg:b12ts :: texnomart 6999000 Кондиционер LG B12TS | tezz 8050000 Бытовой кондиционер  LG DUAL INVERTER B12TS",
-   "ac:lg:b18ts :: texnomart 8999000 Кондиционер LG B18TS | tezz 9598000 Бытовой кондиционер  LG DUAL INVERTER B18TS",
-   "ac:lg:b24ts :: olcha 11350000 Кондиционер LG B24TS PROCOOL, DUAL INVERTER | tezz 12694000 Бытовой кондиционер  LG DUAL INVERTER B24TS",
-   "ac:lg:d12tt :: olcha 6933000 Кондиционер LG Mega Dual Plus 12 Inverter (D12TT) | texnomart 8114000 Кондиционер LG D12TT"
-  ],
-  "kitchen": [
-   "kitchen:premier:la3b+prm20mw :: texnomart 1009000 Микроволновая печь Premier PRM-20MW/LA3-B | castore 1059000 Микроволновая печь PREMIER PRM-20MW/LA4-DG | openshop 1067000 Микроволновая печь Premier PRM-20MW/LA3-B | radius 1119000 Микроволновка Premier 20л PRM-20MW/KS1-W | olcha 1276042 Микроволновая печь Premier PRM20MW/LA3-B",
-   "kitchen:premier:la5dg+prm23mw :: openshop 1099000 Микроволновая печь Premier PRM-23MW/LA5-DG | castore 1209000 Микроволновая печь PREMIER PRM-23MW/LA5-DG | olcha 1366406 Микроволновая печь Premier PRM-23MW/LA5-DG | radius 1519000 Микроволновая печь Premier 23л PRM-23MW/KS4-W (бел",
-   "kitchen:samsung:me83arw :: texnomart 1641000 Микроволновая печь Samsung ME83ARW/UZ | openshop 1651000 Микроволновая печь Samsung ME83ARW/UZ | idea 1699000 Микроволновая печь Samsung ME83ARW/UZ | castore 1809000 Микроволновая печь Samsung ME83ARW/UZ",
-   "kitchen:samsung:me83krs1 :: texnomart 1742000 Микроволновая печь Samsung ME83KRS-1/UZ | openshop 1745000 Микроволновая печь Samsung ME83KRS-1/UZ | castore 1919000 Микроволновая печь Samsung ME83KRS-1/UZ | radius 2029000 Микроволновка Samsung ME83KRS-1/UZ",
-   "kitchen:samsung:me88sub :: texnomart 1680000 Микроволновая печь Samsung ME88SUB/BW | idea 1699000 Микроволновая печь Samsung ME88SUB/UZ | openshop 1894000 Микроволновая печь Samsung ME88SUB/UZ | castore 2099000 Микроволновая печь Samsung ME88SUB/UZ",
-   "kitchen:samsung:me88sug :: idea 1799000 Микроволновая печь Samsung ME88SUG/UZ | radius 1799000 Микроволновая печь Samsung ME88SUG/UZ | openshop 1894000 Микроволновая печь Samsung ME88SUG/UZ | castore 2099000 Микроволновая печь Samsung ME88SUG/UZ",
-   "kitchen:samsung:me88sut :: texnomart 1680000 Микроволновая печь Samsung ME88SUT/UZ | radius 1799000 Микроволновая печь Samsung ME88SUT/UZ | idea 1899000 Микроволновая печь Samsung  ME88SUT/UZ | castore 2099000 Микроволновая печь Samsung ME88SUT/UZ",
-   "kitchen:bosch:twk1m121 :: alif 571175 Электрочайник Bosch TWK1M121 MyMoment, белый | radius 612000 Электрочайник Bosch TWK1M121 | idea 699000 Электрочайник Bosch TWK1M121 | olcha 787000 Электрочайник Bosch TWK1M121 MyMoment 1.7 л 2400 В",
-   "kitchen:braun:wk1100bk :: texnomart 359000 Электрочайник Braun WK1100BK | alif 499990 Электрочайник Braun WK1100BK Breakfast 1, чёрный | radius 588000 Электрочайник Braun WK1100BK | idea 629000 Электрочайник Braun WK1100BK",
-   "kitchen:braun:wk300 :: idea 629000 Чайник Braun Multiquick 3 WK300 cream | alif 629990 Электрочайник Braun WK300 RED MultiQuick 3, чёрный | radius 696000 Электрочайник Braun WK300 RED | olcha 787000 Чайник электрический Braun Multiquick 3 WK300",
-   "kitchen:kenwood:sjm490 :: texnomart 749000 Электрочайник Kenwood SJM490 | idea 799000 Электрочайник Kenwood SJM490 | olcha 835000 Электрочайник KENWOOD SJM490 | alif 838990 Электрочайник Kenwood SJM490 Scene Collection, сер",
-   "kitchen:bq:af1111s :: olcha 1222232 Аэрогриль 10 в 1 с двумя чашами BQ AF1111S 11л, 25 | radius 1299000 Аэрогриль BQ AF1111S Чёрный | openshop 1399000 Аэрогриль BQ AF1111S"
+   "ac:loretto:aswh12a4+qik1di :: diskont 4099000 Кондиционер AUFIT ASW-H12A4/QGR3DI-IE | idea 4599000 Кондиционер Loretto Basic Inverter ASW-H12A4/QIK1D",
+   "ac:aux:aswh12a4 :: diskont 4837000 Кондиционер AUX ASW-H12A4/LRDI | tezz 5415000 Бытовой кондиционер  AUX ASW-H12A4/FADR",
+   "ac:artel:artsid2cw12be :: olcha 4102000 Кондиционер Artel Iceberg Inverter ARTSID2CW12BE | diskont 5161000 Кондиционер Artel ARTSID2CW12BE Iceberg Inv",
+   "ac:artel:artsij1aw12be :: olcha 4356000 Кондиционер Artel ARTSIJ1AW12BE HS-S Inv | diskont 4799000 Кондиционер Artel ARTSIJ1AW12BE Shahrisabz S Inv",
+   "ac:artel:artsim4aw12be :: olcha 3654000 Кондиционер ARTEL MARVARID INVERTER ARTSIM4AW12BE | diskont 4677000 Кондиционер Artel ARTSIM4AW12BE Marvarid Inv"
   ],
   "tablets": [
    "tablets:honor pad x8b 128gb :: openshop 2440000 Планшет Honor Pad X8b 11\" 4/128GB, Серый (WiFi) | texnomart 2497000 Планшет Honor Pad X8b 4/128GB Space Gray | idea 2499000 Планшет Honor Pad X8b 11.0 inch WIFI 4/128 Space G | radius 2499000 Планшет Honor Pad X8B 4/128GB Wi Fi Gray (Серый) | castore 2519000 Планшет HONOR Pad X8b Wifi 4/128GB Космический сер",
@@ -605,31 +620,17 @@
   ],
   "home": [
    "home:lg:vc83209uha :: texnomart 2364000 Пылесос LG VC83209UHA | idea 2599000 Пылесос LG VC83209UHA | castore 2729000 Пылесос LG VC-83209UHA | tezz 2777000 Пылесос  LG VC83209UHA Kompressor | radius 2889000 Пылесос LG VC83209UHA (Красный)",
-   "home:lg:vc83209uhas :: idea 2599000 Пылесос LG VC83209UHAS | castore 2729000 Пылесос LG VC-83209UHAS | tezz 2777000 Пылесос  LG VC83209UHAS Kompressor | radius 2889000 Пылесос LG VC83209UHAS",
+   "home:lg:vc83209uhas :: diskont 2558000 Пылесос LG VC83209UHAS | idea 2599000 Пылесос LG VC83209UHAS | castore 2729000 Пылесос LG VC-83209UHAS | tezz 2777000 Пылесос  LG VC83209UHAS Kompressor | radius 2889000 Пылесос LG VC83209UHAS",
+   "home:lg:vk69662n :: tezz 1293000 Пылесос  LG VK69662N | texnomart 1299000 Пылесос LG VK69662N | diskont 1340000 Пылесос LG VK69662N | castore 1459000 Пылесос LG VK-69662N | radius 1469000 Пылесос LG VK69662N",
+   "home:t:karcher vc 3 :: idea 1499000 Пылесос для сухой уборки Karcher VC 3 Plus | diskont 1815000 Пылесос Karcher VC 3 Plus | castore 1962650 Пылесос KARCHER VC 3 Plus | olcha 2656250 Пылесос Karcher VC 3 Plus",
    "home:lg:vc83209uhav :: texnomart 2889000 Пылесос LG VC83209UHAV | idea 2899000 Пылесос LG VC83209UHAV | castore 3089000 Пылесос LG VC-83209UHAV | tezz 3156000 Пылесос  LG VC83209UHAV",
-   "home:lg:vk69662n :: tezz 1293000 Пылесос  LG VK69662N | texnomart 1299000 Пылесос LG VK69662N | castore 1459000 Пылесос LG VK-69662N | radius 1469000 Пылесос LG VK69662N",
+   "home:samsung:vcc5620x37 :: openshop 1186000 Пылесос Samsung VCC5620X37/UZ | diskont 1188000 Пылесос Samsung VCC5620X37/UZ | castore 1349000 Пылесос Samsung VCC5620X37/UZ | olcha 1350000 Пылесос Samsung VCC5620X37/UZ",
    "home:bq:sg5005s :: olcha 690104 Вертикальный отпариватель BQ SG5005S, мощность 180 | radius 749000 Вертикальный отпариватель BQ SG5005S  белый-синий | openshop 763000 Вертикальный отпариватель BQ SG5005S Бело-синий",
    "home:bq:sg5006s :: olcha 1044856 Отпариватель вертикальный BQ SG5006S,мощность 2000 | openshop 1051000 Вертикальный отпариватель BQ SG5006S Champagne | radius 1099000 Вертикальный отпариватель BQ SG5006S Шампань",
    "home:t:xiaomi truclean w20 wet dry vacuum :: olcha 2700000 Пылесос Xiaomi Truclean W20 Wet Dry Vacuum | openshop 3148000 Пылесос для влажной и сухой уборки Xiaomi Truclean | texnomart 3439000 Вертикальный пылесос Xiaomi Truclean W20 Wet Dry V",
+   "home:t:karcher se 3 floor :: idea 3399000 Моющий пылесос Karcher  SE 3 Floor | texnomart 3499000 Моющий пылесос Karcher SE 3 Floor | diskont 4210000 Моющий пылесос Karcher SE 3 Floor",
    "home:bosch:bgs412000 :: radius 3229000 Пылесос Bosch BGS412000 | castore 3469000 Пылесос BOSCH BGS412000 | tezz 4727000 Пылесос  Bosch BGS412000",
-   "home:bq:vc1606c :: olcha 1285735 Пылесос циклонный BQ VC1606C, мощность 1600 Вт, об | radius 1399000 Пылесос BQ VC1606C Серо-красный | openshop 1479000 Пылесос BQ VC1606C Серый-красный",
-   "home:t:karcher vc 3 :: idea 1499000 Пылесос для сухой уборки Karcher VC 3 Plus | castore 1962650 Пылесос KARCHER VC 3 Plus | olcha 2656250 Пылесос Karcher VC 3 Plus",
-   "home:lg:vc5420htcg :: texnomart 1399000 Пылесос LG VC5420HTCG | idea 1799000 Пылесос LG VC5420HTCG | castore 1809000 Пылесос LG VC5420HTCG",
-   "home:lg:vc5420nhtcg :: texnomart 1699000 Пылесос LG VC5420NHTCG | idea 1799000 Пылесос LG VC5420NHTCG | tezz 2034000 Пылесос  LG VC5420NHTCG"
-  ],
-  "fridges": [
-   "fridges:premier:prm270bflf :: texnomart 3490000 Холодильник Premier PRM-270BFLF/W | idea 3599000 Холодильник Premier PRM-270BFLF/DI | openshop 3599000 Холодильник Premier PRM-270BFLF/W | castore 3829000 Холодильник PREMIER PRM-270BFLF/I (Inox) | olcha 3919271 Холодильник Premier PRM-270BFLF/W Белый",
-   "fridges:samsung:rb29ferndsa :: texnomart 7200000 Холодильник Samsung RB29FERNDSA | radius 7999000 Холодильник Samsung RB29FERNDSA (серый) | tezz 8260000 Холодильник  Samsung RB29FERNDSA/WT (display/stain | idea 8499000 Холодильник SAMSUNG RB29FERNDSA 290L  | castore 8649000 Холодильник Samsung RB29FERNDSA/UZ",
-   "fridges:artel:hd276 :: idea 2999000 Холодильник Artel  ART HD-276 FND ECO Белый | olcha 3346354 Холодильник Artel ART HD-276 FND ECO White | radius 3499000 Холодильник Artel HD276 V.1 серый металл | tezz 4272000 Холодильник  Artel HD-276 FN Мокрый асфальт",
-   "fridges:lg:gcb459ftpw :: olcha 8750000 Холодильник LG GC-B459FTPW | idea 9699000 Холодильник LG GC-B459FTPW | texnomart 9775000 Холодильник LG GC-B459FTPW | castore 9999000 Холодильник LG GC-B459FTPW",
-   "fridges:lg:gcb459mlwm :: olcha 8591000 Холодильник LG GC-B459MLWM | idea 8999000 Холодильник LG GC-B459MLWM | castore 9149000 Холодильник LG GC-B459MLWM | texnomart 11999000 Холодильник LG GC-B459MLWM",
-   "fridges:premier:prm315bfsf :: radius 4799000 Холодильник Premier PRM-315BFSF/SI | openshop 4829000 Холодильник Premier PRM-315BFSF/W | texnomart 4920000 Холодильник Premier PRM-315BFSF/I | castore 5089000 Холодильник PREMIER: PRM-315BFSF/DI (Black)",
-   "fridges:premier:prm317bfnf :: texnomart 4890000 Холодильник Premier PRM-317BFNF/DI | idea 5299000 Холодильник Premier PRM-317BFNF/W | olcha 5859375 Холодильник Premier PRM-317BFNF/W | castore 6269000 Холодильник PREMIER PRM-317BFNF/W (White)",
-   "fridges:samsung:rb31ferndsa :: radius 8399000 Холодильник Samsung RB31FERNDSA стальной | tezz 8609000 Холодильник  Samsung RB31FERNDSA/WT (stainless) | castore 9269000 Холодильник Samsung RB31FERNDSA/UZ | texnomart 10490000 Холодильник Samsung RB31FERNDSA",
-   "fridges:samsung:rb37p5491sa :: texnomart 9400000 Холодильник Samsung RB37P5491SA | tezz 9876000 Холодильник  Samsung RB37P5491SA/W3 | idea 10799000 Холодильник Samsung RB37P5491SA/W3 Серый | castore 10819000 Холодильник Samsung RB37P5491SA/UZ",
-   "fridges:premier:prm400chfr :: openshop 5822000 Морозильная камера Premier PRM-400CHFR | texnomart 7678000 Морозильник Premier PRM-400CHFR White | castore 7719000 Морозильный ларь PREMIER PRM-400CHFR",
-   "fridges:artel:hd316fnd :: olcha 3606000 Холодильник Artel -2к HD316FND ECO Светло серый | radius 4169000 Холодильник Artel HD316FND (Белый ECO) | tezz 4721000 Холодильник  Artel HD316FND ECO Белый",
-   "fridges:artel:hd455rwene :: olcha 6873000 Холодильник Artel HD455RWENE | tezz 7257000 Холодильник  Artel HD455RWENE С/Д Чер INV | radius 7884000 Холодильник Artel ART 2k HD455RWENE С/Д Нерж INV"
+   "home:bq:vc1606c :: olcha 1285735 Пылесос циклонный BQ VC1606C, мощность 1600 Вт, об | radius 1399000 Пылесос BQ VC1606C Серо-красный | openshop 1479000 Пылесос BQ VC1606C Серый-красный"
   ],
   "stoves": [
    "stoves:t:gefest 6300-02 0340 :: castore 5639000 Плита газовая GEFEST ПГ 6300-02 0340 | tezz 5850000 Газовая плита  Gefest ПГ 6300-02 0340 | texnomart 5950000 Газовая плита Gefest 6300-02 0340 | idea 6299000 Плита газовая GEFEST ПГ 6300-02 0340",
@@ -654,9 +655,9 @@
    "watches:t:xiaomi redmi watch 5 :: castore 559000 Смарт-часы Xiaomi Redmi Watch 5 Lite Light Gold | texnomart 714000 Смарт часы Xiaomi Redmi Watch 5 Lite Black | openshop 769000 Умные часы Xiaomi Redmi Watch 5 Lite, Light Gold | idea 999000 Умные часы Xiaomi Redmi Watch 5 Lite Black",
    "watches:t:apple watch 12 gps 42mm :: alif 6599000 Смарт-часы Apple Watch Series 12 GPS 42mm, черный | texnomart 6779000 Смарт часы Apple Watch Series 12 GPS 42mm Light Go | castore 7339000 Смарт-часы Apple Watch Series 12 GPS 42mm Light Go",
    "watches:samsung:watch8 :: openshop 2699000 Умные часы Samsung Galaxy Watch8 40 мм, Graphite | texnomart 3781000 Смарт часы Samsung Galaxy Watch8 40mm Graphite | castore 3839000 Смарт-часы SAMSUNG Galaxy Watch8  (40mm) Silver",
-   "watches:t:xiaomi watch s4 :: brandstore 2090000 Умные часы Xiaomi Watch S4 Silver | texnomart 2359000 Смарт часы Xiaomi Watch S4 Silver | castore 2459000 Смарт-часы Xiaomi Watch S4 Silver",
+   "watches:t:xiaomi watch s4 :: brandstore 2090000 Умные часы Xiaomi Watch S4 Silver | texnomart 2359000 Смарт часы Xiaomi Watch S4 Black | castore 2459000 Смарт-часы Xiaomi Watch S4 Silver",
    "watches:t:xiaomi redmi watch 6 obsidian :: alif 1283000 Смарт-часы Xiaomi Redmi Watch 6, Obsidian Black | openshop 1299000 Умные часы Xiaomi Redmi Watch 6, Obsidian Black | castore 1359000 Смарт-часы Xiaomi Redmi Watch 6 Obsidian Black",
-   "watches:t:xiaomi watch s5 46mm :: openshop 2270000 Умные часы Xiaomi Watch S5 46mm, Black | alif 2529000 Смарт-часы Xiaomi Watch S5 46mm, Green | castore 2579000 Смарт-часы Xiaomi Watch S5 46mm Black",
+   "watches:t:xiaomi watch s5 46mm :: openshop 2270000 Умные часы Xiaomi Watch S5 46mm, Silver | alif 2529000 Смарт-часы Xiaomi Watch S5 46mm, Green | castore 2579000 Смарт-часы Xiaomi Watch S5 46mm Black",
    "watches:t:xiaomi band 9 active :: alif 359000 Смарт-часы Xiaomi Smart Band 9 Active, белый | idea 369000 Фитнес браслет Xiaomi Smart Band 9 Active Black | brandstore 413000 Умные часы Xiaomi Smart Band 9 Active Black"
   ],
   "care": [
