@@ -134,7 +134,7 @@ h2{font:700 17px/1.25 var(--ui);margin:0;letter-spacing:-.01em}
 .pc .nm{font-weight:600;font-size:13.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
 .price{font:800 16px var(--ui);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
 .price small{font-weight:600;font-size:11.5px;color:var(--muted);margin-left:2px}
-.dots{display:flex;gap:4px;align-items:center;font-size:11.5px;color:var(--muted)}
+.dots{display:flex;gap:4px;align-items:center;font-size:11.5px;color:var(--muted);min-width:0;white-space:nowrap}.dots .dot{flex:none}.dtx{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .dot{width:9px;height:9px;border-radius:3px;flex:none;display:inline-block}
 .sentinel{height:40px;display:grid;place-items:center;color:var(--muted);font-size:12.5px}
 .btn{border:0;border-radius:13px;padding:12px 16px;font-weight:700;background:var(--brand);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px;justify-content:center}
@@ -199,6 +199,7 @@ svg.chart path.ln{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 1.
 .ubadge{display:inline-flex;align-self:flex-start;border-radius:8px;padding:3px 9px;font-weight:700;font-size:12.5px}
 .ubadge.lo{background:var(--save-bg,#e3f6ec);color:var(--save)}.ubadge.hi{background:#fde8e6;color:var(--bad)}
 .pc .ub{position:absolute;right:6px;top:6px;background:var(--save);color:#fff;font:700 10.5px var(--ui);border-radius:7px;padding:3px 6px;z-index:1}
+@media(max-width:719px){.pc .ub{right:auto;left:6px;top:31px}}
 .ctl{display:flex;flex-direction:column;gap:6px}.ctl .lab{font-size:12px;font-weight:700;color:var(--muted)}
 .pills{display:flex;gap:6px;flex-wrap:wrap}.pills button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 11px;font-weight:700;font-size:12.5px;color:var(--ink)}
 .pills button[aria-pressed="true"]{background:var(--chipsel);color:var(--chipsel-ink);border-color:var(--chipsel)}
@@ -529,7 +530,7 @@ const agoTxt=()=>{const m=Math.max(0,Math.round((Date.now()-new Date(DATA.update
 const updTxt=()=>new Date(DATA.updated).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tashkent'});
 function pcard(p,i=0){const b=best(p),g=gapOf(p);return `<button class="pc press in-up" style="--i:${i%12}" data-k="${esc(p.key)}">${img(p.img,'ph','',320,i<4)}${g>0?`<span class="badge">−${mln(g)}</span>`:''}${belowUsual(p)?`<span class="ub">▼ ${t('belowUsual')}</span>`:''}</div>
   <div class="nm">${esc(p.name)}</div><div class="price">${LANG==='ru'?`<small>${t('from')}</small> `:''}${fmt(b.price)}<small>${t('som')}</small></div>${chgTag(p)}
-  <div class="dots">${live(p).map(o=>`<span class="dot" style="background:${STORES[o.store].color}" title="${STORES[o.store].name}"></span>`).join('')}<span>${live(p).length} ${tn('storesN',live(p).length)}</span>${WATCH[p.key]?` · ${t('watching')}`:''}</div></button>`}
+  <div class="dots">${live(p).slice(0,4).map(o=>`<span class="dot" style="background:${STORES[o.store].color}" title="${STORES[o.store].name}"></span>`).join('')}<span class="dtx">${live(p).length} ${tn('storesN',live(p).length)}${WATCH[p.key]?` · ${t('watching')}`:''}</span></div></button>`}
 function deal(p,i){const b=best(p),w=worst(p);return `<button class="deal press in-up" style="--i:${i}" data-k="${esc(p.key)}"><div class="top">${img(p.img,'ph','width:64px;flex:none',160)}</div><div style="min-width:0"><div class="gap" data-count="${gapOf(p)}">−${mln(gapOf(p))}</div><div class="nm">${esc(p.name)}</div></div></div>
   <div class="pricepair"><div><span><span class="dot" style="background:${STORES[b.store].color};margin-right:6px"></span>${STORES[b.store].name}</span><b>${som(b.price)}</b></div><div class="hi"><span><span class="dot" style="background:${STORES[w.store].color};margin-right:6px"></span>${STORES[w.store].name}</span><b>${som(w.price)}</b></div></div></button>`}
 function bind(root=view){root.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{S.key=b.dataset.k;nav()})}
