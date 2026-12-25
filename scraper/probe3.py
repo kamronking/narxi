@@ -23,6 +23,8 @@ with sync_playwright() as p:
         r = route.fetch(); t = r.text()
         if not mode['winter']:
             t = t.replace('return m===11||(m===0&&d.getDate()<=14)', 'return false').replace('if(!(m===11||(m===0&&d.getDate()<=14)))return;', 'return;')
+        # videos must not name the most expensive store: leave the price-gap rail out of the shot
+        t = t.replace('</head>', '<style>section:has(>.rail){display:none!important}</style></head>') if '</head>' in t else t + '<style>section:has(>.rail){display:none!important}</style>'
         route.fulfill(response=r, body=t)
     ctx.route(lambda u: u.split('?')[0] in ('https://narxi.site/', 'https://narxi.site/w'), site)
     ctx.route('https://narxi.site/__film', lambda r: r.fulfill(content_type='text/html', body=WRAP))
