@@ -1,0 +1,2 @@
+{ "name": "narxi-daily-deal", "private": true, "type": "module",
+  "dependencies": { "playwright": "1.49.1", "@fontsource/inter": "^5.1.0" } }
