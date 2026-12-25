@@ -379,13 +379,12 @@ nav button[aria-current="page"]{color:var(--brand2);background:var(--surface2)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ph img,.pimg img{opacity:1;transform:none}svg.chart path.ln,.chart2 path{stroke-dashoffset:0}}
 #appsplash[hidden]{display:none!important}
 #appsplash{position:fixed;inset:0;z-index:9999;background:#0f6b4f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .5s ease,transform .5s ease}
-.nbox{width:108px;height:108px;border-radius:30px;background:#c8f169;animation:spl .5s cubic-bezier(.2,.8,.2,1)}
-.nbox svg{width:100%;height:100%;fill:none;stroke:#062a20;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.nbox{width:120px;height:120px;animation:spl .5s cubic-bezier(.2,.8,.2,1)}
+.nbox svg{width:100%;height:100%;fill:none;stroke:#c8f169;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
 .nbox path{stroke-dasharray:100 200;animation:ndraw 1.5s cubic-bezier(.6,0,.3,1) infinite}
 @keyframes ndraw{0%{stroke-dashoffset:100;opacity:0}5%{opacity:1}55%,75%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:-101;opacity:1}}
-.nload{display:grid;place-items:center;min-height:55vh}.nload .nbox{width:76px;height:76px;border-radius:22px}
+.nload{display:grid;place-items:center;min-height:55vh}.nload .nbox{width:84px;height:84px}.nload .nbox svg{stroke:var(--brand2)}
 @media (prefers-reduced-motion:reduce){.nbox path{stroke-dasharray:none}}
-#appsplash .w{color:#fff;font:900 44px/1 var(--disp,sans-serif);letter-spacing:-1px}
 #appsplash.out{opacity:0;transform:scale(1.04)}@keyframes spl{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;animation-timing-function:ease-out}
 html{-webkit-tap-highlight-color:transparent}
@@ -435,7 +434,7 @@ html{-webkit-tap-highlight-color:transparent}
 </div>
 <nav><div class="in" id="tabs"></div></nav>
 <div id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></div>
-<div id="appsplash" hidden><div class="nbox"><svg viewBox="0 0 108 108" aria-hidden="true"><path pathLength="100" d="M34 76V32L74 76V32"/></svg></div><div class="w">Narxi</div></div>
+<div id="appsplash" hidden><div class="nbox"><svg viewBox="0 0 108 108" aria-hidden="true"><path pathLength="100" d="M34 76V32L74 76V32"/></svg></div></div>
 <script>(function(){const e=document.getElementById('appsplash');let seen=0;try{seen=sessionStorage.getItem('nx_splash');sessionStorage.setItem('nx_splash','1')}catch(x){}
 if(seen&&!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)){e.remove();return}e.hidden=false;
 const t0=Date.now();let done=0;const hide=()=>{if(done++)return;e.classList.add('out');setTimeout(()=>e.remove(),600)};
