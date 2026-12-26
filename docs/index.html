@@ -152,6 +152,11 @@ h2{font:700 17px/1.25 var(--ui);margin:0;letter-spacing:-.01em}
 .bestcard .lbl{font-size:12.5px;font-weight:600;opacity:.85}
 .bestcard .p{font:800 30px/1.1 var(--disp);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
 .bestcard .sv{display:inline-flex;align-self:flex-start;background:var(--lime);color:#0d1c16;border-radius:8px;padding:3px 9px;font-weight:700;font-size:13px;margin-top:6px}
+.fold>:first-child{cursor:pointer;display:flex;align-items:center;gap:10px;min-height:28px;margin:0}
+.fold>:first-child::after{content:"";width:8px;height:8px;margin-left:auto;margin-right:4px;flex:none;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-135deg);transition:transform .2s}
+.fold.min>:first-child::after{transform:rotate(45deg)}
+.fold.min>:not(:first-child){display:none!important}
+.fold>.ih h2{margin:0}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:12px}
 .bar{display:flex;flex-direction:column;gap:6px}
 .bar .h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;font-size:14px}
@@ -737,10 +742,17 @@ const UZM=['yan','fev','mar','apr','may','iyn','iyl','avg','sen','okt','noy','de
 function histCard(p){const h=hstats(p),v=verdict(p);
   const cell=(lab,x)=>x?`<div><small>${lab}</small><b>${fmt(x.v)}</b><small>${dShort(x.d)}</small></div>`:'';
   const badge=h.st==='lo'?`<span class="ubadge lo">▼ ${t('belowUsual')}</span>`:h.st==='hi'?`<span class="ubadge hi">▲ ${t('aboveUsual')}</span>`:'';
-  return `<section class="card in-up" style="--i:4"><h2>${t('hT')}</h2>${badge}${chart(p)}
+  return `<section class="card in-up hist" style="--i:4"><h2>${t('hT')}</h2>${badge}${chart(p)}
    <div class="hstats"><div><small>${t('now')}</small><b>${fmt(h.cur)}</b></div>${h.n?`<div><small>${t('avgP')} · ${h.span} ${t('days')}</small><b>${fmt(h.avg)}</b></div>`:''}${cell(t('min30'),h.m30)}${cell(t('min90'),h.m90)}${cell(t('min180'),h.m180)}</div>
    ${h.n<7?`<div class="progress"><i style="width:${Math.max(4,Math.min(100,h.n/7*100))}%"></i></div><div class="verdict mid">${t('histFew',{n:h.n})}</div>`:`<div class="verdict ${v.cls}">${v.txt}</div>`}</section>`}
 const belowUsual=p=>{const h=hstats(p);return h.st==='lo'};
+
+/* product page blocks fold on a tap of their title; each visitor's choice is remembered */
+function fold(el,id,closed){if(!el)return;const head=el.firstElementChild;if(!head)return;
+  const set=min=>{el.classList.toggle('min',min);el.firstElementChild.setAttribute('aria-expanded',String(!min))};
+  el.classList.add('fold');head.setAttribute('role','button');head.tabIndex=0;set(store.get('fold_'+id,closed));
+  el.onclick=e=>{const h=el.firstElementChild;if(e.target.closest('a')||!(h===e.target||h.contains(e.target)))return;const min=!el.classList.contains('min');store.set('fold_'+id,min);set(min)};
+  el.onkeydown=e=>{if(e.target===el.firstElementChild&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click()}}}
 
 /* ===== Installment calculator ===== */
 const IST={term:'any',down:0};
@@ -772,7 +784,7 @@ function drawInst(offs){const el=document.getElementById('icalc');if(!el)return;
    ${none.length?`<div class="small muted">${none.join(', ')}: ${t('instNo')}</div>`:''}
    ${rows.some(r=>r.o.inst_est)?`<div class="small muted">${t('instEst')}</div>`:''}${IST.down>0?`<div class="small muted">${t('downEst')}</div>`:''}`;
   el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{IST.term=b.dataset.t==='any'?'any':+b.dataset.t;drawInst(offs)});
-  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{IST.down=+b.dataset.d;drawInst(offs)})}
+  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{IST.down=+b.dataset.d;drawInst(offs)});fold(el,'calc',true)}
 
 /* ===== Trust score ===== */
 function trustOf(o,offs){const age=(Date.now()-new Date(DATA.updated))/36e5;const others=offs.filter(x=>x!==o&&x.stock==='ok').map(x=>x.price).sort((a,b)=>a-b);
@@ -879,7 +891,7 @@ function renderProduct(p){if(!p){go('home');return}window.NX&&NX.ev('view_item',
   view.innerHTML=`
    ${img(p.img,'pimg','',720,true)}</div><h1 class="ptitle in-up" style="--i:1">${esc(p.name)}</h1>
    <section class="bestcard in-up" style="--i:2"><span class="lbl">${t('cheapest')} · ${STORES[b.store].name}</span><span class="p">${som(b.price)}</span>${w.price>b.price?`<span class="sv">−${som(w.price-b.price)} ${t('save')}</span>`:''}${b.url&&b.stock==='ok'?`<a class="btn press bgo" href="${esc(u(b.url))}" target="_blank" rel="noopener" data-sc="${esc(b.store)}" data-n="${esc(p.name)}" data-p="${b.price}" data-c="${esc(catOf(p.key))}" data-best="1">${t('open')} ↗</a>`:''}</section>
-   <section class="card in-up" style="--i:3"><h2>${t('storesT')}</h2><div class="small muted" style="margin:-4px 0 4px">${t('checked',{t:agoTxt()})} · ${t('exact')}</div><div class="cnote">${LANG==='ru'?'ℹ️ Цена может отличаться в зависимости от цвета и версии — мы их не разделяем. Выберите нужный вариант на сайте магазина.':"ℹ️ Narx rang va versiyaga qarab farq qilishi mumkin — biz ularni ajratmaymiz. Kerakli variantni do'kon saytida tanlang."}</div>${offs.map((o,i)=>`<div class="bar ${o.stock==='ok'?'':'out'}"><div class="h"><span><span class="dot" style="background:${STORES[o.store].color}"></span>${STORES[o.store].name}${o===b?' <span class="tag save">✓</span>':''}</span><span class="price">${fmt(o.price)}</span></div>
+   <section class="card in-up stores" style="--i:3"><h2>${t('storesT')}</h2><div class="small muted" style="margin:-4px 0 4px">${t('checked',{t:agoTxt()})} · ${t('exact')}</div><div class="cnote">${LANG==='ru'?'ℹ️ Цена может отличаться в зависимости от цвета и версии — мы их не разделяем. Выберите нужный вариант на сайте магазина.':"ℹ️ Narx rang va versiyaga qarab farq qilishi mumkin — biz ularni ajratmaymiz. Kerakli variantni do'kon saytida tanlang."}</div>${offs.map((o,i)=>`<div class="bar ${o.stock==='ok'?'':'out'}"><div class="h"><span><span class="dot" style="background:${STORES[o.store].color}"></span>${STORES[o.store].name}${o===b?' <span class="tag save">✓</span>':''}</span><span class="price">${fmt(o.price)}</span></div>
      ${o.title?`<div class="otl">${simTag(o,p)}${esc(o.title)}</div>`:''}<div class="tr"><div class="fl" style="width:${Math.max(8,o.price/mxp*100)}%;background:${o===b?'var(--save)':STORES[o.store].color};animation-delay:${.2+i*.12}s"></div></div>
      <div class="meta"><span>${o.stock==='ok'?t('inStock'):t('out')}${o.old?` · <span class="old">${fmt(o.old)}</span>`:''}</span>${o.url?`<a class="btn sm ghost press" href="${esc(u(o.url))}" target="_blank" rel="noopener" data-sc="${esc(o.store)}" data-n="${esc(p.name)}" data-p="${o.price}" data-c="${esc(catOf(p.key))}" data-best="${o===b?1:0}">${t('open')} ↗</a>`:''}</div>${trustOf(o,offs)}</div>`).join('')}</section>
    ${instTop(offs,b)}
@@ -888,7 +900,8 @@ function renderProduct(p){if(!p){go('home');return}window.NX&&NX.ev('view_item',
    <section class="card in-up wrong" style="--i:4"><b>${t('wrongT')}</b><span class="small muted">${t('wrongP')}</span><a class="btn sm ghost press" id="wrongBtn" href="${CONTACT+'?text='+encodeURIComponent(t('wrongMsg')+'\n\n'+p.name+'\n'+offs.map(o=>STORES[o.store].name+' — '+fmt(o.price)+' '+t('som')).join('\n'))}" target="_blank" rel="noopener" style="align-self:flex-start">${t('wrongBtn')} · @narx_support ↗</a></section>
    ${histCard(p)}
    <section class="card in-up" style="--i:5"><span class="small muted">${t('watchT')}</span><div class="watch"><input id="wv" inputmode="numeric" placeholder="${t('watchPh')}" value="${fmt(wt||Math.round(b.price*.95/1000)*1000)}" aria-label="${t('watchPh')}"><button class="btn sm press" id="wb">${wt?t('watching'):t('watchBtn')}</button></div>${BOT?`<a class="btn press" id="tgw" style="background:#229ED9" target="_blank" rel="noopener">✈ ${t('tgNotify')}</a><span class="small muted">${t('tgSub')}</span>`:''}</section>`;
-  drawInst(offs);drawCmpBar();addFooter();{const g=document.getElementById('itopGo');if(g)g.onclick=e=>{e.preventDefault();document.getElementById('icalc')?.scrollIntoView({behavior:'smooth',block:'start'})}}
+  fold(view.querySelector('.stores'),'stores',false);fold(view.querySelector('.itop'),'inst',true);fold(view.querySelector('.hist'),'hist',true);
+  drawInst(offs);drawCmpBar();addFooter();{const g=document.getElementById('itopGo');if(g)g.onclick=e=>{e.preventDefault();const c=document.getElementById('icalc');if(c&&c.classList.contains('min'))c.firstElementChild.click();c?.scrollIntoView({behavior:'smooth',block:'start'})}}
   document.getElementById('cmpBtn').onclick=e=>{if(CMP.includes(p.key))CMP=CMP.filter(k=>k!==p.key);else{if(CMP.length>=3){toast(t('cmpMax'));return}CMP.push(p.key)}saveCmp();e.currentTarget.textContent='⚖ '+(CMP.includes(p.key)?t('cmpIn'):t('cmpAdd'))};
   document.getElementById('wrongBtn').onclick=()=>{window.NX&&NX.ev('report_wrong',{item_name:p.name})};
   const tgw=document.getElementById('tgw');if(tgw){const upd=()=>{const val=parseInt(document.getElementById('wv').value.replace(/\D/g,''),10)||b.price;tgw.href=`https://t.me/${BOT}?start=${LANG}_w${pid(p.key)}_${Math.max(1,Math.round(val/1000))}_${catOf(p.key)}`};upd();document.getElementById('wv').addEventListener('input',upd);tgw.onclick=()=>{window.NX&&NX.ev('tg_alert',{item_name:p.name})}}
