@@ -468,6 +468,22 @@ html:root:root .menu .ic{width:36px;height:36px;border-radius:50%;background:#ff
 html:root:root .menu .igrow>svg{margin-left:9px}
 html:root:root .prof .av{background:#fff;color:#0c3b2d}
 @media(min-width:720px){html:root:root nav{background:none;border:0;box-shadow:none}html:root:root nav button{background:transparent;color:#fff}html:root:root nav button[aria-current="page"]{background:#fff;color:#0c3b2d}}
+/* light theme: the same shapes on white */
+html:root:root[data-nxtheme="light"]{--bg:#fff;--surface:#f2f6f4;--surface2:#e9f0ec;--ink:#0d1c16;--muted:#5a6862;--line:#dfe8e3;--brand2:#0f7a59;--save:#0c7a50;--save-bg:#e1f5eb;--bad:#c23a32;--chipsel:#0c3b2d;--chipsel-ink:#fff;--shadow:0 10px 26px rgba(13,60,44,.09);color-scheme:light}
+html:root:root[data-nxtheme="light"] body{background:#fff}
+html:root:root[data-nxtheme="light"] body::before{background:radial-gradient(90% 40% at 0% 0%,#e4efea 0,transparent 70%),#fff}
+html:root:root[data-nxtheme="light"] :is(.card,.deal,.menu>button,.menu>.row,.menu>.igrow,.reg,.pc,.btile,.stat,.hcard){background:linear-gradient(160deg,#f6f9f7,#edf3f0);border:1px solid #e0e9e4;color:#0d1c16}
+html:root:root[data-nxtheme="light"] .menu{background:none;border:0;box-shadow:none}
+html:root:root[data-nxtheme="light"] .hero{background:linear-gradient(160deg,#14785a,#0c5a43);border:0;color:#fff}
+html:root:root[data-nxtheme="light"] :is(.greet,header .back,.back){color:#0d1c16}
+html:root:root[data-nxtheme="light"] :is(.back,header .back){border-color:#d5e0da;background:#fff}
+html:root:root[data-nxtheme="light"] .search{background:#f2f6f4;border-color:#dfe8e3}html:root:root[data-nxtheme="light"] .search input{color:#0d1c16}html:root:root[data-nxtheme="light"] .search input::placeholder{color:#6b7a73}
+html:root:root[data-nxtheme="light"] .search svg{background:#0c3b2d;color:#fff}
+html:root:root[data-nxtheme="light"] .menu .ic{background:#0c3b2d}html:root:root[data-nxtheme="light"] .menu .ic svg{stroke:#fff}
+html:root:root[data-nxtheme="light"] .prof .av{background:#0c3b2d;color:#c8f169}
+html:root:root[data-nxtheme="light"] nav{background:rgba(233,240,236,.92);border-color:#d8e3dd;box-shadow:0 12px 30px rgba(13,60,44,.16)}
+html:root:root[data-nxtheme="light"] #snow{display:none}
+@media(min-width:720px){html:root:root[data-nxtheme="light"] nav{background:none;border:0;box-shadow:none}html:root:root[data-nxtheme="light"] nav button{color:#0d1c16}html:root:root[data-nxtheme="light"] nav button[aria-current="page"]{background:#0c3b2d;color:#fff}}
 </style>
 </head>
 <body>
