@@ -1092,8 +1092,123 @@ def brandstore(limit=None):
                       'stock': 'ok' if 'InStock' in str(o.get('availability')) else 'out', 'img': img, 'cat': _dev_cat(title)})
     return _fin(items, rep)
 
+SMARTON_SKIP = r'/p/(chehol|kabel|remeshok|sumka|ryukzak|zaschitn|steklo|plenka|filtr|schetka|salfetk|nasadk|meshok|batareyk|lampochk)'
+GLOTR_CATS = {'konditsioneri': 'ac', 'televizori': 'tv', 'smartfoni': 'phones', 'noutbuki': 'laptops', 'stiralnie': 'washers',
+              'morozilniki': 'fridges', 'monitori': 'monitors', 'printeri': 'printers', 'mfu': 'printers', 'kolonki': 'audio'}
+def smarton(limit=None):
+    # smartonshop.uz: product pages from the sitemap, each with a schema.org Product block
+    rep, items = _rep(), []
+    try:
+        sm = get('https://smartonshop.uz/sitemap.xml').text
+    except Exception as e:
+        rep['errors'].append(f'sitemap: {e!r}'[:160]); return _fin(items, rep)
+    urls = [u for u in re.findall(r'<loc>\s*(https://smartonshop\.uz/ru/p/[^<\s]+)\s*</loc>', sm) if not re.search(SMARTON_SKIP, u)]
+    rep['listed'] = len(urls)
+    if limit: urls = urls[::max(1, len(urls) // limit)][:limit]
+    for u in urls:
+        try:
+            r = get(u); rep['pages'] += 1
+            if r.status_code != 200: continue
+        except Exception as e:
+            rep['errors'].append(f'{u}: {e!r}'[:160]); continue
+        d = _radius_ld(r.content.decode('utf-8', 'replace'))
+        if not d: continue
+        o = d.get('offers') or {}
+        if isinstance(o, list): o = o[0] if o else {}
+        try: price = int(float(o.get('price') or 0))
+        except (TypeError, ValueError): price = 0
+        title = _html.unescape(d.get('name') or '').strip()
+        if not price or not title or o.get('priceCurrency') != 'UZS': continue
+        img = d.get('image')
+        if isinstance(img, list): img = img[0] if img else None
+        items.append({'store': 'smarton', 'title': title, 'price': price, 'old': None, 'url': u,
+                      'stock': 'ok' if 'InStock' in str(o.get('availability')) else 'out', 'img': img, 'cat': _dev_cat(title)})
+    return _fin(items, rep)
+
+def hofmann(limit=None):
+    # hofmann.uz (the brand's own shop): product pages from the sitemap; price is in the server-rendered page
+    rep, items = _rep(), []
+    try:
+        sm = get('https://www.hofmann.uz/sitemap-0.xml').text
+    except Exception as e:
+        rep['errors'].append(f'sitemap: {e!r}'[:160]); return _fin(items, rep)
+    urls = re.findall(r'<loc>\s*(https://www\.hofmann\.uz/product/[^<\s]+)\s*</loc>', sm)
+    rep['listed'] = len(urls)
+    if limit: urls = urls[::max(1, len(urls) // limit)][:limit]
+    for u in urls:
+        try:
+            r = get(u); rep['pages'] += 1
+            if r.status_code != 200: continue
+        except Exception as e:
+            rep['errors'].append(f'{u}: {e!r}'[:160]); continue
+        t = r.content.decode('utf-8', 'replace')
+        h = re.search(r'<title>([^<|]+)', t)
+        m = re.search(r'text-2xl\s*">([\d\s]+)<!-- --> <!-- -->сум<', t)
+        if not h or not m or not num(m.group(1)): continue
+        name = _html.unescape(h.group(1)).strip()
+        cat = _dev_cat(name)
+        if cat == 'other': continue  # spare parts and accessories
+        img = re.search(r'og:image" content="(https://[^"]+)"', t)
+        # the brand goes right before the model code, as other stores write it: it is part of the matching key
+        title = name
+        if 'hofmann' not in name.lower():
+            code = re.search(r'\b[A-Z]{2,}\d', name)
+            title = name[:code.start()] + 'Hofmann ' + name[code.start():] if code else name + ' Hofmann'
+        items.append({'store': 'hofmann', 'title': title, 'price': num(m.group(1)), 'old': None, 'url': u, 'stock': 'ok',
+                      'img': _html.unescape(img.group(1)) if img else None, 'cat': cat})
+    return _fin(items, rep)
+
+def _latin(t):
+    # brand names typed partly or wholly with look-alike Cyrillic letters ("Мidea", "ВЕКО") would not match other stores
+    t = re.sub(r'(?<![а-яё])ВЕКО(?![а-яё])', 'BEKO', t, flags=re.I)
+    look = str.maketrans('АВЕКМНОРСТХаеорсх', 'ABEKMHOPCTXaeopcx')
+    return re.sub(r'[A-Za-zА-Яа-яЁё]+', lambda m: m.group(0).translate(look) if re.search('[A-Za-z]', m.group(0)) else m.group(0), t)
+
+def _glotr(sid, base, paginate):
+    # a shop on the Glotr storefront engine: /categories/ -> /proposals/<category>/ cards with name, price and stock
+    rep, items, seen = _rep(), [], set()
+    try:
+        cats = sorted(set(re.findall(r'href="(?:%s)?(/proposals/[^"?#]+-\d+/)"' % re.escape(base), get(base + '/categories/').text)))
+    except Exception as e:
+        rep['errors'].append(f'categories: {e!r}'[:160]); return _fin(items, rep)
+    for path in cats:
+        for page in range(1, 16 if paginate else 2):
+            url = base + path + (f'?page={page}' if page > 1 else '')
+            try:
+                r = get(url); rep['pages'] += 1
+                if r.status_code != 200: break
+            except Exception as e:
+                rep['errors'].append(f'{url}: {e!r}'[:160]); break
+            t = r.content.decode('utf-8', 'replace')
+            imgs = {_html.unescape(a): i for i, a in re.findall(r'data-src="(https://files\.glotr\.uz/[^"]+)"\s+alt="([^"]*)"', t)}
+            new = 0
+            for b in t.split('class="product-item__body"')[1:]:
+                a = re.search(r'href="(/proposal/[^"]+)" class="font-medium">([^<]+)</a>', b)
+                if not a or a.group(1) in seen: continue
+                seen.add(a.group(1)); new += 1
+                b = b[:3000]
+                m = re.search(r'proposal-price[^>]*>\s*([\d\s]+)<span>сум', b)
+                if not m or not num(m.group(1)): continue  # "price on request"
+                name = _html.unescape(a.group(2)).strip()
+                title = _latin(name)
+                # the title decides; the shop's category is only a fallback (its sections are mixed)
+                cat = _dev_cat(title)
+                if cat == 'other' and not ACCESSORY.search(title):
+                    cat = next((c for k, c in GLOTR_CATS.items() if k in path), 'other')
+                if cat == 'other' and not re.search(REL, path): continue
+                stock = re.search(r'text-success">\s*В наличии', b)
+                items.append({'store': sid, 'title': title, 'price': num(m.group(1)), 'old': None, 'url': base + a.group(1),
+                              'stock': 'ok' if stock else 'out', 'img': imgs.get(name), 'cat': cat})
+            if not new: break
+    return _fin(items, rep)
+
+def hometech(): return _glotr('hometech', 'https://hometech.uz', True)
+# maxcore.uz's robots.txt disallows every URL with a query string, so only the first page of each category is read
+def maxcore(): return _glotr('maxcore', 'https://maxcore.uz', False)
+
 STORES = {'texnomart': texnomart, 'olcha': olcha, 'alif': alif, 'beeline': beeline, 'macbro': macbro,
-          'idea': idea, 'maxcom': maxcom, 'woot': woot, 'avtech': avtech, 'tezz': tezz, 'karcher': karcher, 'openshop': openshop, 'castore': castore, 'diskont': diskont, 'ispace': ispace, 'radius': radius, 'pcmarket': pcmarket, 'brandstore': brandstore}
+          'idea': idea, 'maxcom': maxcom, 'woot': woot, 'avtech': avtech, 'tezz': tezz, 'karcher': karcher, 'openshop': openshop, 'castore': castore, 'diskont': diskont, 'ispace': ispace, 'radius': radius, 'pcmarket': pcmarket, 'brandstore': brandstore,
+          'smarton': smarton, 'hofmann': hofmann, 'hometech': hometech, 'maxcore': maxcore}
 
 OTHER_CHUNKS = 8
 def khash(k):
@@ -1245,7 +1360,7 @@ def main():
         except Exception as e:
             return sid, [], {'fatal': repr(e)}
     # different hosts in parallel; each store stays sequential and polite
-    with ThreadPoolExecutor(max_workers=6) as ex:
+    with ThreadPoolExecutor(max_workers=10) as ex:
         for sid, items, rep in ex.map(run, list(STORES)):
             REPORT['stores'][sid] = rep
             all_items += items
