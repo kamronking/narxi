@@ -1,26 +1,21 @@
-"""Listing structure of four candidates. robots.txt respected."""
 import re, time, json, requests
 UA='NarxiBot/0.1 (+https://github.com/kamronking/narxi; price comparison)'
 H={'User-Agent':UA,'Accept-Language':'ru-RU,ru;q=0.9'}
-def g(u): time.sleep(1.2); return requests.get(u,headers=H,timeout=25)
-for d in ['smartonshop.uz','nout.uz','maxcore.uz','hometech.uz']:
-    t=g(f'https://{d}/robots.txt').text
-    print('=====',d,'ROB',json.dumps(t[t.find('User-agent: *'):][:900] if d=='smartonshop.uz' else t[:900]))
-u='https://nout.uz/product/lenovo-thinkpad-t14-g5-u5-135u/'; t=g(u).text
-for m in re.findall(r'<script[^>]*ld\+json[^>]*>(.*?)</script>',t,re.S):
-    i=m.find('"offers"'); 
-    if i>0: print('NOUT',m[i:i+600].replace('\n',' '))
-sm=g('https://smartonshop.uz/sitemap.xml').text
-p=re.findall(r'<loc>(https://smartonshop\.uz/ru/p/[^<]+)</loc>',sm); print('SMART products',len(p))
-r=g('https://nout.uz/product-sitemap.xml').text; print('NOUTN',len(re.findall(r'<loc>[^<]*/product/',r)), len(re.findall(r'<loc>[^<]*/product/',g('https://nout.uz/product-sitemap2.xml').text)))
-for d in ['maxcore.uz','hometech.uz']:
-    h=g(f'https://{d}/').text
-    links=sorted(set(re.findall(r'href="(https?://%s/[^"?#]+|/[^"?#]+)"'%d.replace('.',r'\.'),h)))
-    cats=[x for x in links if re.search(r'/(catalog|category|proposals|rubric|group|c)/',x)]
-    print('CATS',d,len(links),len(cats),cats[:80])
-    print('OTHER',d,[x for x in links if x not in cats and '/proposal/' not in x and '.' not in x.split('/')[-1]][:50])
-    for c in cats[:2]:
-        u=c if c.startswith('http') else f'https://{d}{c}'
-        t=g(u).text
-        print('LIST',u,len(set(re.findall(r'/proposal/[^"#?]+',t))),re.findall(r'href="([^"]*(?:page|/p)[-/=]?\d+[^"]*)"',t)[:8])
-        i=t.find('price-retail'); print('CARD',json.dumps(t[max(0,i-1500):i+400]))
+def g(u): time.sleep(1.2); return requests.get(u,headers=H,timeout=25).content.decode('utf-8','replace')
+for u in re.findall(r'<loc>([^<]*/product/[^<]+)',g('https://nout.uz/product-sitemap.xml'))[-3:]:
+    t=g(u); m=re.search(r'class="summary.{0,4000}',t,re.S)
+    print('NOUT',u,'prices',re.findall(r'woocommerce-Price-amount amount">(?:<bdi>)?([^<]+)',t)[:8],'ld_offers','"offers"' in t, json.dumps((m.group(0) if m else '')[:700],ensure_ascii=False))
+    i=t.find('product:price'); print('NOUTMETA',json.dumps(t[i-100:i+200] if i>0 else '',ensure_ascii=False))
+u=re.findall(r'<loc>(https://www\.hofmann\.uz/product/[^<]+)',g('https://www.hofmann.uz/sitemap-0.xml'))
+print('HOFN',len(u))
+for x in u[:3]:
+    t=g(x); print('HOF',re.findall(r'<title>([^<]+)',t)[:1],re.findall(r'<h1[^>]*>(.*?)</h1>',t,re.S)[:1],re.findall(r'og:image" content="([^"]+)',t)[:1],re.findall(r'<img[^>]*src="([^"]+)"',t)[:4],re.findall(r'(нет в наличии|в наличии|Нет в наличии|Купить|корзин)',t)[:4])
+for d in ['hometech.uz','maxcore.uz']:
+    t=g(f'https://{d}/categories/'); c=sorted(set(re.findall(r'href="(?:https://%s)?(/proposals/[^"?#]+/)"'%d.replace('.',r'\.'),t)))
+    print('CATL',d,len(c),c[:200])
+    if d=='maxcore.uz':
+        tot=pr=0
+        for x in c[:25]:
+            t=g(f'https://{d}{x}'); blocks=t.split('class="product-item__body"')[1:]
+            tot+=len(blocks); pr+=sum(1 for b in blocks if re.search(r'proposal-price.*?\d[\d ]+ <span>сум',b[:2500],re.S))
+        print('CATP',d,'blocks',tot,'priced',pr)
