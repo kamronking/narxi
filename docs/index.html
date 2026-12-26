@@ -256,8 +256,8 @@ svg.chart path.ln{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 1.
 .irow{display:flex;flex-direction:column;gap:4px;padding:8px 0;border-top:1px solid var(--line)}.irow:first-of-type{border-top:0}
 .irow .h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;font-size:14px}.irow .h span:first-child{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .irow .meta{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted)}.irow .bad{color:var(--bad)}
-.btiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.btile{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:10px 8px 9px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink)}
+.btiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.btile{min-width:0;overflow-wrap:anywhere;text-align:center;border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:10px 8px 9px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink)}
 .btile .bi{width:56px;height:56px;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden}.btile .bi img{width:100%;height:100%;object-fit:contain}
 .btile b{font-size:13.5px}.btile small{font-size:11.5px;color:var(--muted);font-weight:600}
 #chips{scroll-margin-top:80px}
@@ -358,7 +358,7 @@ nav button[aria-current="page"] .lb{transform:scale(1.08);opacity:1}
  .rail,.chips{margin:0 -24px;padding-left:24px;padding-right:24px}
  .rail{scroll-padding-inline:24px}
  .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
- .btiles{grid-template-columns:repeat(4,1fr);gap:10px}
+ .btiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
  .hero{padding:28px 28px 24px}.hero h1{font-size:38px}
  .deal{width:270px}
  .ptitle{font-size:28px}
@@ -371,7 +371,7 @@ nav button[aria-current="page"] .lb{transform:scale(1.08);opacity:1}
  main.prodv>.pimg{grid-column:1;grid-row:1/span 6;position:sticky;top:84px;aspect-ratio:1}
 }
 @media(min-width:1080px){
- .btiles{grid-template-columns:repeat(6,1fr)}
+ .btiles{grid-template-columns:repeat(6,minmax(0,1fr))}
  header{min-height:64px}
  nav{top:0;bottom:auto;left:50%;right:auto;margin:0;max-width:none;border-radius:0;box-shadow:none;transform:translateX(-50%);background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;width:min(680px,56vw)}
  nav .in{height:64px;gap:4px;padding:0}
@@ -822,7 +822,11 @@ function renderBattle(){const need=CMP.filter(k=>!PM[k]);if(need.length){view.in
 /* ===== search: understands budget and intent in the query ===== */
 const STOPW=new Set('мне нужен нужна нужно нужны хочу купить ищу подбери подберите посоветуй посоветуйте какой какую какие лучший лучшая хороший хорошая недорогой недорогая дешевый дешёвый для до от за в на и с сум сумов сума so\'m som sum менее меньше дешевле не дороже бюджет бюджетом примерно около menga kerak kerakli uchun gacha dan arzon yaxshi qancha olmoqchiman tavsiya qiling sotib narxda narxi narx mln млн миллион миллиона миллионов million tys тыс тысяч ming'.split(' '));
 const INTENT=[[/программ|разработ|dastur|кодинг|coding/,'laptops'],[/учеб|учёб|o'qish|студент|talaba/,null],[/игр|gaming|o'yin/,null]];
-function parseQ(raw){let q=raw.toLowerCase().replace(/ё/g,'е').replace(/,/g,'.');let min=0,max=0;
+/* other spellings people type: translit and Cyrillic Uzbek */
+const QALIAS=[[/[xh]olodil[ie]?nik\S*|музлатгич\S*|музлаткич\S*/g,'muzlatgich'],[/(?:кир\s*ювиш|kir\s*yuvish)(?:\s*машина\S*|\s*mashina\S*)?|stiralk\S*|стиралк\S*/g,'стиральные'],
+  [/кондиционер\S*|kondi[tc]?[sc]?ioner\S*/g,'konditsioner'],[/televiz\S*|телевизор\S*/g,'televizor'],
+  [/айфон/g,'iphone'],[/самсунг/g,'samsung'],[/сяоми|ксиаоми|шаоми/g,'xiaomi'],[/редми/g,'redmi'],[/эйрпод[сз]?|аирпод[сз]?/g,'airpods']];
+function parseQ(raw){let q=raw.toLowerCase().replace(/ё/g,'е').replace(/,/g,'.');QALIAS.forEach(([re,w])=>q=q.replace(re,w));let min=0,max=0;
   const val=(n,u)=>{n=parseFloat(n);if(/^(млн|mln|миллион|million|m)/.test(u||''))return n*1e6;if(/^(тыс|тысяч|ming|k)/.test(u||''))return n*1e3;return n<1000?n*1e6:n};
   q=q.replace(/(?:от|dan)?\s*(\d+(?:\.\d+)?)\s*(?:-|–|до)\s*(\d+(?:\.\d+)?)\s*(млн\w*|mln\w*|миллион\w*|million|тыс\w*|ming)/,(m,a,b,u)=>{min=val(a,u);max=val(b,u);return ' '});
   q=q.replace(/(?:до|не дороже|gacha|max)\s*(\d+(?:[.\s]\d+)*)\s*(млн\w*|mln\w*|миллион\w*|million|тыс\w*|ming|k)?/,(m,a,u)=>{max=val(a.replace(/\s/g,''),u);return ' '});
