@@ -122,6 +122,9 @@ def cat_of_name(n):
 
 LATIN_COLORS = r'^(black|white|blue|green|red|pink|purple|gold|silver|gray|grey|graphite|titanium|beige|brown|navy|mint|cream|ivory|inox|dark|light|matte)$'
 GENERIC = r'^(smart|tv|led|qled|oled|uhd|hd|fhd|full|ultra|4k|8k|wifi|wi|fi|android|google|webos|tizen|inverter|new|black|white|series|pro|plus|max|mini|lite|air|nfc|bt|bluetooth|wireless|eu|ru|uz|global|version|edition|dual|sim|the|and|for|with|in|led|lcd)$'
+# words that make it a different model ("Band 10 Pro" is not "Band 10")
+VARIANT = {'pro', 'plus', 'max', 'mini', 'lite', 'air', 'ultra'}
+USED = re.compile(r'(?<![а-яa-z])б\s*/\s*у(?![а-яa-z])|refurbished', re.I)
 def gen_key(cat, title):
     t = title.lower().replace('ё', 'е')
     toks = re.findall(r'[a-z0-9]+(?:[-.][a-z0-9]+)*', t)
@@ -133,8 +136,8 @@ def gen_key(cat, title):
     brand = next((x for x in toks if re.match(r'^[a-z]{2,}$', x) and not re.match(GENERIC, x)), '')
     if codes:
         return f"{cat}:{brand}:{'+'.join(codes)}" + (':' + '-'.join(mem) if mem else '')
-    words = [x for x in toks if not re.match(GENERIC, x)]
-    if len(words) < 2:
+    words = [x for x in toks if x in VARIANT or not re.match(GENERIC, x)]
+    if len([w for w in words if w not in VARIANT]) < 2:
         return None
     return f"{cat}:t:" + ' '.join(words)
 
@@ -1248,6 +1251,11 @@ def tablet_key(title):
     return ' '.join(words) + f' {st}gb' + (' cell' if cell else '')
 
 def key_for(it):
+    k = _model_key_of(it)
+    # second-hand and refurbished goods are never compared with new ones
+    return k + ':bu' if k and USED.search(it['title']) else k
+
+def _model_key_of(it):
     if it['cat'] == 'phones':
         k = model_key(it['title'])
         return ('phones:' + k) if k else None
@@ -1276,7 +1284,7 @@ def _lowprice(g):
     return min(l) if l else 0
 def merge_groups(groups):
     SKIP = ('phones', 'laptops', 'other')
-    keys = [k for k, g in groups.items() if g['cat'] not in SKIP]
+    keys = [k for k, g in groups.items() if g['cat'] not in SKIP and not k.endswith(':bu')]
     par = {k: k for k in keys}
     stores = {k: set(groups[k]['offers']) for k in keys}
     price = {k: _lowprice(groups[k]) for k in keys}
@@ -1334,10 +1342,10 @@ def merge_uncategorised(groups):
         return (p[1], p[2], p[3] if len(p) > 3 else '') if codes else None
     named = {}
     for k, g in groups.items():
-        i = ident(k, g)
+        i = None if k.endswith(':bu') else ident(k, g)
         if i and g['cat'] not in ('other', 'phones', 'laptops'): named.setdefault(i, []).append(k)
     merged = 0
-    for k in [k for k, g in groups.items() if g['cat'] == 'other']:
+    for k in [k for k, g in groups.items() if g['cat'] == 'other' and not k.endswith(':bu')]:
         hit = named.get(ident(k, groups[k]))
         if not hit or len(hit) != 1: continue
         a, b = groups[hit[0]], groups[k]
@@ -1374,6 +1382,25 @@ def split_brand_conflicts(groups):
             ng = groups.setdefault(f"{p[0]}:{other[0]}:{':'.join(p[2:])}", {'key': f"{p[0]}:{other[0]}:{':'.join(p[2:])}", 'cat': g['cat'], 'offers': {}})
             ng['offers'].setdefault(sid, o); moved += 1
     return moved
+
+def carry_history(hist, p):
+    """Keys changed: model variants are now part of them and second-hand goods are separate.
+    Move each store's past prices to the new key so the price chart is not lost or mixed."""
+    key, stores = p['key'], {o['store'] for o in p['offers']}
+    parts = key.split(':')
+    if 'bu' in parts:
+        old, move = ':'.join(x for x in parts if x != 'bu'), True
+    elif key not in hist and len(parts) == 3 and parts[1] == 't':
+        old, move = f"{parts[0]}:t:" + ' '.join(w for w in parts[2].split() if w not in VARIANT), False
+    else:
+        return
+    if old == key or old not in hist: return
+    for day, prices in hist[old].items():
+        mine = {s: v for s, v in prices.items() if s in stores}
+        if mine: hist.setdefault(key, {}).setdefault(day, {}).update(mine)
+        if move:
+            for s in mine: del prices[s]
+    hist[old] = {d: v for d, v in hist[old].items() if v}
 
 def main():
     all_items = []
@@ -1455,6 +1482,8 @@ def main():
             name = pretty(re.sub(r'\s+', ' ', re.sub(COLORS, '', name, flags=re.I)))
         else:
             name = clean_name(sorted(offers, key=lambda o: (o['store'] != 'texnomart', len(o['title'])))[0]['title'])
+        if 'bu' in g['key'].split(':'):
+            name = USED.sub('', name).replace('()', '').strip(' ,-') + ' (B/U)'
         imgs = [o.get('img') for o in sorted(offers, key=lambda o: o['store'] != 'texnomart') if o.get('img')]
         for o in offers:
             for f in ('img', 'cat', 'ocat'):
@@ -1481,6 +1510,7 @@ def main():
         if cid == 'phones' and not hist:
             hist = {'phones:' + k: v for k, v in oldh.items()}
         for p in ps:
+            carry_history(hist, p)
             day = hist.setdefault(p['key'], {}).setdefault(TODAY, {})
             for o in live_of(p):
                 day[o['store']] = min(o['price'], day.get(o['store'], 10**12))
