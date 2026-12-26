@@ -500,6 +500,12 @@ html:root:root :is(.pc,.deal,.btile,.menu>button,.menu>.igrow,.chips button,.pop
 }
 html:root:root :is(.pc,.deal,.btile,.menu>button,.menu>.igrow,.chips button,.pop button,.btn):active{scale:.97;border-color:#c8f169}
 html:root:root[data-nxtheme="light"] :is(.pc,.deal,.btile,.menu>button,.menu>.igrow,.chips button,.pop button,.btn.ghost):active{border-color:#0c5a43;background:#eef7f2}
+/* search lives at the bottom of the hero, white in both themes */
+html:root:root .hero #hsearch{grid-column:1/-1;margin-top:4px}
+html:root:root .hero #hsearch .search{background:#fff;border-color:#fff}
+html:root:root .hero #hsearch input{color:#0d1c16}html:root:root .hero #hsearch input::placeholder{color:#6b7a73}
+html:root:root .hero #hsearch .search svg{background:#0c3b2d;color:#fff}
+html:root:root .hero #hsearch .search:focus-within{border-color:#c8f169}
 </style>
 </head>
 <body>
@@ -738,9 +744,8 @@ let HK=null,HKsrc=null;const homeKeys=()=>{if(HKsrc!==IDX){HKsrc=IDX;HK=IDX.slic
 function renderHome(){const D=deals();
   LIST=()=>homeKeys();
   view.innerHTML=`<div class="greet in-up">${t('hi')}, <b>${esc(USER?USER.name.split(' ')[0]:t('guest'))}</b> 👋</div>
-   <form class="in-up" id="hsearch" role="search"><label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" enterkeyhint="search" placeholder="${t('searchAll')}" aria-label="${t('searchAll')}" autocomplete="off"></label></form>
    <section class="hero in-up" style="--i:1"><div class="hl">${WINTER?`<div class="ny">${new Date().getMonth()===11?(LANG==='ru'?'С наступающим Новым годом!':'Yangi yil muborak bo\'lsin!'):(LANG==='ru'?'С Новым годом!':'Yangi yilingiz muborak!')}</div>`:''}<h1>${t('h1a')} <em>${t('h1b')}</em></h1>
-    <div class="facts"><button class="live rf" id="rf">${t('upd')} ${updTxt()} ${rfIcon}</button><span>${fmt(nModels())} ${tn('models',nModels())}</span><span>${Object.values(DATA.stores).filter(v=>v.ok!==false).length} ${tn('storesN',Object.values(DATA.stores).filter(v=>v.ok!==false).length)}</span></div>${igBtn('sm')}</div>${heroCard(D)}</section>
+    <div class="facts"><button class="live rf" id="rf">${t('upd')} ${updTxt()} ${rfIcon}</button><span>${fmt(nModels())} ${tn('models',nModels())}</span><span>${Object.values(DATA.stores).filter(v=>v.ok!==false).length} ${tn('storesN',Object.values(DATA.stores).filter(v=>v.ok!==false).length)}</span></div>${igBtn('sm')}</div>${heroCard(D)}<form id="hsearch" role="search"><label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" enterkeyhint="search" placeholder="${t('searchAll')}" aria-label="${t('searchAll')}" autocomplete="off"></label></form></section>
    ${storeMarquee()}
    ${brandRibbon()}
    <div class="chips" role="group" id="hcats">${META.cats.map(c=>`<button data-hc="${c.id}">${esc(LANG==='ru'?c.ru:c.uz)}<span class="n">${fmt(c.n)}</span></button>`).join('')}</div>
