@@ -1,36 +1,37 @@
-"""Candidate stores: robots.txt first; stop if the site refuses the robot. No protection bypass."""
-import re, time, requests, urllib.robotparser as rp
-from concurrent.futures import ThreadPoolExecutor
+"""Product data check for candidate stores. robots.txt is respected; no protection bypass."""
+import re, time, json, requests, urllib.robotparser as rp
 UA='NarxiBot/0.1 (+https://github.com/kamronking/narxi; price comparison)'
 H={'User-Agent':UA,'Accept-Language':'ru-RU,ru;q=0.9'}
-C="""elmakon.uz asaxiy.uz texnopark.uz hometech.uz artel.uz shop.artelelectronics.com shivaki.uz roison.uz immer.uz welkin.uz goodwell.uz
-technostore.uz itstore.uz pcshop.uz megabyte.uz ofisnik.uz nout.uz laptop.uz topnout.uz maxcore.uz compix.uz mactime.uz applepark.uz
-gsm.uz xiaomi.uz mi-home.uz honor.uz dji.uz playshop.uz gamezone.uz technoplaza.uz uytexnika.uz mediamart.uz bestbuy.uz elektromarket.uz
-texnomarket.uz lg-store.uz hofmann.uz kitchen.uz smarton.uz istudio.uz chakana.uz sebomarket.uz holodilnik.uz televizor.uz konditsioner.uz""".split()
+ROB={}
 def g(u):
-    time.sleep(1.2)
-    return requests.get(u,headers=H,timeout=20)
-def one(d):
-    out=[]
+    b='/'.join(u.split('/')[:3])
+    if b not in ROB:
+        r=requests.get(b+'/robots.txt',headers=H,timeout=20); p=rp.RobotFileParser()
+        p.parse(r.text.splitlines() if r.status_code==200 else []); ROB[b]=p
+        print('ROBOTS',b,r.status_code,repr(r.text[:500]) if r.status_code==200 else '')
+    if not ROB[b].can_fetch(UA,u): raise PermissionError('robots')
+    time.sleep(1.2); return requests.get(u,headers=H,timeout=25)
+def locs(t): return [x.replace('&amp;','&') for x in re.findall(r'<loc>\s*([^<\s]+)\s*</loc>',t)]
+for d in ['smartonshop.uz','nout.uz','shop.artelelectronics.com','hometech.uz','hofmann.uz','maxcore.uz','welkin.uz','immer.uz','compix.uz']:
+    print('=====',d)
     try:
-        r=g(f'https://{d}/robots.txt')
-        if r.status_code in (401,403,429) or r.status_code>=500: return [f'R {d} refused {r.status_code}']
-        p=rp.RobotFileParser(); p.parse(r.text.splitlines() if r.status_code==200 else [])
-        if not p.can_fetch(UA,f'https://{d}/'): return [f'R {d} robots disallow']
-        h=g(f'https://{d}/'); t=h.text
-        m=re.search(r'<title[^>]*>(.*?)</title>',t,re.S)
-        out.append(f"R {d} {h.status_code} {h.url} len {len(t)} {h.headers.get('server')} sum {len(re.findall(r'сум|so.m',t,re.I))} ld {t.count('application/ld+json')} "
-                   f"woo {int('woocommerce' in t.lower())} bitrix {int('/bitrix/' in t)} next {int('__NEXT_DATA__' in t or '__next_f' in t)} | {m.group(1).strip()[:90] if m else None}")
-        if h.status_code!=200: return out
-        base='/'.join(h.url.split('/')[:3])
-        for path in ['/products.json?limit=3','/wp-json/wc/store/v1/products?per_page=3','/sitemap.xml']:
-            if not p.can_fetch(UA,base+path): out.append(f'A {d} {path} disallowed'); continue
-            x=g(base+path)
-            if x.status_code==200 and 'text/html' not in x.headers.get('content-type',''):
-                out.append(f"A {d} {path.split('?')[0]} {len(x.text)} {x.text[:600]!r}")
+        h=g(f'https://{d}/'); home=h.text
+        sm=g(f'https://{d}/sitemap.xml'); urls=locs(sm.text) if sm.status_code==200 else []
+        subs=[u for u in urls if u.endswith('.xml')]
+        print('sitemap',sm.status_code,len(urls),'subs',subs[:12])
+        if subs:
+            urls=[]
+            for s in ([x for x in subs if 'product' in x.lower()] or subs)[:3]: urls+=locs(g(s).text)
+        if not urls:
+            urls=[requests.compat.urljoin(h.url,x) for x in re.findall(r'href="([^"#]+)"',home)]
+        prod=[u for u in urls if re.search(r'/(product|products|tovar|item|shop|goods|catalog)/[^?]*[^/]/?$',u) or re.search(r'/p/|-\d{3,}/?$',u)]
+        print('urls',len(urls),'prod',len(prod),'sample',urls[:3],prod[:3])
+        for u in (prod or urls)[len(prod or urls)//2:][:2]:
+            r=g(u); t=r.content.decode('utf-8','replace')
+            print('PAGE',u,r.status_code,len(t))
+            for m in re.findall(r'<script[^>]*ld\+json[^>]*>(.*?)</script>',t,re.S):
+                if 'Product' in m: print('LD',m.strip()[:700].replace('\n',' '))
+            for x in list(re.finditer(r'сум|so.m|UZS|"price"',t))[:4]: print('PR',repr(t[max(0,x.start()-120):x.end()+20]))
+        if d=='shop.artelelectronics.com': print('NEXT',re.findall(r'https?://[a-z.-]*api[a-z0-9./_-]*',home)[:6])
     except Exception as e:
-        out.append(f'R {d} ERR {type(e).__name__}')
-    return out
-with ThreadPoolExecutor(8) as ex:
-    for lines in ex.map(one,C):
-        for l in lines: print(l,flush=True)
+        print('ERR',type(e).__name__,e)
