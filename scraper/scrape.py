@@ -1324,6 +1324,29 @@ def merge_groups(groups):
         del groups[k]; merged += 1
     return merged
 
+def merge_uncategorised(groups):
+    """One store's title may not say what the device is, so its offer lands in 'other'. Join it to the categorised
+    group only on an exact brand + model code + memory match, from different stores, at a similar price."""
+    def ident(k, g):
+        p = k.split(':')
+        if len(p) < 3 or p[0] != g['cat'] or p[1] in ('t', ''): return None
+        codes = [c for c in p[2].split('+') if len(c) >= 5 and re.search(r'[a-z]', c) and re.search(r'\d', c) and not re.match(CPU_RE, c)]
+        return (p[1], p[2], p[3] if len(p) > 3 else '') if codes else None
+    named = {}
+    for k, g in groups.items():
+        i = ident(k, g)
+        if i and g['cat'] not in ('other', 'phones', 'laptops'): named.setdefault(i, []).append(k)
+    merged = 0
+    for k in [k for k, g in groups.items() if g['cat'] == 'other']:
+        hit = named.get(ident(k, groups[k]))
+        if not hit or len(hit) != 1: continue
+        a, b = groups[hit[0]], groups[k]
+        pa, pb = _lowprice(a), _lowprice(b)
+        if set(a['offers']) & set(b['offers']) or not pa or not pb or min(pa, pb) < max(pa, pb) * 0.75: continue
+        a['offers'].update(b['offers'])
+        del groups[k]; merged += 1
+    return merged
+
 BRAND_ALIAS = {'mi': 'xiaomi', 'redmi': 'xiaomi', 'poco': 'xiaomi', 'konnen': 'konnen'}
 def _title_words(t):
     t = unicodedata.normalize('NFKD', (t or '').lower())
@@ -1416,6 +1439,7 @@ def main():
         elif not best:
             g['offers'][it['store']] = it
     REPORT['merged'] = merge_groups(groups)
+    REPORT['merged_uncategorised'] = merge_uncategorised(groups)
     REPORT['brand_split'] = split_brand_conflicts(groups)
     products = []
     for g in groups.values():
