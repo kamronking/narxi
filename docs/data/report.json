@@ -1,9 +1,9 @@
 {
- "started": "2026-12-26T05:18:07.652945+05:00",
+ "started": "2026-12-26T08:18:06.323262+05:00",
  "stores": {
   "texnomart": {
    "pages": 1272,
-   "items": 1749,
+   "items": 1748,
    "errors": [],
    "per_cat": {
     "phones": 253,
@@ -19,7 +19,7 @@
     "home": 163,
     "kitchen": 389,
     "stoves": 120,
-    "climate": 49,
+    "climate": 48,
     "care": 70,
     "printers": 14
    },
@@ -48,7 +48,7 @@
     "months": null,
     "known": 0
    },
-   "last_ok": "2026-12-26T05:18+05:00"
+   "last_ok": "2026-12-26T08:18+05:00"
   },
   "olcha": {
    "pages": 599,
@@ -73,7 +73,7 @@
     "ac": 117
    },
    "in_stock": 11980,
-   "last_ok": "2026-12-26T05:18+05:00"
+   "last_ok": "2026-12-26T08:18+05:00"
   },
   "alif": {
    "pages": 120,
@@ -88,7 +88,7 @@
    },
    "cats": 6,
    "budget_left": 380,
-   "last_ok": "2026-12-26T05:18+05:00"
+   "last_ok": "2026-12-26T08:18+05:00"
   },
   "beeline": {
    "pages": 36,
@@ -112,7 +112,7 @@
     "18": 56.0,
     "24": 75.0
    },
-   "last_ok": "2026-12-26T05:18+05:00"
+   "last_ok": "2026-12-26T08:18+05:00"
   },
   "macbro": {
    "pages": 4,
@@ -130,7 +130,7 @@
     "care": 21,
     "monitors": 3
    },
-   "last_ok": "2026-12-26T05:18+05:00"
+   "last_ok": "2026-12-26T08:18+05:00"
   },
   "idea": {
    "pages": 53,
@@ -155,7 +155,7 @@
     "fridges": 66,
     "ac": 42
    },
-   "last_ok": "2026-12-26T05:18+05:00"
+   "last_ok": "2026-12-26T08:18+05:00"
   },
   "maxcom": {
    "pages": 170,
@@ -174,13 +174,13 @@
    },
    "cats": 50,
    "budget_left": 0,
-   "last_ok": "2026-12-26T05:18+05:00"
+   "last_ok": "2026-12-26T08:18+05:00"
   },
   "woot": {
    "pages": 0,
    "items": 0,
    "errors": [
-    "home: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.woot.uz', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.woot.uz', port=443) at 0x7f613fa3b500>, 'Connection to www.woot.uz timed out. (connect timeout=30)'))\"))"
+    "home: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.woot.uz', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.woot.uz', port=443) at 0x7f9858d5cbc0>, 'Connection to www.woot.uz timed out. (connect timeout=30)'))\"))"
    ],
    "per_cat": {}
   },
@@ -197,7 +197,7 @@
    },
    "cats": 121,
    "budget_left": 94,
-   "last_ok": "2026-12-26T05:18+05:00"
+   "last_ok": "2026-12-26T08:18+05:00"
   },
   "tezz": {
    "pages": 90,
@@ -214,7 +214,7 @@
    },
    "cats": 12,
    "budget_left": 110,
-   "last_ok": "2026-12-26T05:18+05:00"
+   "last_ok": "2026-12-26T08:18+05:00"
   },
   "karcher": {
    "pages": 4,
@@ -227,25 +227,25 @@
     "tablets": 1,
     "care": 2
    },
-   "last_ok": "2026-12-26T05:18+05:00"
+   "last_ok": "2026-12-26T08:18+05:00"
   },
   "openshop": {
    "pages": 161,
-   "items": 3782,
+   "items": 3784,
    "errors": [],
    "per_cat": {
-    "11-telefonlar-va-planshetlar": 807,
+    "11-telefonlar-va-planshetlar": 809,
     "8-video-va-kompyuter-texnikalari": 1190,
     "4-maishiy-texnika": 726,
     "3-aksessuarlar-va-gadjetlar": 940,
     "56-go-zallik-va-sog-lik": 119,
-    "phones": 504,
-    "other": 1735,
+    "phones": 506,
+    "other": 1733,
     "tablets": 141,
     "laptops": 166,
     "monitors": 88,
     "climate": 52,
-    "audio": 298,
+    "audio": 299,
     "printers": 7,
     "kitchen": 222,
     "stoves": 60,
@@ -254,38 +254,33 @@
     "washers": 62,
     "ac": 41,
     "fridges": 48,
-    "watches": 140,
+    "watches": 141,
     "care": 78
    },
    "budget_left": 539,
-   "last_ok": "2026-12-26T05:18+05:00"
+   "last_ok": "2026-12-26T08:18+05:00"
   },
   "castore": {
-   "pages": 0,
-   "items": 0,
-   "errors": [
-    "https://castore.uz/vse-smartfony/: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='castore.uz', port=443): Max retries exceeded with url: /vse-smartfony",
-    "https://castore.uz/vse-noutbuki/: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='castore.uz', port=443): Max retries exceeded with url: /vse-noutbuki/ ",
-    "https://castore.uz/planshety/: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='castore.uz', port=443): Max retries exceeded with url: /planshety/ (Cause",
-    "https://castore.uz/vse-televizory/: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='castore.uz', port=443): Max retries exceeded with url: /vse-televizo",
-    "https://castore.uz/monitory/: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='castore.uz', port=443): Max retries exceeded with url: /monitory/ (Caused ",
-    "https://castore.uz/besprovodnye-tws-/: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='castore.uz', port=443): Max retries exceeded with url: /besprovod",
-    "https://castore.uz/nakladnye-i-polnorazmernye/: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='castore.uz', port=443): Max retries exceeded with url: /",
-    "https://castore.uz/umnye-chasy/: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='castore.uz', port=443): Max retries exceeded with url: /umnye-chasy/ (C",
-    "https://castore.uz/kholodilniki_1/: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='castore.uz', port=443): Max retries exceeded with url: /kholodilniki",
-    "https://castore.uz/morozilniki/: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='castore.uz', port=443): Max retries exceeded with url: /morozilniki/ (C",
-    "https://castore.uz/stiralnye-mashiny/: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='castore.uz', port=443): Max retries exceeded with url: /stiralnye",
-    "https://castore.uz/konditsionery/: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='castore.uz', port=443): Max retries exceeded with url: /konditsionery",
-    "https://castore.uz/pylesosy/: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='castore.uz', port=443): Max retries exceeded with url: /pylesosy/ (Caused ",
-    "https://castore.uz/mikrovolnovye-pechi/: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='castore.uz', port=443): Max retries exceeded with url: /mikrovo",
-    "https://castore.uz/plity-elektricheskie/: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='castore.uz', port=443): Max retries exceeded with url: /plity-",
-    "https://castore.uz/plity-gazovye/: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='castore.uz', port=443): Max retries exceeded with url: /plity-gazovye",
-    "https://castore.uz/plity-kombinirovannye/: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='castore.uz', port=443): Max retries exceeded with url: /plity",
-    "https://castore.uz/printery-mfu/: ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='castore.uz', port=443): Max retries exceeded with url: /printery-mfu/ "
-   ],
-   "per_cat": {},
-   "last_ok": "2026-12-26T02:18+05:00",
-   "stale_items": 879
+   "pages": 88,
+   "items": 1150,
+   "errors": [],
+   "per_cat": {
+    "phones": 346,
+    "laptops": 119,
+    "tablets": 23,
+    "tv": 97,
+    "monitors": 16,
+    "audio": 68,
+    "watches": 64,
+    "fridges": 91,
+    "washers": 70,
+    "ac": 29,
+    "home": 137,
+    "kitchen": 33,
+    "stoves": 40,
+    "printers": 17
+   },
+   "last_ok": "2026-12-26T08:18+05:00"
   },
   "diskont": {
    "pages": 17,
@@ -302,7 +297,7 @@
     "kitchen": 21,
     "printers": 8
    },
-   "last_ok": "2026-12-26T05:18+05:00"
+   "last_ok": "2026-12-26T08:18+05:00"
   },
   "ispace": {
    "pages": 20,
@@ -337,7 +332,7 @@
     "no_price": 0,
     "not_tech": 29
    },
-   "last_ok": "2026-12-26T05:18+05:00"
+   "last_ok": "2026-12-26T08:18+05:00"
   },
   "pcmarket": {
    "pages": 21,
@@ -352,7 +347,7 @@
     "tv": 54,
     "ac": 25
    },
-   "last_ok": "2026-12-26T05:18+05:00"
+   "last_ok": "2026-12-26T08:18+05:00"
   },
   "brandstore": {
    "pages": 1184,
@@ -372,16 +367,14 @@
     "no_block": 0,
     "no_price": 0
    },
-   "last_ok": "2026-12-26T05:18+05:00"
+   "last_ok": "2026-12-26T08:18+05:00"
   }
  },
- "stale": {
-  "castore": 879
- },
+ "stale": {},
  "ram_split": 43,
  "merged": 112,
  "brand_split": 14,
- "products": 22352,
+ "products": 22351,
  "matched_2plus": 1719,
  "cats": {
   "phones": [
@@ -405,11 +398,11 @@
    19
   ],
   "audio": [
-   1378,
+   1379,
    134
   ],
   "watches": [
-   435,
+   436,
    33
   ],
   "fridges": [
@@ -437,7 +430,7 @@
    65
   ],
   "climate": [
-   239,
+   238,
    13
   ],
   "care": [
@@ -449,41 +442,41 @@
    82
   ],
   "other": [
-   12006,
+   12004,
    282
   ]
  },
  "unkeyed_sample": [
   "Vivo Y32 6/128GB Black",
   "Vivo Y32 6/256GB Black",
-  "Умная колонка Яндекс Станция Лайт 2 Графитовый",
-  "Умная портативная колонка Яндекс Станция Стрит с Алисой, 30 Вт Green",
-  "Умная колонка Яндекс Станция Лайт с Алисой, Лимон, 5Вт",
   "Умная колонка Яндекс Станция Мини с часами с Алисой, Черный, 10Вт",
   "Яндекс колонка Яндекс Станция Лайт 2 Фиолетовый без часов",
-  "Умная портативная колонка Яндекс Станция Стрит с Алисой, 30 Вт Grey",
+  "Умная колонка Яндекс Станция Лайт с Алисой, Лимон, 5Вт",
+  "Умная колонка Яндекс Станция Лайт 2 Графитовый",
+  "Умная портативная колонка Яндекс Станция Стрит с Алисой, 30 Вт Green",
   "Умная портативная колонка Яндекс Станция Стрит с Алисой, 30 Вт Black",
+  "Умная портативная колонка Яндекс Станция Стрит с Алисой, 30 Вт Grey",
   "Наушники вставные беспроводные Green Earbuds",
   "Смарт часы Green Ultra Black",
   "Мясорубка Аксион М41.01",
   "Мясорубка Аксион М12.11",
-  "Мясорубка Аксион М41.00",
-  "Мясорубка Аксион М61.02"
+  "Мясорубка Аксион М61.02",
+  "Мясорубка Аксион М21.01"
  ],
  "keys_sample": {
   "phones": [
-   "phones:iphone 18 pro max 256gb :: openshop 20129000 Смартфон Apple iPhone 18 Pro Max 256GB Silver (eSI | beeline 21359000 Apple IPhone 18 Pro Max, 256 GB SIM+eSIM | macbro 21480000 iPhone 18 Pro Max Burgundy 256GB Single SIM | alif 21699000 Смартфон Apple iPhone 18 Pro Max 256 ГБ (eSIM), Gl | idea 21999000 Смартфон iPhone 18 Pro Max 256GB Glacier | olcha 22022000 Смартфон Apple iPhone 18 Pro Max 256 GB Burgundy | texnomart 22499000 Apple iPhone 18 Pro Max 12/256GB Голубой | radius 22799000 Смартфон iPhone 18 Pro Max 256GB Burgundy (Бордовы | castore 22949000 Смартфон Apple iPhone 18 Pro Max 256GB Burgundy | diskont 23999000 Смартфон iPhone 18 Pro max burgundy 256gb",
+   "phones:iphone 18 pro max 256gb :: openshop 20129000 Смартфон Apple iPhone 18 Pro Max 256GB Silver (eSI | beeline 21359000 Apple IPhone 18 Pro Max, 256 GB SIM+eSIM | macbro 21480000 iPhone 18 Pro Max Burgundy 256GB Single SIM | alif 21699000 Смартфон Apple iPhone 18 Pro Max 256 ГБ (eSIM), Gl | idea 21999000 Смартфон iPhone 18 Pro Max 256GB Glacier | olcha 22022000 Смартфон Apple iPhone 18 Pro Max 256 GB Burgundy | texnomart 22499000 Apple iPhone 18 Pro Max 12/256GB Бордовый | radius 22799000 Смартфон iPhone 18 Pro Max 256GB Burgundy (Бордовы | castore 22949000 Смартфон Apple iPhone 18 Pro Max 256GB Burgundy | diskont 23999000 Смартфон iPhone 18 Pro max burgundy 256gb",
    "phones:iphone 17 pro max 256gb :: macbro 17276000 iPhone 17 Pro Max Deep Blue 256GB eSIM | openshop 17434000 Смартфон Apple iPhone 17 Pro Max 256GB Cosmic Oran | texnomart 18199000 Apple iPhone 17 Pro Max 12/256GB Оранжевый | idea 18199000 Смартфон iPhone 17 Pro Max 256GB Deep Blue | radius 18199000 Смартфон iPhone 17 Pro Max 256GB Silver (Серый) | olcha 18200000 iPhone 17 Pro Max Cosmic Orange 256 GB | beeline 18389000 Apple iPhone 17 Pro Max, 256GB, SIM+eSIM | alif 18399000 Смартфон Apple iPhone 17 Pro Max 256 ГБ (nanoSim+e | castore 18656100 Смартфон Apple iPhone 17 Pro Max 256GB Silver (MFY | diskont 19200000 Apple iPhone 17 Pro Max 256GB Silver",
    "phones:samsung galaxy a57 128gb :: alif 4989000 Смартфон  Samsung Galaxy A57 5G 8/128 ГБ, Navy | beeline 5099000 Samsung Galaxy A57 5G, 8/128 GB | openshop 5222000 Смартфон  Samsung Galaxy A57 5G 8/128GB Navy | olcha 5299000 Samsung Galaxy A57 8/128 Гб Navy | macbro 5850000 Смартфон Samsung Galaxy A57 Awesome Lilac 128 GB D | idea 5999000 Смартфон SAMSUNG Galaxy A57 8/128 Violet (SM-A576B | radius 5999000 Смартфон Samsung Galaxy A57 5G 8/128GB Navy (Синий | castore 6089000 Смартфон SAMSUNG Galaxy A57 5G (128GB) Awesome Gra | texnomart 6199000 Samsung Galaxy A57 8/128GB Темно-синий | diskont 6588000 Смартфон Samsung Galaxy A57 5G 8/128GB Gray",
-   "phones:samsung galaxy s26 ultra 256gb :: openshop 13345000 Смартфон Samsung Galaxy S26 Ultra 5G 12/256GB Черн | olcha 13599000 Смартфон Samsung Galaxy S26 Ultra 5G Violet 256 ГБ | alif 13599000 Смартфон Samsung Galaxy S26 Ultra 5G 12/256 ГБ, фи | texnomart 13999000 Samsung Galaxy S26 Ultra 12/256GB Черный | beeline 14049000 Samsung Galaxy S26 Ultra, 12/256 GB | macbro 14225000 Смартфон Samsung Galaxy S26 Ultra Black 256GB 12GB | radius 14666000 Смартфон Samsung Galaxy S26 Ultra 5G 12/256GB Blac | diskont 14999000 Samsung Galaxy S26 Ultra 12/256GB White | idea 15999000 Смартфон Samsung Galaxy S26 Ultra 12/256 Black | castore 17819000 Смартфон SAMSUNG Galaxy S26 Ultra 5G (256GB) Black",
+   "phones:samsung galaxy s26 ultra 256gb :: openshop 13345000 Смартфон Samsung Galaxy S26 Ultra 5G 12/256GB Черн | olcha 13599000 Смартфон Samsung Galaxy S26 Ultra 5G Violet 256 ГБ | alif 13599000 Смартфон Samsung Galaxy S26 Ultra 5G 12/256 ГБ, фи | texnomart 13999000 Samsung Galaxy S26 Ultra 12/256GB Белый | beeline 14049000 Samsung Galaxy S26 Ultra, 12/256 GB | macbro 14225000 Смартфон Samsung Galaxy S26 Ultra Black 256GB 12GB | radius 14666000 Смартфон Samsung Galaxy S26 Ultra 5G 12/256GB Blac | diskont 14999000 Samsung Galaxy S26 Ultra 12/256GB White | idea 15999000 Смартфон Samsung Galaxy S26 Ultra 12/256 Black | castore 17819000 Смартфон SAMSUNG Galaxy S26 Ultra 5G (256GB) Black",
    "phones:samsung galaxy s26 ultra 512gb :: alif 15650000 Смартфон  Samsung Galaxy S26 Ultra 5G 12/512 ГБ, ф | olcha 15749000 Смартфон Samsung Galaxy S26 Ultra 5G Violet 512 ГБ | beeline 15999000 Samsung Galaxy S26 Ultra, 12/512 GB | openshop 16148000 Смартфон Samsung Galaxy S26 Ultra 5G 12/512GB Coba | macbro 16565000 Смартфон Samsung Galaxy S26 Ultra Black 512GB 12GB | texnomart 16599000 Samsung Galaxy S26 Ultra 12/512GB Фиолетовый кобал | radius 16836000 Смартфон Samsung Galaxy S26 Ultra 5G 12/512GB Blac | idea 17999000 Смартфон Samsung Galaxy S26 Ultra 12/512 Black | castore 19939000 Смартфон SAMSUNG Galaxy S26 Ultra 5G (512GB) Cobal | diskont 19999000 Samsung Galaxy S26 Ultra 12/512GB Violet",
    "phones:iphone 18 pro 256gb :: idea 18599000 Смартфон iPhone 18 Pro 256GB Glacier | castore 18599907 Смартфон Apple iPhone 18 Pro 256GB Burgundy | beeline 18600000 Apple IPhone 18 Pro, 256 GB SIM+eSIM | openshop 18899000 Смартфон Apple iPhone 18 Pro 256GB Silver (eSIM +  | alif 19380000 Смартфон Apple iPhone 18 Pro 256 ГБ (nanoSim+eSim) | texnomart 19579000 Apple iPhone 18 Pro 12/256GB Голубой | macbro 19979000 iPhone 18 Pro Burgundy 256GB Single SIM | radius 19990000 Смартфон iPhone 18 Pro 256GB Burgundy (Бордовый) | olcha 20631000 Смартфон Apple iPhone 18 Pro 256 GB Burgundy",
-   "phones:iphone 17 256gb :: openshop 11974000 Смартфон Apple iPhone 17 256GB White (eSIM + eSIM) | macbro 12830000 iPhone 17 Lavender 256GB Single SIM | alif 12994000 Смартфон Apple iPhone 17 256 ГБ  (nanoSim+eSim), P | beeline 12999000 Apple iPhone 17, 256 GB, SIM+eSIM | radius 12999000 Смартфон iPhone 17 256GB Sage (Зеленый) | idea 14299000 Смартфон iPhone 17 256GB Black | castore 14519000 Смартфон Apple iPhone 17 256GB Black | texnomart 14599000 Apple iPhone 17 8/256GB Голубой | diskont 15000000 Apple iPhone 17 256ГБ Чёрный",
+   "phones:iphone 17 256gb :: openshop 11974000 Смартфон Apple iPhone 17 256GB White (eSIM + eSIM) | macbro 12830000 iPhone 17 Lavender 256GB Single SIM | alif 12994000 Смартфон Apple iPhone 17 256 ГБ  (nanoSim+eSim), P | beeline 12999000 Apple iPhone 17, 256 GB, SIM+eSIM | radius 12999000 Смартфон iPhone 17 256GB Sage (Зеленый) | idea 14299000 Смартфон iPhone 17 256GB Black | castore 14519000 Смартфон Apple iPhone 17 256GB Black | texnomart 14599000 Apple iPhone 17 8/256GB Черный | diskont 15000000 Apple iPhone 17 256ГБ Чёрный",
    "phones:iphone air 256gb :: openshop 12099000 Смартфон Apple iPhone Air 256GB Cloud White | macbro 12990000 iPhone Air Space Black 256GB eSIM | alif 12999000 Смартфон Apple iPhone Air 256 ГБ, белый | olcha 13199000 Iphone Air 12/256 GB Light Gold | beeline 13359000 Apple iPhone Air, 256 GB, eSIM | diskont 13999000 Apple iPhone Air 256GB Space Black | texnomart 14999000 Apple iPhone Air 12/256GB Небесно-голубой | idea 14999000 Смартфон iPhone Air 256GB Space Black | castore 16739000 Смартфон Apple iPhone Air 256GB Cloud White (MG2M4",
    "phones:samsung galaxy a27 128gb :: alif 3515000 Смартфон Samsung Galaxy A27 5G 6/128 ГБ, Titanium  | texnomart 3699000 Samsung Galaxy A27 5G 6/128GB Светло-розовый | olcha 3699000 Смартфон Samsung Galaxy A27 5G 6/128GB Pink | openshop 3748000 Смартфон Samsung Galaxy A27 5G 6/128GB Черный | beeline 3799000 Samsung Galaxy A27 5G, 6/128 GB | macbro 3996000 Смартфон Samsung Galaxy A27 Black 128GB | radius 3999000 Смартфон Samsung Galaxy A27 5G 6/128GB Blue (Синий | castore 4079000 Смартфон SAMSUNG Galaxy A27 5G (128GB) Blue | idea 4199000 Смартфон Samsung Galaxy A27 5G 6/128 Light Pink",
    "phones:samsung galaxy a37 256gb :: alif 4999000 Смартфон  Samsung Galaxy A37 5G 8/256 ГБ, Awesome  | beeline 5029000 Samsung Galaxy A37 5G, 8/256 GB | olcha 5130000 Samsung Galaxy A37 Pink 8/256 ГБ | openshop 5222000 Смартфон Samsung Galaxy A37 5G 8/256GB Lavender | texnomart 5299000 Samsung Galaxy A37 8/256GB Серый | idea 5299000 Смартфон SAMSUNG Galaxy A37 8/256 Gray (SM-A376EZA | macbro 5336000 Смартфон Samsung Galaxy A37 Awesome Lavender 256GB | castore 5409000 Смартфон SAMSUNG Galaxy A37 5G (256GB) Awesome Cha | radius 5799000 Смартфон Samsung Galaxy A37 5G 8/256GB Graygreen (",
-   "phones:samsung galaxy a57 256gb :: alif 6069000 Смартфон  Samsung Galaxy A57 5G  8/256 ГБ, Awesome | beeline 6099000 Samsung Galaxy A57 5G, 8/256 GB | openshop 6127000 Смартфон Samsung Galaxy A57 5G 8/256GB Navy | olcha 6262839 Samsung Galaxy A57 8/256 ГБ Navy | macbro 6440000 Смартфон Samsung Galaxy A57 Awesome Lilac 256 GB D | texnomart 6499000 Samsung Galaxy A57 8/256GB Серый | idea 6499000 Смартфон SAMSUNG Galaxy A57 8/256 Violet (SM-A576B | radius 6549000 Смартфон Samsung Galaxy A57 5G 8/256GB Navy (Синий | castore 6839000 Смартфон SAMSUNG Galaxy A57 5G (256GB) Awesome Gra",
-   "phones:samsung galaxy s26 256gb :: openshop 10580000 Смартфон Samsung Galaxy S26 5G 12/256GB Cobalt Vio | alif 11299000 Смартфон  Samsung Galaxy S26 5G 12/256 ГБ, белый  | beeline 11299000 Samsung Galaxy S26, 12/256 GB | idea 11699000 Смартфон Samsung Galaxy S26 12/256 Black | olcha 11899000 Смартфон Samsung Galaxy S26 5G Violet 256 ГБ | macbro 12141000 Смартфон Samsung Galaxy S26 Black 256GB | castore 12149000 Смартфон SAMSUNG Galaxy S26 5G (256GB) White | texnomart 12299000 Samsung Galaxy S26 12/256GB Фиолетовый кобальт | diskont 15348000 Samsung Galaxy S26 12/256GB White"
+   "phones:samsung galaxy a57 256gb :: alif 6069000 Смартфон  Samsung Galaxy A57 5G  8/256 ГБ, Awesome | beeline 6099000 Samsung Galaxy A57 5G, 8/256 GB | openshop 6127000 Смартфон Samsung Galaxy A57 5G 8/256GB Navy | olcha 6262839 Samsung Galaxy A57 8/256 ГБ Navy | macbro 6440000 Смартфон Samsung Galaxy A57 Awesome Lilac 256 GB D | texnomart 6499000 Samsung Galaxy A57 8/256GB Темно-синий | idea 6499000 Смартфон SAMSUNG Galaxy A57 8/256 Violet (SM-A576B | radius 6549000 Смартфон Samsung Galaxy A57 5G 8/256GB Navy (Синий | castore 6839000 Смартфон SAMSUNG Galaxy A57 5G (256GB) Awesome Gra",
+   "phones:samsung galaxy s26 256gb :: openshop 10580000 Смартфон Samsung Galaxy S26 5G 12/256GB Cobalt Vio | alif 11299000 Смартфон  Samsung Galaxy S26 5G 12/256 ГБ, белый  | beeline 11299000 Samsung Galaxy S26, 12/256 GB | idea 11699000 Смартфон Samsung Galaxy S26 12/256 Black | olcha 11899000 Смартфон Samsung Galaxy S26 5G Violet 256 ГБ | macbro 12141000 Смартфон Samsung Galaxy S26 Black 256GB | castore 12149000 Смартфон SAMSUNG Galaxy S26 5G (256GB) White | texnomart 12299000 Samsung Galaxy S26 12/256GB Черный | diskont 15348000 Samsung Galaxy S26 12/256GB White"
   ],
   "washers": [
    "washers:samsung:ww70agas22aeld :: alif 5099000 Стиральная машина Samsung WW70AGAS22AELD, белый | idea 5099000 Стиральная машина Samsung WW70AGAS22AELD | tezz 5280000 Стиральная машина  Samsung WW70AGAS22AELD | openshop 5399000 Стиральная машина Samsung WW70AGAS22AELD, Белый | diskont 5515000 Стиральная машина Samsung WW70AGAS22AELD (7 кг бел | texnomart 5580000 Стиральная машина Samsung WW70AGAS22AELD | castore 5925730 Стиральная машина Samsung WW70AGAS22AELD",
@@ -636,8 +629,8 @@
    "home:bq:sg5006s :: olcha 1044856 Отпариватель вертикальный BQ SG5006S,мощность 2000 | openshop 1051000 Вертикальный отпариватель BQ SG5006S Champagne | radius 1099000 Вертикальный отпариватель BQ SG5006S Шампань",
    "home:t:xiaomi truclean w20 wet dry vacuum :: olcha 2700000 Пылесос Xiaomi Truclean W20 Wet Dry Vacuum | openshop 3148000 Пылесос для влажной и сухой уборки Xiaomi Truclean | texnomart 3439000 Вертикальный пылесос Xiaomi Truclean W20 Wet Dry V",
    "home:t:karcher se 3 floor :: idea 3399000 Моющий пылесос Karcher  SE 3 Floor | texnomart 3499000 Моющий пылесос Karcher SE 3 Floor | diskont 4210000 Моющий пылесос Karcher SE 3 Floor",
-   "home:bq:vc1606c :: olcha 1285735 Пылесос циклонный BQ VC1606C, мощность 1600 Вт, об | radius 1399000 Пылесос BQ VC1606C Серо-красный | openshop 1479000 Пылесос BQ VC1606C Серый-красный",
-   "home:bosch:bgs412000 :: radius 3229000 Пылесос Bosch BGS412000 | castore 3469000 Пылесос BOSCH BGS412000 | tezz 4727000 Пылесос  Bosch BGS412000"
+   "home:bosch:bgs412000 :: radius 3229000 Пылесос Bosch BGS412000 | castore 3469000 Пылесос BOSCH BGS412000 | tezz 4727000 Пылесос  Bosch BGS412000",
+   "home:bq:vc1606c :: olcha 1285735 Пылесос циклонный BQ VC1606C, мощность 1600 Вт, об | radius 1399000 Пылесос BQ VC1606C Серо-красный | openshop 1479000 Пылесос BQ VC1606C Серый-красный"
   ],
   "stoves": [
    "stoves:t:gefest 6300-02 0340 :: castore 5639000 Плита газовая GEFEST ПГ 6300-02 0340 | tezz 5850000 Газовая плита  Gefest ПГ 6300-02 0340 | texnomart 5950000 Газовая плита Gefest 6300-02 0340 | idea 6299000 Плита газовая GEFEST ПГ 6300-02 0340",
@@ -655,14 +648,14 @@
   ],
   "watches": [
    "watches:t:honor choice watch 2 epic :: alif 1279000 Смарт-часы Honor CHOICE Watch 2 Epic, Черный, Белы | texnomart 1299000 Смарт часы Honor Choice Watch 2 Epic Black | beeline 1299000 Смарт-часы Honor Choice Watch 2 Epic, Black | castore 1489000 Смарт-часы HONOR CHOICE Watch 2 Epic Black",
-   "watches:t:huawei watch fit 5 :: castore 1968540 Смарт-часы HUAWEI WATCH FIT 5 Белый | texnomart 2199000 Смарт часы Huawei WATCH FIT 5 Silver | alif 2199000 Смарт-часы Huawei Watch Fit 5, зеленый | openshop 2199000 Умные часы Huawei Watch Fit 5, Purple",
+   "watches:t:huawei watch fit 5 :: castore 1968540 Смарт-часы HUAWEI WATCH FIT 5 Белый | texnomart 2199000 Смарт часы Huawei WATCH FIT 5 Black | alif 2199000 Смарт-часы Huawei Watch Fit 5, зеленый | openshop 2199000 Умные часы Huawei Watch Fit 5, Purple",
    "watches:t:huawei watch d2 :: texnomart 2299000 Смарт часы Huawei Watch D2 Black | beeline 3299000 Смарт-часы Huawei Watch D2, Gold | alif 3545000 Смарт-часы Huawei Watch  D2, черный | openshop 3764000 Умные часы Huawei Watch D2 Gold",
    "watches:t:xiaomi redmi watch 4 :: alif 999000 Смарт-часы Xiaomi Redmi Watch 4, Silver Gray | castore 1399000 Смарт-часы Xiaomi Redmi Watch 4 Silver Gray | idea 1599000 Умные часы Xiaomi Redmi Watch 4 Silver Gray | texnomart 1686000 Смарт часы Xiaomi Redmi Watch 4 Silver Gray",
    "watches:t:xiaomi redmi watch 5 :: castore 559000 Смарт-часы Xiaomi Redmi Watch 5 Lite Light Gold | texnomart 714000 Смарт часы Xiaomi Redmi Watch 5 Lite Black | openshop 769000 Умные часы Xiaomi Redmi Watch 5 Lite, Light Gold | idea 999000 Умные часы Xiaomi Redmi Watch 5 Lite Black",
    "watches:t:apple watch 12 gps 42mm :: alif 6599000 Смарт-часы Apple Watch Series 12 GPS 42mm, черный | texnomart 6779000 Смарт часы Apple Watch Series 12 GPS 42mm Light Go | castore 7339000 Смарт-часы Apple Watch Series 12 GPS 42mm Light Go",
    "watches:t:honor choice watch 2 :: texnomart 859000 Смарт часы Honor Choice Watch 2 Pro Black | beeline 859000 Смарт-часы Honor Choice Watch 2 Pro, Black | castore 949000 Смарт-часы HONOR CHOICE Watch 2 pro Black",
    "watches:samsung:watch8 :: openshop 2699000 Умные часы Samsung Galaxy Watch8 40 мм, Graphite | texnomart 3781000 Смарт часы Samsung Galaxy Watch8 40mm Graphite | castore 3839000 Смарт-часы SAMSUNG Galaxy Watch8  (40mm) Silver",
-   "watches:t:xiaomi watch s4 :: brandstore 2090000 Умные часы Xiaomi Watch S4 Silver | texnomart 2359000 Смарт часы Xiaomi Watch S4 Black | castore 2459000 Смарт-часы Xiaomi Watch S4 Silver",
+   "watches:t:xiaomi watch s4 :: brandstore 2090000 Умные часы Xiaomi Watch S4 Silver | texnomart 2359000 Смарт часы Xiaomi Watch S4 Silver | castore 2459000 Смарт-часы Xiaomi Watch S4 Silver",
    "watches:t:xiaomi redmi watch 6 obsidian :: alif 1283000 Смарт-часы Xiaomi Redmi Watch 6, Obsidian Black | openshop 1299000 Умные часы Xiaomi Redmi Watch 6, Obsidian Black | castore 1359000 Смарт-часы Xiaomi Redmi Watch 6 Obsidian Black",
    "watches:t:xiaomi watch s5 46mm :: openshop 2270000 Умные часы Xiaomi Watch S5 46mm, Silver | alif 2529000 Смарт-часы Xiaomi Watch S5 46mm, Green | castore 2579000 Смарт-часы Xiaomi Watch S5 46mm Black",
    "watches:t:xiaomi band 9 active :: alif 359000 Смарт-часы Xiaomi Smart Band 9 Active, белый | idea 369000 Фитнес браслет Xiaomi Smart Band 9 Active Black | brandstore 413000 Умные часы Xiaomi Smart Band 9 Active Black"
