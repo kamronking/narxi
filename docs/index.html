@@ -484,6 +484,12 @@ html:root:root[data-nxtheme="light"] .prof .av{background:#0c3b2d;color:#c8f169}
 html:root:root[data-nxtheme="light"] nav{background:rgba(233,240,236,.92);border-color:#d8e3dd;box-shadow:0 12px 30px rgba(13,60,44,.16)}
 html:root:root[data-nxtheme="light"] #snow{display:none}
 @media(min-width:720px){html:root:root[data-nxtheme="light"] nav{background:none;border:0;box-shadow:none}html:root:root[data-nxtheme="light"] nav button{color:#0d1c16}html:root:root[data-nxtheme="light"] nav button[aria-current="page"]{background:#0c3b2d;color:#fff}}
+/* white theme: visible frames; the most useful things get a stronger one */
+html:root:root[data-nxtheme="light"] :is(.card,.pc,.deal,.btile,.stat,.menu>button,.menu>.row,.menu>.igrow){background:#fff;border:1.5px solid #b9d3c7}
+html:root:root[data-nxtheme="light"] :is(.pc:has(.badge),.deal,.card.stores,.card.itop){border:2px solid #0c5a43}
+html:root:root[data-nxtheme="light"] :is(.search,.chips button,.pop button,.btn.ghost){border:1.5px solid #9fc2b3}
+html:root:root[data-nxtheme="light"] .search:focus-within{border-color:#0c5a43}
+html:root:root[data-nxtheme="light"] :is(.pc .ph,.pimg){border:1px solid #e3ece8}
 </style>
 </head>
 <body>
