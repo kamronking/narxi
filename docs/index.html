@@ -506,6 +506,17 @@ html:root:root .hero #hsearch .search{background:#fff;border-color:#fff}
 html:root:root .hero #hsearch input{color:#0d1c16}html:root:root .hero #hsearch input::placeholder{color:#6b7a73}
 html:root:root .hero #hsearch .search svg{background:#0c3b2d;color:#fff}
 html:root:root .hero #hsearch .search:focus-within{border-color:#c8f169}
+/* dark background: the glass panels are tinted green, not milky white */
+html:root:root:not([data-nxtheme="light"]){--surface:rgba(16,82,61,.38);--surface2:rgba(18,90,66,.42);--line:rgba(160,220,190,.18);--muted:#a9c4b9;--chipsel:#c8f169;--chipsel-ink:#0d1c16;--shadow:inset 0 1px 0 rgba(190,240,215,.1),0 14px 30px rgba(0,12,8,.3)}
+html:root:root:not([data-nxtheme="light"]) :is(.card,.deal,.reg,.pc,.btile,.stat,.hcard,.hero,.menu>button,.menu>.row,.menu>.igrow){background:linear-gradient(160deg,rgba(24,104,77,.42),rgba(6,40,29,.55));border-color:rgba(160,220,190,.18)}
+html:root:root:not([data-nxtheme="light"]) .menu{background:none;border:0;box-shadow:none}
+html:root:root:not([data-nxtheme="light"]) :is(.search,header .back,.back,.chips button,.pop button,.btn.ghost){background:rgba(18,90,66,.4);border-color:rgba(160,220,190,.22)}
+html:root:root:not([data-nxtheme="light"]) .hero #hsearch .search{background:#fff;border-color:#fff}
+html:root:root:not([data-nxtheme="light"]) nav{background:rgba(6,34,25,.82);border-color:rgba(160,220,190,.2)}
+html:root:root:not([data-nxtheme="light"]) nav button{background:rgba(24,104,77,.45);color:#e6f2ec}
+html:root:root:not([data-nxtheme="light"]) nav button[aria-current="page"],html:root:root:not([data-nxtheme="light"]) nav button[aria-selected="true"],html:root:root:not([data-nxtheme="light"]) nav button.on{background:#c8f169;color:#0d1c16}
+html:root:root:not([data-nxtheme="light"]) .menu .ic{background:#c8f169}html:root:root:not([data-nxtheme="light"]) .menu .ic svg{stroke:#0d1c16}
+@media(min-width:720px){html:root:root:not([data-nxtheme="light"]) nav{background:none;border:0}html:root:root:not([data-nxtheme="light"]) nav button{background:transparent;color:#fff}html:root:root:not([data-nxtheme="light"]) nav button[aria-current="page"]{background:#c8f169;color:#0d1c16}}
 </style>
 </head>
 <body>
