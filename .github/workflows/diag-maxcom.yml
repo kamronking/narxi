@@ -13,24 +13,28 @@ jobs:
       - run: pip install requests
       - run: |
           cd scraper && python - <<'PY'
-          import scrape, re, requests
-          print('@ROBOTS', repr(requests.get('https://maxcom.uz/robots.txt', headers=scrape.H, timeout=30).text[:1500]))
-          def show(u):
-              try:
-                  r = scrape.sget(u); r.encoding = 'utf-8'; print('@GET', u, r.status_code, len(r.text)); return r.text
-              except Exception as e:
-                  print('@ERR', u, repr(e)[:200]); return ''
-          for u in ('https://maxcom.uz/sitemap.xml', 'https://maxcom.uz/sitemap_index.xml'):
-              t = show(u); print('@LOCS', re.findall(r'<loc>\s*([^<\s]+)', t)[:25], len(re.findall('<loc>', t)))
-          t = show('https://maxcom.uz/')
-          hrefs = sorted(set(re.findall(r'href="(/[^"?#]*)', t)))
-          print('@HREFS', len(hrefs), [h for h in hrefs if not h.startswith('/_nuxt')][:80])
-          print('@API', sorted(set(re.findall(r'https?://[a-z0-9.\-]*api[a-z0-9./_\-]*', t)))[:15])
-          cats = [h for h in hrefs if re.search(r'catalog|categor', h)]
-          pick = next((h for h in cats if re.search('noutbuk|laptop|monitor', h)), cats[-1] if cats else None)
-          if pick:
-              c = show('https://maxcom.uz' + pick)
-              print('@CATLINKS', re.findall(r'href="(/(?:ru/)?product[^"]*)"', c)[:5], len(set(re.findall(r'href="(/(?:ru/)?product[^"]*)"', c))), 'page=' in c)
-              i = c.find('UZS'); print('@CARD', repr(c[max(0, i-1800):i+300]))
-              j = c.find('__NUXT_DATA__'); print('@NUXT', len(c) - j if j > 0 else None, repr(c[j:j+900]))
+          import scrape, re, json
+          def page(u):
+              r = scrape.sget(u); r.encoding = 'utf-8'; return r.text
+          def data(t):
+              m = re.search(r'id="__NUXT_DATA__"[^>]*>(.*?)</script>', t, re.S); return json.loads(m.group(1))
+          c = page('https://maxcom.uz/catalog/noutbuki-i-monobloki'); d = data(c)
+          def val(i, depth=0):
+              v = d[i]
+              if depth > 6: return '..'
+              if isinstance(v, dict): return {k: val(x, depth+1) for k, x in v.items()}
+              if isinstance(v, list):
+                  if v and isinstance(v[0], str): return val(v[1], depth+1) if len(v) > 1 else v[0]
+                  return [val(x, depth+1) for x in v[:6]]
+              return v
+          prods = [i for i, v in enumerate(d) if isinstance(v, dict) and 'slug' in v and any('price' in k.lower() for k in v)]
+          print('@N', len(prods), 'len', len(d))
+          for i in prods[:2]: print('@P', json.dumps(val(i), ensure_ascii=False)[:2200])
+          lists = [val(i, 4) for i, v in enumerate(d) if isinstance(v, dict) and ({'total', 'items'} <= set(v) or {'last_page'} & set(v) or {'totalPages'} & set(v) or {'total', 'page'} <= set(v))]
+          print('@PAGING', json.dumps(lists, ensure_ascii=False)[:900])
+          print('@PAGER', sorted(set(re.findall(r'href="(/catalog/noutbuki-i-monobloki[^"]*)"', c)))[:12])
+          p2 = data(page('https://maxcom.uz/catalog/noutbuki-i-monobloki?page=2'))
+          d1 = [val(i)['slug'] for i in prods[:5]]; d = p2
+          p2i = [i for i, v in enumerate(d) if isinstance(v, dict) and 'slug' in v and any('price' in k.lower() for k in v)]
+          print('@PAGE2', len(p2i), d1[:3], [val(i)['slug'] for i in p2i[:3]])
           PY
