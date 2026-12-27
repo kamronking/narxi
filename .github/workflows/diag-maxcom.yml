@@ -1,0 +1,25 @@
+name: diag maxcom
+on:
+  push:
+    branches: ['diag/maxcom']
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install requests
+      - run: |
+          cd scraper && python - <<'PY'
+          import scrape, re
+          for u in ('https://maxcom.uz/sitemap/categories', 'https://maxcom.uz/'):
+              try:
+                  r = scrape.sget(u)
+                  print(u, '->', r.status_code, r.url, r.headers.get('server'), r.headers.get('content-type'), len(r.text))
+                  print('catalog links:', len(re.findall(r'maxcom\.uz/catalog/', r.text)))
+                  print(repr(r.text[:700]))
+              except Exception as e:
+                  print(u, 'ERR', repr(e)[:400])
+          PY
