@@ -12,24 +12,19 @@ jobs:
         with: {python-version: '3.12'}
       - run: pip install requests
       - run: |
-          git fetch -q --depth=1 origin $(cat OLDSHA) && git tag OLD FETCH_HEAD
           cd scraper && python - <<'PY'
-          import scrape, re, json, subprocess
-          exec(open('_diag_maxcom.py').read(), scrape.__dict__)
-          items = scrape.maxcom()
-          rep = items[1] if isinstance(items, tuple) else None
-          items = items[0] if rep is not None else items
-          print('@REP', len(items), json.dumps(rep, ensure_ascii=False)[:700])
-          import collections
-          print('@CATS', collections.Counter(i['cat'] for i in items).most_common(), 'instock', sum(i['stock']=='ok' for i in items))
-          old = {}
-          for f in ('laptops', 'monitors', 'printers', 'tv'):
-              for p in json.loads(subprocess.check_output(['git', 'show', 'OLD:docs/data/v2/c/%s.json' % f], cwd='..')):
-                  for o in p['offers']:
-                      if o['store'] == 'maxcom': old[o['title'].strip().lower()] = o['price']
-          r = [i['price'] / old[i['title'].lower()] for i in items if i['title'].lower() in old]
-          print('@CMP', len(r), 'same', sum(abs(x-1) < .01 for x in r), 'x1.12', sum(abs(x-1.12) < .01 for x in r), 'x0.89', sum(abs(x-1/1.12) < .01 for x in r), 'median', sorted(r)[len(r)//2] if r else None)
-          t = scrape.sget(items[0]['url']); t.encoding = 'utf-8'
-          print('@VAT', re.findall(r'.{0,80}(?:НДС|QQS).{0,80}', t.text)[:6])
-          print('@URL', t.status_code, items[0])
+          import scrape, re
+          def page(u):
+              r = scrape.sget(u); r.encoding = 'utf-8'; return r.text
+          t = page('https://maxcom.uz/__sitemap__/ru.xml'); locs = re.findall(r'<loc>\s*([^<\s]+)', t)
+          print('@SITEMAP products', sum('/product/' in x for x in locs))
+          c = page('https://maxcom.uz/catalog/noutbuki-i-monobloki')
+          u = 'https://maxcom.uz' + re.search(r'href="(/product/[^"]+)"', c).group(1)
+          h = page(u); h = re.sub(r'<script.*?</script>', ' ', h, flags=re.S)
+          txt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' | ', h))
+          txt = re.sub(r'(\| )+', '| ', txt)
+          for m in list(re.finditer('НДС', txt))[:3]: print('@VATP', u, '::', txt[max(0, m.start()-260):m.end()+200])
+          for q in ('https://maxcom.uz/offer', 'https://maxcom.uz/faq', 'https://maxcom.uz/delivery'):
+              x = re.sub(r'<[^>]+>', ' ', re.sub(r'<script.*?</script>', ' ', page(q), flags=re.S))
+              for m in list(re.finditer('НДС', x))[:3]: print('@VATQ', q.rsplit('/',1)[1], re.sub(r'\s+', ' ', x[max(0, m.start()-200):m.end()+160]))
           PY
