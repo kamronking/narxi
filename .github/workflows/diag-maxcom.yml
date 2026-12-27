@@ -12,29 +12,24 @@ jobs:
         with: {python-version: '3.12'}
       - run: pip install requests
       - run: |
+          git fetch -q --depth=1 origin $(cat OLDSHA) && git tag OLD FETCH_HEAD
           cd scraper && python - <<'PY'
-          import scrape, re, json
-          def page(u):
-              r = scrape.sget(u); r.encoding = 'utf-8'; return r.text
-          def data(t):
-              m = re.search(r'id="__NUXT_DATA__"[^>]*>(.*?)</script>', t, re.S); return json.loads(m.group(1))
-          c = page('https://maxcom.uz/catalog/noutbuki-i-monobloki'); d = data(c)
-          def val(i, depth=0):
-              v = d[i]
-              if depth > 6: return '..'
-              if isinstance(v, dict): return {k: val(x, depth+1) for k, x in v.items()}
-              if isinstance(v, list):
-                  if v and isinstance(v[0], str): return val(v[1], depth+1) if len(v) > 1 else v[0]
-                  return [val(x, depth+1) for x in v[:6]]
-              return v
-          prods = [i for i, v in enumerate(d) if isinstance(v, dict) and 'slug' in v and any('price' in k.lower() for k in v)]
-          print('@N', len(prods), 'len', len(d))
-          for i in prods[:2]: print('@P', json.dumps(val(i), ensure_ascii=False)[:2200])
-          lists = [val(i, 4) for i, v in enumerate(d) if isinstance(v, dict) and ({'total', 'items'} <= set(v) or {'last_page'} & set(v) or {'totalPages'} & set(v) or {'total', 'page'} <= set(v))]
-          print('@PAGING', json.dumps(lists, ensure_ascii=False)[:900])
-          print('@PAGER', sorted(set(re.findall(r'href="(/catalog/noutbuki-i-monobloki[^"]*)"', c)))[:12])
-          p2 = data(page('https://maxcom.uz/catalog/noutbuki-i-monobloki?page=2'))
-          d1 = [val(i)['slug'] for i in prods[:5]]; d = p2
-          p2i = [i for i, v in enumerate(d) if isinstance(v, dict) and 'slug' in v and any('price' in k.lower() for k in v)]
-          print('@PAGE2', len(p2i), d1[:3], [val(i)['slug'] for i in p2i[:3]])
+          import scrape, re, json, subprocess
+          exec(open('_diag_maxcom.py').read(), scrape.__dict__)
+          items = scrape.maxcom()
+          rep = items[1] if isinstance(items, tuple) else None
+          items = items[0] if rep is not None else items
+          print('@REP', len(items), json.dumps(rep, ensure_ascii=False)[:700])
+          import collections
+          print('@CATS', collections.Counter(i['cat'] for i in items).most_common(), 'instock', sum(i['stock']=='ok' for i in items))
+          old = {}
+          for f in ('laptops', 'monitors', 'printers', 'tv'):
+              for p in json.loads(subprocess.check_output(['git', 'show', 'OLD:docs/data/v2/c/%s.json' % f], cwd='..')):
+                  for o in p['offers']:
+                      if o['store'] == 'maxcom': old[o['title'].strip().lower()] = o['price']
+          r = [i['price'] / old[i['title'].lower()] for i in items if i['title'].lower() in old]
+          print('@CMP', len(r), 'same', sum(abs(x-1) < .01 for x in r), 'x1.12', sum(abs(x-1.12) < .01 for x in r), 'x0.89', sum(abs(x-1/1.12) < .01 for x in r), 'median', sorted(r)[len(r)//2] if r else None)
+          t = scrape.sget(items[0]['url']); t.encoding = 'utf-8'
+          print('@VAT', re.findall(r'.{0,80}(?:НДС|QQS).{0,80}', t.text)[:6])
+          print('@URL', t.status_code, items[0])
           PY
