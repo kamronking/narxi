@@ -567,36 +567,41 @@ def idea():
     return _fin(items, rep)
 
 def maxcom():
+    # Nuxt site: every catalog page carries its products as data inside the HTML (__NUXT_DATA__)
     rep, items, seen = _rep(), [], set()
     try:
-        cats = re.findall(r'<loc>\s*(https://maxcom\.uz/catalog/[^<\s]+)', sget('https://maxcom.uz/sitemap/categories').text)
+        r = sget('https://maxcom.uz/')
+        r.encoding = 'utf-8'
+        cats = sorted(set(re.findall(r'href="(/catalog/[a-z0-9\-]+)"', r.text)))
+        if not cats: rep['errors'].append(f'home: {r.status_code}, no catalog links')
     except Exception as e:
-        rep['errors'].append(f'sitemap: {e!r}'[:160]); cats = []
-    cats = [c for c in cats if re.search(REL, c.rsplit('/', 1)[-1])]
-    rep['cats'] = len(cats); budget = 170
+        rep['errors'].append(f'home: {e!r}'[:160]); cats = []
+    rep['cats'] = len(cats); budget = 250
     for c in cats:
-        for page in range(1, 30):
-            if budget <= 0: break
-            url = c + (f'?page={page}' if page > 1 else '')
+        page = last = 1
+        while page <= last and budget > 0:
+            url = 'https://maxcom.uz' + c + (f'?page={page}' if page > 1 else '')
             try:
-                t = sget(url).text; budget -= 1; rep['pages'] += 1
+                r = sget(url); budget -= 1; rep['pages'] += 1
+                r.encoding = 'utf-8'
+                d = json.loads(re.search(r'id="__NUXT_DATA__"[^>]*>(.*?)</script>', r.text, re.S).group(1))
             except Exception as e:
-                rep['errors'].append(f'{url}: {e!r}'[:160]); break
-            new = 0
-            for blk in t.split('class="ps-product"')[1:]:
-                m = re.search(r'class="ps-product__title" href="([^"]+)">([^<]+)</a>', blk)
-                pr = re.search(r'ps-product__price[^>]*>\s*(?:<del>[^<]*</del>)?\s*([\d,\s]+)\s*UZS', blk)
-                if not m or not pr: continue
-                u = m.group(1)
-                if u in seen: continue
-                seen.add(u); new += 1
-                old = re.search(r'<del>\s*([\d,\s]+)\s*UZS', blk)
-                img = re.search(r'<img src="([^"]+)"', blk)
-                title = _html.unescape(m.group(2)).strip()
-                price = num(pr.group(1))
-                items.append({'store': 'maxcom', 'title': title, 'price': price, 'old': (num(old.group(1)) if old and num(old.group(1)) > price else None),
-                              'url': u, 'stock': 'out' if re.search(r'нет в наличии', blk, re.I) else 'ok', 'img': img.group(1) if img else None, 'cat': cat_of_name(title)})
-            if not new or f'page={page + 1}' not in t: break
+                rep['errors'].append(f'{url}: {r.status_code if rep["pages"] else ""} {e!r}'[:160]); break
+            # the payload is a flat list; objects point to their values by index
+            val = lambda o, k: d[o[k]] if isinstance(o.get(k), int) and o[k] >= 0 else None
+            for o in d:
+                if not isinstance(o, dict): continue
+                if 'last_page' in o: last = int(val(o, 'last_page') or last)
+                if not ('slug' in o and 'sku' in o and 'price' in o): continue
+                slug, price, title = val(o, 'slug'), num(val(o, 'price')), (val(o, 'name') or '').strip()
+                if not slug or not price or not title or slug in seen: continue
+                seen.add(slug)
+                old = num(val(o, 'old_price'))
+                img = val(o, 'image')
+                items.append({'store': 'maxcom', 'title': title, 'price': price, 'old': old if old > price else None,
+                              'url': 'https://maxcom.uz/product/' + slug, 'stock': 'ok' if val(o, 'in_stock') else 'out',
+                              'img': val(img, 'url') if isinstance(img, dict) else None, 'cat': cat_of_name(title)})
+            page += 1
     rep['budget_left'] = budget
     return _fin(items, rep)
 
