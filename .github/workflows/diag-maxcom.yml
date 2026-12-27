@@ -13,13 +13,24 @@ jobs:
       - run: pip install requests
       - run: |
           cd scraper && python - <<'PY'
-          import scrape, re
-          for u in ('https://maxcom.uz/sitemap/categories', 'https://maxcom.uz/'):
+          import scrape, re, requests
+          print('@ROBOTS', repr(requests.get('https://maxcom.uz/robots.txt', headers=scrape.H, timeout=30).text[:1500]))
+          def show(u):
               try:
-                  r = scrape.sget(u)
-                  print(u, '->', r.status_code, r.url, r.headers.get('server'), r.headers.get('content-type'), len(r.text))
-                  print('catalog links:', len(re.findall(r'maxcom\.uz/catalog/', r.text)))
-                  print(repr(r.text[:700]))
+                  r = scrape.sget(u); r.encoding = 'utf-8'; print('@GET', u, r.status_code, len(r.text)); return r.text
               except Exception as e:
-                  print(u, 'ERR', repr(e)[:400])
+                  print('@ERR', u, repr(e)[:200]); return ''
+          for u in ('https://maxcom.uz/sitemap.xml', 'https://maxcom.uz/sitemap_index.xml'):
+              t = show(u); print('@LOCS', re.findall(r'<loc>\s*([^<\s]+)', t)[:25], len(re.findall('<loc>', t)))
+          t = show('https://maxcom.uz/')
+          hrefs = sorted(set(re.findall(r'href="(/[^"?#]*)', t)))
+          print('@HREFS', len(hrefs), [h for h in hrefs if not h.startswith('/_nuxt')][:80])
+          print('@API', sorted(set(re.findall(r'https?://[a-z0-9.\-]*api[a-z0-9./_\-]*', t)))[:15])
+          cats = [h for h in hrefs if re.search(r'catalog|categor', h)]
+          pick = next((h for h in cats if re.search('noutbuk|laptop|monitor', h)), cats[-1] if cats else None)
+          if pick:
+              c = show('https://maxcom.uz' + pick)
+              print('@CATLINKS', re.findall(r'href="(/(?:ru/)?product[^"]*)"', c)[:5], len(set(re.findall(r'href="(/(?:ru/)?product[^"]*)"', c))), 'page=' in c)
+              i = c.find('UZS'); print('@CARD', repr(c[max(0, i-1800):i+300]))
+              j = c.find('__NUXT_DATA__'); print('@NUXT', len(c) - j if j > 0 else None, repr(c[j:j+900]))
           PY
