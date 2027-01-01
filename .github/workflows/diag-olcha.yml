@@ -1,0 +1,28 @@
+name: diag olcha
+on:
+  push:
+    branches: ['diag/olcha']
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install requests
+      - run: |
+          cd scraper && python - <<'PY'
+          import scrape, re, requests
+          for h in ('https://mobile.olcha.uz', 'https://olcha.uz'):
+              try:
+                  r = requests.get(h + '/robots.txt', headers=scrape.H, timeout=30); print('@ROBOTS', h, r.status_code, repr(r.text[:500]))
+              except Exception as e:
+                  print('@ROBOTS', h, repr(e)[:200])
+          try:
+              r = scrape.get('https://mobile.olcha.uz/api/v2/products?page=1&per_page=50')
+              print('@API', r.status_code, r.url, r.headers.get('server'), r.headers.get('content-type'), len(r.content))
+              print('@BODY', repr(r.text[:700]))
+          except Exception as e:
+              print('@API ERR', repr(e)[:300])
+          PY
